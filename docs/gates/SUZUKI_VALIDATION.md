@@ -31,7 +31,7 @@ open kernel-positivity obstruction, not an RH bridge.
 | Object | RH relevance | Current result | Status |
 |---|---|---:|---|
 | Li coefficients | Equivalent in the full theorem | `lambda_1..lambda_15 > 0` | Expected sanity check |
-| Weil explicit formula | Central positivity route | Gaussian widths verified, residuals down to high precision | Verified on admissible class |
+| Weil explicit formula | Central positivity route | Gaussian widths verified; balanced relative residuals below `1e-30` on valid narrower rows | Verified on admissible class |
 | Prime coefficient | Weil explicit formula | `(pole+arch-zero)/bare_prime = 2.0` at `s=1,1.5,2` | Verified |
 | Exponential family | Former test input | Not holomorphic at `r=0` | Inadmissible |
 | Triangular family | Former test input | Nonzero compact support incompatible with analyticity | Inadmissible |

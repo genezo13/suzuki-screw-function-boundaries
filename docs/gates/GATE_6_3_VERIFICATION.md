@@ -29,9 +29,12 @@ g_s(u) = s / sqrt(2*pi) exp(-s^2 u^2 / 2),
 ```
 
 the identity is verified on the corrected first-90-zero fixture with balanced
-relative residuals from `8.65e-13` at the widest displayed width to below
-`1e-30` on narrower rows. The independently inferred prime coefficient is
-`2.0` at `s=1.0`, `s=1.5`, and `s=2.0`.
+relative residuals below `1e-30` at `s=2,5,8,12`; the widest displayed row,
+`s=30`, is truncation-limited by the 90-zero fixture at `8.65e-13`. Here
+`balanced relative residual` means
+`|zero - (pole + arch - prime)| / max(|zero|, |pole + arch|, |prime|, 1)`.
+The independently inferred prime coefficient is `2.0` at `s=1.0`, `s=1.5`,
+and `s=2.0`.
 
 ## Data Correction
 

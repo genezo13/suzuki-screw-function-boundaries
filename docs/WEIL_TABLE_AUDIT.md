@@ -33,7 +33,7 @@ For Gaussian `h_s(r)=exp(-r^2/(2s^2))`, the true transform is
 See `results/weil_normalization_verification.md` and
 `results/weil_normalization_verification.json`.
 
-| Width `s` | Balanced residual |
+| Width `s` | Balanced relative residual |
 |---:|---:|
 | 2 | `4.73825971991e-41` |
 | 5 | `9.75561871524e-33` |
@@ -42,8 +42,10 @@ See `results/weil_normalization_verification.md` and
 | 20 | `2.37448668326e-27` |
 | 30 | `8.65107370495e-13` |
 
+Here "balanced relative residual" means
+`|zero - (pole + arch - prime)| / max(|zero|, |pole + arch|, |prime|, 1)`.
 The widest row is limited by the first-90-zero truncation. The narrower rows
-verify the normalization well past ordinary double precision.
+verify the normalization to high precision.
 
 ## Prime Coefficient
 

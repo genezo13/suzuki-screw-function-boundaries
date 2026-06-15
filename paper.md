@@ -9,7 +9,7 @@
 
 ## Abstract
 
-This note reports reproducible numerical experiments around RH-equivalent criteria associated with Suzuki's screw-function framework and resolves the Weil-normalization obstruction identified in earlier drafts. Finite Li-coefficient estimates are positive for `n = 1..15`, as expected, and are kept only as a pipeline sanity check. The substantive result concerns the Weil explicit formula: the correct term-by-term normalization is identified and verified to high precision on Gaussian test-function widths, with balanced relative residuals from `8.65e-13` at the widest displayed width to below `1e-30` on narrower rows. This pins the prime-side coefficient and the archimedean term unambiguously. The earlier discrepancies decompose into two causes. The exponential and triangular test functions are inadmissible, since the explicit formula requires test functions holomorphic in the strip `|Im r| <= 1/2 + delta`; those rows were invalid inputs, not failed computations. The single previously reported near-match sits at a width where the prime term is numerically negligible, so it masked rather than validated the implementation. A repair prescription on the admissible, entire, suitably decaying test class is given. Kernel positivity remains restricted and is not resolved here. The note therefore upgrades the Weil component from symptom mapping to identified cause with demonstrated repair, while the full positivity proof and kernel route remain open; no RH proof is claimed.
+This note reports reproducible numerical experiments around RH-equivalent criteria associated with Suzuki's screw-function framework and resolves the Weil-normalization obstruction identified in earlier drafts. Finite Li-coefficient estimates are positive for `n = 1..15`, as expected, and are kept only as a pipeline sanity check. The substantive result concerns the Weil explicit formula: the correct term-by-term normalization is identified and verified to high precision on Gaussian test-function widths, including balanced relative residuals below `1e-30` at `s = 2, 5, 8, 12`; the widest displayed row, `s = 30`, is truncation-limited by the 90-zero fixture at `8.65e-13`. This pins the prime-side coefficient and the archimedean term unambiguously. The earlier discrepancies decompose into two causes. The exponential and triangular test functions are inadmissible, since the explicit formula requires test functions holomorphic in the strip `|Im r| <= 1/2 + delta`; those rows were invalid inputs, not failed computations. The single previously reported near-match sits at a width where the prime term is numerically negligible, so it masked rather than validated the implementation. A repair prescription on the admissible, entire, suitably decaying test class is given. Kernel positivity remains restricted and is not resolved here. The note therefore upgrades the Weil component from symptom mapping to identified cause with demonstrated repair, while the full positivity proof and kernel route remain open; no RH proof is claimed.
 
 ---
 
@@ -78,7 +78,7 @@ g_s(u) = s / sqrt(2*pi) * exp(-s^2 u^2 / 2),
 
 the identity is verified on the corrected first-90-zero fixture with prime powers through `200000`.
 
-| `s` | zero side | pole + arch | prime term | balanced residual |
+| `s` | zero side | pole + arch | prime term | balanced relative residual |
 |---:|---:|---:|---:|---:|
 | 2 | `2.85130376034000532e-11` | `0.40878466013120442` | `0.408784660102691382` | `4.73825971991e-41` |
 | 5 | `0.0370825834626389645` | `0.0419027086721473171` | `0.00482012520950835259` | `9.75561871524e-33` |
@@ -87,7 +87,7 @@ the identity is verified on the corrected first-90-zero fixture with prime power
 | 20 | `5.92186759948766063` | `5.92186759948766063` | `1.45098181220793866e-41` | `2.37448668326e-27` |
 | 30 | `12.8590819471825743` | `12.8590819471936988` | `1.4901501749139519e-93` | `8.65107370495e-13` |
 
-The widest row is limited by 90-zero truncation. The narrower rows show that the normalization itself is stable to high precision.
+Here "balanced relative residual" means `|zero - (pole + arch - prime)| / max(|zero|, |pole + arch|, |prime|, 1)`. The widest row is limited by 90-zero truncation. The narrower rows show that the normalization itself is stable to high precision.
 
 The prime coefficient was pinned independently by the narrow-width regime:
 

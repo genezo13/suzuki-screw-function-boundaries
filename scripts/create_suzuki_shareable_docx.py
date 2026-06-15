@@ -351,8 +351,9 @@ def main():
         "Suzuki's screw-function framework and resolves the Weil-normalization obstruction identified in earlier "
         "drafts. Finite Li-coefficient estimates are positive for n=1..15, as expected, and are kept only as a "
         "pipeline sanity check. The substantive result concerns the Weil explicit formula: the correct term-by-term "
-        "normalization is identified and verified to high precision on Gaussian test-function widths, with balanced "
-        "relative residuals from 8.65e-13 at the widest displayed width to below 1e-30 on narrower rows. Kernel "
+        "normalization is identified and verified to high precision on Gaussian test-function widths, including "
+        "balanced relative residuals below 1e-30 at s=2,5,8,12; the widest displayed row, s=30, is "
+        "truncation-limited by the 90-zero fixture at 8.65e-13. Kernel "
         "positivity remains restricted and is not resolved here; no RH proof is claimed.",
     )
 
@@ -386,7 +387,7 @@ def main():
             f"s={row['s']:.0f}: zero={fmt_result(row['zero_side'])}; "
             f"pole+arch={fmt_result(row['pole_plus_arch'])}; "
             f"prime={fmt_result(row['prime_with_coefficient_2'])}; "
-            f"residual={fmt_result(row['balanced_rel_error'])}"
+            f"bal. rel. residual={fmt_result(row['balanced_rel_error'])}"
         )
         set_run_font(r, size=10.5, color=INK)
     add_para(
@@ -398,7 +399,9 @@ def main():
     )
     add_para(
         doc,
-        "The widest row is limited by 90-zero truncation. The narrower rows verify the normalization well past ordinary double precision.",
+        "Balanced relative residual means |zero - (pole + arch - prime)| divided by "
+        "max(|zero|, |pole + arch|, |prime|, 1). The widest row is limited by 90-zero "
+        "truncation; the narrower rows verify the normalization to high precision.",
         size=10.5,
         color=MUTED,
     )

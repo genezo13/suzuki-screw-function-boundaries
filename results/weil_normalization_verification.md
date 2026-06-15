@@ -36,8 +36,10 @@ The checked identity is:
 | 20 | `5.92186759948766063` | `5.92186759948766063` | `1.45098181220793866e-41` | `2.37448668326e-27` |
 | 30 | `12.8590819471825743` | `12.8590819471936988` | `1.4901501749139519e-93` | `8.65107370495e-13` |
 
-The residual is limited by numerical quadrature and, at the widest width,
-by the 90-zero truncation. The normalization itself is stable.
+Here `balanced rel. residual` means
+`|zero - (pole + arch - prime)| / max(|zero|, |pole + arch|, |prime|, 1)`.
+The widest width is limited by the 90-zero truncation; the narrower rows
+verify the normalization to high precision.
 
 ## Prime Coefficient Pin
 

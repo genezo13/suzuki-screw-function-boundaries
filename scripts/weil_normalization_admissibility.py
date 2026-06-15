@@ -181,8 +181,10 @@ def write_markdown(path: Path, rows: list[dict], zeros: list[mp.mpf]) -> None:
 
     lines.extend([
         "",
-        "The residual is limited by numerical quadrature and, at the widest width,",
-        "by the 90-zero truncation. The normalization itself is stable.",
+        "Here `balanced rel. residual` means",
+        "`|zero - (pole + arch - prime)| / max(|zero|, |pole + arch|, |prime|, 1)`.",
+        "The widest width is limited by the 90-zero truncation; the narrower rows",
+        "verify the normalization to high precision.",
         "",
         "## Prime Coefficient Pin",
         "",
