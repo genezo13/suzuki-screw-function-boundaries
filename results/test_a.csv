@@ -1,0 +1,10 @@
+band,gap,den_max,solved,total,solve_rate,corridor_trials_median,fermat_trials_median,fermat_timeouts
+factors_1e6_1e7,balanced,60,2,40,0.05,2087.0,54.5,0
+factors_1e6_1e7,moderate,60,2,40,0.05,1965.5,5126.5,0
+factors_1e6_1e7,random,60,0,40,0.0,,44784.0,21
+factors_1e9_1e10,balanced,60,0,40,0.0,,31396.0,8
+factors_1e9_1e10,moderate,60,0,40,0.0,,,40
+factors_1e9_1e10,random,60,0,40,0.0,,13794.0,39
+factors_1e12_1e13,balanced,60,0,40,0.0,,114439.5,38
+factors_1e12_1e13,moderate,60,0,40,0.0,,,40
+factors_1e12_1e13,random,60,0,40,0.0,,,40

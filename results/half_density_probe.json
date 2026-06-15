@@ -1,0 +1,135 @@
+{
+  "status": "normalization sanity check only",
+  "candidate": "X_f^(1/2)(t) = sum Lambda(n) n^(-1/2) f(t - log n)",
+  "test_function": "tau_t(y) = (t - y)_+",
+  "t_values": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "max_n": 162754,
+  "results": [
+    {
+      "t": 4.0,
+      "x_floor": 54,
+      "raw_sum": 46.692846327216344,
+      "raw_over_exp_t": 0.8552093120164527,
+      "raw_continuous_model": 49.598150033144236,
+      "raw_model_relative_error": -0.05857685627359906,
+      "half_sum": 15.076041650611868,
+      "half_over_exp_half_t": 2.040320366872527,
+      "half_continuous_model": 17.5562243957226,
+      "half_model_relative_error": -0.14127085011028936
+    },
+    {
+      "t": 5.0,
+      "x_floor": 148,
+      "raw_sum": 138.59217617120228,
+      "raw_over_exp_t": 0.9338267375294769,
+      "raw_continuous_model": 142.4131591025766,
+      "raw_model_relative_error": -0.026830265935061236,
+      "half_sum": 31.55347763754481,
+      "half_over_exp_half_t": 2.5900671684570873,
+      "half_continuous_model": 34.72997584281389,
+      "half_model_relative_error": -0.09146272429459075
+    },
+    {
+      "t": 6.0,
+      "x_floor": 403,
+      "raw_sum": 391.72797559323567,
+      "raw_over_exp_t": 0.9709965721628391,
+      "raw_continuous_model": 396.4287934927351,
+      "raw_model_relative_error": -0.011857912383414167,
+      "half_sum": 60.476806451620035,
+      "half_over_exp_half_t": 3.010962897476882,
+      "half_continuous_model": 64.34214769275067,
+      "half_model_relative_error": -0.06007479357991866
+    },
+    {
+      "t": 7.0,
+      "x_floor": 1096,
+      "raw_sum": 1083.0454022759345,
+      "raw_over_exp_t": 0.987609570212161,
+      "raw_continuous_model": 1088.6331584284585,
+      "raw_model_relative_error": -0.005132818258622966,
+      "half_sum": 109.90882970431944,
+      "half_over_exp_half_t": 3.3189590720796436,
+      "half_continuous_model": 114.46180783476925,
+      "half_model_relative_error": -0.039777269087189586
+    },
+    {
+      "t": 8.0,
+      "x_floor": 2980,
+      "raw_sum": 2966.4727702502673,
+      "raw_over_exp_t": 0.9951407511093989,
+      "raw_continuous_model": 2971.9579870417283,
+      "raw_model_relative_error": -0.0018456575817617554,
+      "half_sum": 193.1722500544044,
+      "half_over_exp_half_t": 3.538073175320733,
+      "half_continuous_model": 198.39260013257694,
+      "half_model_relative_error": -0.026313229801333396
+    },
+    {
+      "t": 9.0,
+      "x_floor": 8103,
+      "raw_sum": 8086.317475657759,
+      "raw_over_exp_t": 0.9979308554536171,
+      "raw_continuous_model": 8093.083927575384,
+      "raw_model_relative_error": -0.0008360783081181093,
+      "half_sum": 332.15208706283534,
+      "half_over_exp_half_t": 3.689876385350995,
+      "half_continuous_model": 338.06852520208724,
+      "half_model_relative_error": -0.017500706804087246
+    },
+    {
+      "t": 10.0,
+      "x_floor": 22026,
+      "raw_sum": 22005.102298875285,
+      "raw_over_exp_t": 0.9990300987852319,
+      "raw_continuous_model": 22015.465794806718,
+      "raw_model_relative_error": -0.0004707370731114763,
+      "half_sum": 563.0289615203579,
+      "half_over_exp_half_t": 3.7936593016743028,
+      "half_continuous_model": 569.6526364103064,
+      "half_model_relative_error": -0.01162756821716453
+    },
+    {
+      "t": 11.0,
+      "x_floor": 59874,
+      "raw_sum": 59854.356677012416,
+      "raw_over_exp_t": 0.9996695562121038,
+      "raw_continuous_model": 59862.14171519782,
+      "raw_model_relative_error": -0.0001300494429758101,
+      "half_sum": 945.477101591053,
+      "half_over_exp_half_t": 3.8639488145041048,
+      "half_continuous_model": 952.7677290568815,
+      "half_model_relative_error": -0.007652051222437271
+    },
+    {
+      "t": 12.0,
+      "x_floor": 162754,
+      "raw_sum": 162738.9329634191,
+      "raw_over_exp_t": 0.999902562281291,
+      "raw_continuous_model": 162741.79141900392,
+      "raw_model_relative_error": -1.7564361064832587e-05,
+      "half_sum": 1577.7521738521145,
+      "half_over_exp_half_t": 3.9108566351760077,
+      "half_continuous_model": 1585.7151739709404,
+      "half_model_relative_error": -0.005021708973677155
+    }
+  ],
+  "missing_for_weil_identity": [
+    "pole terms",
+    "archimedean/gamma terms",
+    "exact test-function class",
+    "involution f~",
+    "Hermitian kernel identity",
+    "positivity proof"
+  ]
+}

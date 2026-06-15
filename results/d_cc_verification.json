@@ -1,0 +1,177 @@
+[
+  {
+    "name": "triangular_t5",
+    "prime_half_density": {
+      "real": 234223.56963763176,
+      "imag": 0.0
+    },
+    "prime_half_density_sym": {
+      "real": 234223.56963763176,
+      "imag": 0.0
+    },
+    "pole_term": {
+      "real": -98962.73919199308,
+      "imag": 0.0
+    },
+    "gamma_term": {
+      "real": 1.9647947030411964e-10,
+      "imag": 0.0
+    },
+    "total_d_cc": {
+      "real": 135260.8304456389,
+      "imag": 0.0
+    },
+    "q_rh": 232.35470593362686,
+    "diff": 135028.47573970526
+  },
+  {
+    "name": "triangular_t8",
+    "prime_half_density": {
+      "real": 1087710.5326467974,
+      "imag": 0.0
+    },
+    "prime_half_density_sym": {
+      "real": 1087710.5349674467,
+      "imag": 0.0
+    },
+    "pole_term": {
+      "real": -4229337.39920174,
+      "imag": 0.0
+    },
+    "gamma_term": {
+      "real": 1.544754664937611e-09,
+      "imag": 0.0
+    },
+    "total_d_cc": {
+      "real": -3141626.8642342915,
+      "imag": 0.0
+    },
+    "q_rh": 959.7366850981609,
+    "diff": 3142586.6009193896
+  },
+  {
+    "name": "triangular_t10",
+    "prime_half_density": {
+      "real": 2207744.1556110834,
+      "imag": 0.0
+    },
+    "prime_half_density_sym": {
+      "real": 2207779.8860851554,
+      "imag": 0.0
+    },
+    "pole_term": {
+      "real": -25188946.60363092,
+      "imag": 0.0
+    },
+    "gamma_term": {
+      "real": 4.059421008547085e-09,
+      "imag": 0.0
+    },
+    "total_d_cc": {
+      "real": -22981166.71754576,
+      "imag": 0.0
+    },
+    "q_rh": 1878.1977907365804,
+    "diff": 22983044.915336497
+  },
+  {
+    "name": "gaussian_l05",
+    "prime_half_density": {
+      "real": 3497.9140641826316,
+      "imag": 0.0
+    },
+    "prime_half_density_sym": {
+      "real": 3497.9140641826316,
+      "imag": 0.0
+    },
+    "pole_term": {
+      "real": -10.149984296362744,
+      "imag": 0.0
+    },
+    "gamma_term": {
+      "real": 1.2721708780129031e-12,
+      "imag": 0.0
+    },
+    "total_d_cc": {
+      "real": 3487.7640798862703,
+      "imag": 0.0
+    },
+    "q_rh": 4.717908860516802,
+    "diff": 3483.0461710257537
+  },
+  {
+    "name": "gaussian_l1",
+    "prime_half_density": {
+      "real": 1986.3595136485199,
+      "imag": 0.0
+    },
+    "prime_half_density_sym": {
+      "real": 1986.3595136485199,
+      "imag": 0.0
+    },
+    "pole_term": {
+      "real": -2.566817910139154,
+      "imag": 0.0
+    },
+    "gamma_term": {
+      "real": 4.697668096159708e-13,
+      "imag": 0.0
+    },
+    "total_d_cc": {
+      "real": 1983.792695738381,
+      "imag": 0.0
+    },
+    "q_rh": 3.150490286461504,
+    "diff": 1980.6422054519196
+  },
+  {
+    "name": "exponential_l05",
+    "prime_half_density": {
+      "real": 5425.726772230427,
+      "imag": 0.0
+    },
+    "prime_half_density_sym": {
+      "real": 5425.784712464511,
+      "imag": 0.0
+    },
+    "pole_term": {
+      "real": -81.46957702477786,
+      "imag": 0.0
+    },
+    "gamma_term": {
+      "real": 4.647572760204068e-12,
+      "imag": 0.0
+    },
+    "total_d_cc": {
+      "real": 5344.315135439738,
+      "imag": 0.0
+    },
+    "q_rh": 5.514315714868518,
+    "diff": 5338.800819724869
+  },
+  {
+    "name": "exponential_l1",
+    "prime_half_density": {
+      "real": 2010.3444938269024,
+      "imag": 0.0
+    },
+    "prime_half_density_sym": {
+      "real": 2010.344499579246,
+      "imag": 0.0
+    },
+    "pole_term": {
+      "real": -4.104080471141897,
+      "imag": 0.0
+    },
+    "gamma_term": {
+      "real": 7.733979044191961e-13,
+      "imag": 0.0
+    },
+    "total_d_cc": {
+      "real": 2006.2404191081048,
+      "imag": 0.0
+    },
+    "q_rh": 2.5983064065504515,
+    "diff": 2003.6421127015544
+  }
+]

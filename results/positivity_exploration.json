@@ -1,0 +1,160 @@
+{
+  "grid": {
+    "t_max": 40.0,
+    "dt": 0.05,
+    "points": 1601
+  },
+  "basis_tests": [
+    {
+      "name": "gaussian_l02",
+      "Q_value": -6.824810639705319,
+      "is_positive": false
+    },
+    {
+      "name": "gaussian_l05",
+      "Q_value": -0.8525075224940801,
+      "is_positive": false
+    },
+    {
+      "name": "gaussian_l1",
+      "Q_value": -0.07549130762904153,
+      "is_positive": false
+    },
+    {
+      "name": "gaussian_l2",
+      "Q_value": -0.0014882766447685243,
+      "is_positive": false
+    },
+    {
+      "name": "gaussian_l5",
+      "Q_value": -5.710812575444558e-08,
+      "is_positive": false
+    },
+    {
+      "name": "exponential_l02",
+      "Q_value": -56.55048642013784,
+      "is_positive": false
+    },
+    {
+      "name": "exponential_l05",
+      "Q_value": -10.555411912642723,
+      "is_positive": false
+    },
+    {
+      "name": "exponential_l1",
+      "Q_value": -1.208515090545742,
+      "is_positive": false
+    },
+    {
+      "name": "exponential_l2",
+      "Q_value": -0.04211554757102626,
+      "is_positive": false
+    },
+    {
+      "name": "exponential_l5",
+      "Q_value": -9.617107691362472e-06,
+      "is_positive": false
+    },
+    {
+      "name": "triangular_t1",
+      "Q_value": 4.284617074236976e-16,
+      "is_positive": true
+    },
+    {
+      "name": "triangular_t2",
+      "Q_value": -0.8034623211560514,
+      "is_positive": false
+    },
+    {
+      "name": "triangular_t3",
+      "Q_value": -21.31511710598635,
+      "is_positive": false
+    },
+    {
+      "name": "triangular_t5",
+      "Q_value": -398.37603779853595,
+      "is_positive": false
+    },
+    {
+      "name": "triangular_t10",
+      "Q_value": -8612.804181542297,
+      "is_positive": false
+    },
+    {
+      "name": "cosine_05",
+      "Q_value": -43.212820004997425,
+      "is_positive": false
+    },
+    {
+      "name": "cosine_1",
+      "Q_value": -163.1212737520458,
+      "is_positive": false
+    },
+    {
+      "name": "cosine_2",
+      "Q_value": -65.73759152511096,
+      "is_positive": false
+    },
+    {
+      "name": "cosine_5",
+      "Q_value": 24.66945038079309,
+      "is_positive": true
+    },
+    {
+      "name": "sine_05",
+      "Q_value": -13.078457980278086,
+      "is_positive": false
+    },
+    {
+      "name": "sine_1",
+      "Q_value": -135.05832423829798,
+      "is_positive": false
+    },
+    {
+      "name": "sine_2",
+      "Q_value": -75.29101597213939,
+      "is_positive": false
+    },
+    {
+      "name": "sech_05",
+      "Q_value": -29.12222986072578,
+      "is_positive": false
+    },
+    {
+      "name": "sech_1",
+      "Q_value": -3.7392192703464597,
+      "is_positive": false
+    },
+    {
+      "name": "sech_2",
+      "Q_value": -0.14380180684992466,
+      "is_positive": false
+    },
+    {
+      "name": "bump_1",
+      "Q_value": 2.107047476304058e-17,
+      "is_positive": true
+    },
+    {
+      "name": "bump_2",
+      "Q_value": -0.02815639421364457,
+      "is_positive": false
+    },
+    {
+      "name": "bump_5",
+      "Q_value": -3.1489766199243987,
+      "is_positive": false
+    }
+  ],
+  "random_combinations": {
+    "min_Q": -14.108775068623805,
+    "num_negative": 162,
+    "total_trials": 200
+  },
+  "eigenvalues": {
+    "min_eig": -308.74588526021284,
+    "max_eig": 433.5090732338506,
+    "num_negative": 819,
+    "num_zero": 1
+  }
+}
