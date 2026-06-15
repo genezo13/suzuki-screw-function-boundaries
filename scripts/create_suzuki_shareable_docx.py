@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a polished, shareable DOCX for the Suzuki/RH numerical note."""
+"""Create a polished DOCX for the Suzuki/RH obstruction-mapping note."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "manuscripts" / "current" / "Suzuki_RH_Numerical_Experiments_Shareable.docx"
+OUT = ROOT / "manuscripts" / "current" / "Farinez_RH_screw_function_numerical_experiments_v0.1_2026-06-15.docx"
 
 BLUE = RGBColor(46, 116, 181)
 DARK_BLUE = RGBColor(31, 77, 120)
@@ -267,12 +267,12 @@ def setup_document():
         style.paragraph_format.keep_with_next = True
 
     header = section.header.paragraphs[0]
-    header.text = "Reproducibility-Gated RH Numerical Note"
+    header.text = "RH Screw-Function Numerical Experiments v0.1"
     header.alignment = WD_ALIGN_PARAGRAPH.LEFT
     set_run_font(header.runs[0], size=9, color=MUTED)
 
     footer = section.footer.paragraphs[0]
-    footer.text = "Alberto Farinez | Suzuki screw-function numerical experiments | June 2026"
+    footer.text = "Alberto Farinez | obstruction-mapping numerical note | June 15, 2026"
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_run_font(footer.runs[0], size=9, color=MUTED)
     return doc
@@ -282,13 +282,15 @@ def main():
     suzuki = load_json("suzuki_validation.json")
     dcc = load_json("d_cc_decomposition.json")
     positivity = load_json("positivity_exploration.json")
+    selected = next(item for item in dcc if item["name"] == "gaussian_l1")
+    quarantined = [item for item in dcc if item["name"] != "gaussian_l1"]
 
     doc = setup_document()
 
-    add_para(doc, "SCIENTIFIC NOTE", size=10, color=MUTED, bold=True, after=4)
+    add_para(doc, "SCIENTIFIC NOTE | v0.1", size=10, color=MUTED, bold=True, after=4)
     title = add_para(
         doc,
-        "Numerical Experiments with Suzuki Screw-Function Criteria for the Riemann Hypothesis",
+        "Numerical Experiments and Obstruction Mapping for Suzuki Screw-Function Criteria toward the Riemann Hypothesis",
         size=22,
         color=INK,
         bold=True,
@@ -297,7 +299,7 @@ def main():
     paragraph_border_bottom(title, color="2E74B5", size="14", space="6")
     add_para(
         doc,
-        "Reproducibility-gated research brief for public sharing; no proof claim.",
+        "A reproducibility-gated obstruction note; no proof claim.",
         size=12,
         color=MUTED,
         italic=True,
@@ -307,44 +309,32 @@ def main():
         doc,
         [
             ("Author", "Alberto Farinez"),
+            ("Version", "v0.1"),
             ("Date", "June 15, 2026"),
-            ("Scope", "First 90 non-trivial zeta-zero ordinates; finite numerical tests only"),
+            ("Data fixture", "data/fixtures/zeta_zeros_90.csv; gamma_1=14.134725141734693, gamma_90=213.80520946815828"),
             ("Primary anchor", "Masatoshi Suzuki, Journal of the London Mathematical Society 108 (2023), 1448-1487"),
-            ("Status", "Numerical exploration consistent with known RH-equivalent criteria; not a proof"),
+            ("Status", "Finite Li sanity check passed; Weil/kernel routes expose unresolved obstructions"),
         ],
     )
 
     add_callout(
         doc,
-        "Verdict",
-        "The Suzuki reference checks out and the computational layer is worth developing. "
-        "The manuscript should be positioned as a reproducible experimental note, because the current evidence "
-        "does not prove positivity for the full admissible test class.",
+        "Positioning",
+        "This is the most publishable genre for the project so far: a cautious numerical note anchored to Suzuki's "
+        "peer-reviewed screw-function framework. It is not ready as a positive RH-bridge claim; it is useful as an "
+        "obstruction map showing exactly where the naive Weil and kernel implementations fail.",
     )
 
     doc.add_heading("Abstract", level=1)
     add_para(
         doc,
         "This note reports reproducible numerical experiments around RH-equivalent criteria associated with "
-        "Suzuki's screw-function framework. The current implementation confirms positivity of the first fifteen "
-        "finite Li-coefficient estimates, gives one selected Weil explicit-formula check at 0.07% relative error, "
-        "records one restricted Suzuki-kernel positivity run with zero violations, and diagnoses finite-difference "
-        "screw-function derivative spikes near zeta-zero locations. These are useful consistency checks, not a "
-        "solution of the Riemann Hypothesis.",
-    )
-
-    doc.add_heading("Veracity Review", level=1)
-    add_data_table(
-        doc,
-        ["Claim Area", "Assessment", "Required Public Wording"],
-        [
-            ("Suzuki reference", "Verified", "Published JLMS paper; cite DOI 10.1112/jlms.12785 and arXiv:2206.03682."),
-            ("Li coefficients", "Supported for finite run", "Positive for n=1..15 using 90 zeros; not Li's all-n theorem."),
-            ("Weil identity", "Partially supported", "One selected Gaussian lambda=1 check matches to 0.07%; other tests need audit."),
-            ("Kernel positivity", "Restricted support", "One scripted family has 0/100 violations; broader exploratory tests contain negatives."),
-            ("Screw monotonicity", "Diagnostic only", "Finite-difference spikes are consistent with artifacts but not a proof of monotonicity."),
-        ],
-        [1900, 2100, 5360],
+        "Suzuki's screw-function framework. The clean result is modest: finite Li-coefficient estimates are positive "
+        "for n=1..15, as expected. The more important result is negative-but-useful. One selected Weil explicit-formula "
+        "case matches to about 0.068%, while eight neighboring test-family runs fail under the current normalization "
+        "and truncation. Kernel positivity is likewise restricted: one hand-built family has no violations, while "
+        "broader naive exploration produces many negative trials. The project therefore remains worth developing, "
+        "but the current artifact is an obstruction map, not a proof bridge.",
     )
 
     doc.add_heading("Mathematical Frame", level=1)
@@ -362,7 +352,7 @@ def main():
     )
 
     doc.add_heading("Numerical Results", level=1)
-    doc.add_heading("Li Coefficients", level=2)
+    doc.add_heading("Li Coefficients: Sanity Check", level=2)
     li_rows = [
         (n, f"{v:.8f}")
         for n, v in suzuki["li_coefficients"]["li_coefficients"].items()
@@ -371,36 +361,32 @@ def main():
     add_para(
         doc,
         "All fifteen finite estimates are positive, with minimum "
-        f"{suzuki['li_coefficients']['min_li']:.8f}. This is consistent with RH but not a proof.",
+        f"{suzuki['li_coefficients']['min_li']:.8f}. This is expected and should be treated as a pipeline sanity check.",
         size=10.5,
         color=MUTED,
     )
 
-    doc.add_heading("Weil Explicit-Formula Checks", level=2)
-    rows = []
-    for item in dcc:
-        status = "selected pass" if item["rel_error_percent"] < 0.1 else "needs audit"
-        rows.append(
-            (
-                item["name"],
-                f"{item['left_total']:.6g}",
-                f"{item['right_total']:.6g}",
-                f"{item['rel_error_percent']:.3f}%",
-                status,
-            )
-        )
+    doc.add_heading("Weil Explicit Formula: One Pass, Eight Quarantined Failures", level=2)
     add_data_table(
         doc,
-        ["Test", "Left", "Right", "Rel. Error", "Status"],
-        rows,
-        [2100, 1500, 1500, 1500, 2760],
+        ["Audited Case", "Left", "Right", "Rel. Error", "Status"],
+        [(
+            selected["name"],
+            f"{selected['left_total']:.8f}",
+            f"{selected['right_total']:.8f}",
+            f"{selected['rel_error_percent']:.6f}%",
+            "selected pass only",
+        )],
+        [2100, 1700, 1700, 1700, 2160],
         numeric_cols={1, 2, 3},
     )
     add_callout(
         doc,
-        "Interpretation",
-        "The Gaussian lambda=1 case is the strongest current result. The other rows show why the manuscript "
-        "must not claim general validation under the present truncation and normalization scheme.",
+        "Quarantine",
+        f"The same script has {len(quarantined)} other rows with relative errors from "
+        f"{min(item['rel_error_percent'] for item in quarantined):.1f}% to "
+        f"{max(item['rel_error_percent'] for item in quarantined):.1f}%. Those rows are preserved in "
+        "results/d_cc_decomposition.json and docs/WEIL_TABLE_AUDIT.md, but they are not supporting evidence.",
         fill=FILL_WARN,
     )
 
@@ -412,12 +398,12 @@ def main():
             (
                 "Restricted random combinations",
                 f"0/100 negative; min Q = {suzuki['random_combinations']['min_Q']:.2e}",
-                "Useful finite consistency check inside one scripted family.",
+                "Non-negative only in one narrow scripted family.",
             ),
             (
                 "Broader positivity exploration",
                 f"{positivity['random_combinations']['num_negative']}/{positivity['random_combinations']['total_trials']} negative random trials",
-                "Shows the admissible test class and kernel normalization need audit.",
+                "Naive broader positivity is negative, so the kernel route is not validated.",
             ),
             (
                 "Finite-difference Psi derivative",
@@ -430,10 +416,11 @@ def main():
 
     doc.add_heading("Proof Obligations", level=1)
     for text in [
-        "Replace sampled positivity with a theorem on the full admissible test class.",
+        "Debug the Weil normalization/truncation until quarantined rows converge or are mathematically excluded.",
+        "Replace code-level Fourier-side boundary assumptions with analytic admissibility proofs.",
         "Verify the Fourier-side vanishing condition for every proposed test family without code-level overrides.",
-        "Upgrade the Weil-form check from one selected matching case to a term-by-term identity with controlled truncation error.",
-        "Keep all public language below the level of proof until those gates pass.",
+        "Re-run kernel positivity only after the admissible function space is fixed.",
+        "Keep Li coefficients as a sanity check, not the headline result.",
     ]:
         p = doc.add_paragraph(style="List Bullet")
         p.paragraph_format.space_after = Pt(4)
@@ -444,10 +431,9 @@ def main():
     doc.add_heading("Publication Readiness", level=1)
     add_para(
         doc,
-        "Best first destination: arXiv as a cautious preprint after the corrected title, bibliography, and "
-        "claim language are in place. Best journal target after strengthening: Experimental Mathematics. "
-        "Mathematics of Computation and Journal of Number Theory are higher bars unless the paper adds certified "
-        "error bounds, substantially deeper computation, or a new theorem.",
+        "Best target after the next repair pass: Experimental Mathematics. The current version should not go to arXiv "
+        "as a positive-claims preprint. It becomes much stronger if the Weil table is repaired, or if the note is "
+        "explicitly submitted as a negative/obstruction-mapping computation around a real RH-equivalent framework.",
     )
 
     doc.add_heading("References", level=1)

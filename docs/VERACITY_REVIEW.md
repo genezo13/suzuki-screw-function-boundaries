@@ -1,19 +1,19 @@
-# Veracity Review: Suzuki Screw-Function Numerical Note
+# Veracity Review: Suzuki Screw-Function Obstruction Note
 
 Date: June 15, 2026
 
 ## Bottom Line
 
 The Suzuki reference is real, relevant, and should be cited in its published
-Journal of the London Mathematical Society form. The project is defensible as a
-reproducible numerical note, but not as a proof or complete validation of
-Suzuki's RH-equivalent criteria.
+Journal of the London Mathematical Society form. The project is worth developing
+as a reproducible numerical note, but the current evidence supports an
+obstruction-mapping paper, not a positive RH-bridge paper.
 
 The public claim should be:
 
-> Numerical experiments around Suzuki/Weil/Li RH-equivalent positivity criteria
-> are consistent with the framework, with one strong selected Weil-form check,
-> but the full positivity proof remains open and RH-equivalent.
+> Finite Li positivity is reproduced as a sanity check. Naive Weil-form and
+> kernel-positivity implementations expose normalization and admissibility
+> obstructions inside Suzuki's screw-function framework.
 
 ## Confirmed
 
@@ -23,19 +23,21 @@ The public claim should be:
   including an analog of Weil positivity or Li's criterion.
 - The first fifteen finite Li-coefficient estimates in
   `results/suzuki_validation.json` are positive.
-- `results/d_cc_decomposition.json` contains one strong selected Weil
-  explicit-formula match: `gaussian_l1`, relative error about 0.068%.
+- `results/d_cc_decomposition.json` contains one selected Weil explicit-formula
+  match: `gaussian_l1`, relative error about 0.068%.
+- The same table contains eight neighboring failures with relative errors from
+  about 35% to 170%; these must stay quarantined until repaired or excluded.
 - The restricted random-combination run in `results/suzuki_validation.json`
   reports 0/100 negative trials, with minimum `Q` at numerical roundoff scale.
+- The broader positivity exploration reports 162/200 negative random trials.
 
 ## Corrected Or Demoted Claims
 
 - Do not say "comprehensive validation" or "all computable RH-equivalent
   criteria pass." Say "selected numerical experiments."
-- Do not state the Weil identity is generally verified. Only one selected test
-  case currently matches at high accuracy; several other entries in
-  `results/d_cc_decomposition.json` have large relative error under the present
-  truncation.
+- Do not publish the full Weil table as if readers should ignore eight bad rows.
+  Move it to `docs/WEIL_TABLE_AUDIT.md` and keep only the selected audited case
+  in the main note.
 - Do not present the kernel as proven positive semi-definite. The broader file
   `results/positivity_exploration.json` reports many negative exploratory
   trials, so the admissible test class and normalization need audit.
@@ -54,13 +56,13 @@ The public claim should be:
 
 ## Venue Recommendation
 
-1. arXiv first, after the cautious title and claim-language cleanup.
-2. Experimental Mathematics next, if the paper is framed as experimental
-   mathematics with code, data, and explicit limitations.
+1. Experimental Mathematics is the best eventual journal target if the paper is
+   framed as obstruction mapping with code, data, and explicit limitations.
+2. arXiv should wait until the Weil table is repaired or the negative-results
+   framing is fully explicit.
 3. Mathematics of Computation only after certified error bounds, stronger
    computational scale, and a more formal algorithmic/error analysis.
 4. Journal of Number Theory only after a new theorem or materially stronger
    analytic-number-theory contribution.
 5. Google Scholar is not a publication venue; it indexes papers hosted by
    publishers, repositories, preprint servers, and scholarly websites.
-

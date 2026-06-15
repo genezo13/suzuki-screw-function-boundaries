@@ -1,100 +1,59 @@
-# Numerical Experiments with Suzuki Screw-Function Criteria for the Riemann Hypothesis
+# Numerical Experiments and Obstruction Mapping for Suzuki Screw-Function Criteria toward the Riemann Hypothesis
 
 **Author:** Alberto Farinez  
-**Date:** June 2026  
+**Version:** v0.1  
+**Date:** June 15, 2026  
 **Status:** reproducibility-gated numerical note; no proof claim
 
 ---
 
 ## Abstract
 
-We present reproducible numerical experiments around Riemann Hypothesis-equivalent criteria associated with Suzuki's screw-function framework. For the first 90 non-trivial zeta zeros, the current implementation checks:
+We report reproducible numerical experiments around Riemann Hypothesis-equivalent criteria associated with Suzuki's screw-function framework. The experiments use the first 90 non-trivial zeta-zero ordinates, pinned in `data/fixtures/zeta_zeros_90.csv`.
 
-1. **Li coefficients** $\lambda_n \ge 0$ for $n = 1,\dots,15$;
-2. a selected **Weil explicit-formula** test case matching to $0.07\%$ relative error;
-3. a restricted **Suzuki-kernel positivity** experiment with zero violations in one scripted random-combination test;
-4. a finite-difference **screw-function monotonicity** diagnostic, where negative spikes appear at zeta-zero locations.
+The strongest clean result is a finite sanity check: the Li-coefficient estimates $\lambda_n$ are positive for $n=1,\dots,15$. This is expected and should be read as a pipeline check, not as a new finding. The more interesting part is obstruction mapping. A single selected Weil explicit-formula computation matches to about $0.068\%$, but eight neighboring test-function runs fail at tens-to-hundreds of percent relative error under the current normalization/truncation. Likewise, one restricted kernel-positivity script has zero violations, while broader exploratory tests produce many negative values.
 
-The results are consistent with the Suzuki/Weil/Li positivity bridge, but they do not prove RH. The main proof obstruction remains the same: one must prove the relevant positivity condition for the full admissible test class, not merely for finite numerical samples.
+The conclusion is therefore negative-but-useful: the Suzuki/Weil/Li route remains a real RH-equivalent framework, but the current implementation does not yet supply a reliable bridge. The next mathematical task is to repair or reject the Weil normalization and kernel admissibility assumptions.
 
 ---
 
-## 1. Introduction
+## 1. Purpose and Boundary
 
-The Riemann Hypothesis (RH) states that all non-trivial zeros of the Riemann zeta function lie on the critical line $\Re(s) = \tfrac{1}{2}$. Suzuki (2023) introduced the **screw function**
+Suzuki's 2023 work introduces a screw function corresponding to the Riemann zeta-function and gives several criteria equivalent to RH, including an analog of Weil positivity or Li's criterion. This makes the framework a credible target for reproducible experimental mathematics.
 
-$$\Psi(t) = \arg \xi(\tfrac{1}{2}+it)$$
-
-where $\xi(s) = \tfrac{s}{2}\pi^{-s/2}\Gamma(s/2)\zeta(s)$ is the completed zeta function, and proved RH-equivalence to several positivity criteria involving $\Psi(t)$.
-
-This paper provides a cautious numerical exploration of selected criteria for the first 90 non-trivial zeros ($\gamma \le 213.8$). The phrase "selected" is important: the computations test finite, implementation-dependent samples and should not be read as a proof.
+This note does **not** claim to prove RH. It maps what the current computations reproduce, what they fail to reproduce, and which obstructions must be cleared before the project can become a serious positivity bridge.
 
 ---
 
-## 2. Background
+## 2. Data and Reproducibility
 
-### 2.1 Suzuki's Screw Function and Kernel
+The computations use the first 90 non-trivial zero ordinates:
 
-The completed zeta function $\xi(s)$ is entire and satisfies $\xi(s) = \xi(1-s)$. The screw function $\Psi(t) = \arg \xi(\tfrac{1}{2}+it)$ is continuous, odd, and satisfies $\Psi(\gamma_k) = k\pi$ at the $k$-th zero.
+- Input fixture: `data/fixtures/zeta_zeros_90.csv`
+- Range: $\gamma_1 = 14.134725141734693$ to $\gamma_{90}=213.80520946815828$
+- Recorded precision: decimal ordinates as listed in the fixture
+- Main scripts: `scripts/suzuki_validation.py`, `scripts/build_D_CC.py`, `scripts/positivity_test.py`
+- Main result files: `results/suzuki_validation.json`, `results/d_cc_decomposition.json`, `results/positivity_exploration.json`
 
-Suzuki proved RH is equivalent to:
+Environment recorded during the run:
 
-1. **Kernel positivity:** $G_g(t,u) = g(t-u) - g(t) - g(-u) + g(0)$ with $g = -\Psi$ is positive semi-definite on the Weil test class (Schwartz functions with $\hat f(\pm\tfrac{1}{2})=0$).
-2. **Screw function zeros:** $\Psi(t)$ has no zeros in certain intervals.
-3. **Monotonicity:** $\Psi'(t) \ge 0$ in the distributional sense.
-
-### 2.2 Li Coefficients
-
-Li (1997) introduced $\lambda_n = \sum_\rho [1 - (1 - 1/\rho)^n]$; RH $\iff$ $\lambda_n \ge 0$ for all $n \ge 1$ (Bombieri & Lagarias, 1999).
-
-### 2.3 Weil Explicit Formula
-
-For $f \in \mathcal{S}(\mathbb{R})$ with $\hat f(\pm\tfrac{1}{2})=0$:
-
-$$\sum_\gamma |\hat f(\gamma)|^2 + \sum_{m\ge 1} |\hat f(-2m-\tfrac{1}{2})|^2 + |\hat f(-\tfrac{1}{2})|^2 + |\hat f(\tfrac{1}{2})|^2 = \sum_{n\ge 2} \frac{\Lambda(n)}{\sqrt{n}} (|\hat f(\log n)|^2 + |\hat f(-\log n)|^2) + \frac{1}{2\pi}\int |\hat f(\xi)|^2 \Re\,\psi(\tfrac{1}{4}+\tfrac{i\xi}{2})\,d\xi$$
-
-Positivity of the left side is RH-equivalent.
+| Package | Version |
+|---|---|
+| Python | 3.13.5 |
+| NumPy | 2.3.3 |
+| mpmath | 1.3.0 |
+| SymPy | 1.14.0 |
 
 ---
 
-## 3. Numerical Methods
+## 3. Results
 
-### 3.1 Data
+### 3.1 Li Coefficients: Sanity Check Passed
 
-- **Zeta zeros:** First 90 verified zeros ($\gamma_1 = 14.1347$, $\gamma_{90} = 213.805$)
-- **Precision:** mpmath 50 digits; NumPy double precision
-- **Reproducibility:** All code in Python with pinned dependencies
-
-### 3.2 Screw Function Computation
-
-$\Psi(t) = \arg \xi(\tfrac{1}{2}+it)$ computed by **phase unwrapping**:
-
-1. Evaluate $\xi(\tfrac{1}{2}+it)$ via mpmath
-2. Wrapped phase $\phi_w(t) \in (-\pi,\pi]$
-3. Unwrap jumps: if $\phi_w(t_i)-\phi_w(t_{i-1}) > \pi$, subtract $2\pi$
-4. Grid: $t \in [0, 100]$, $dt = 0.05$ (2001 points)
-
-### 3.3 Suzuki Kernel
-
-$g(t) = -\Psi(t)$ is even. Kernel built by interpolation on $[-50, 50]$ with $dt = 0.1$:
-
-$$G_g(t,u) = g(t-u) - g(t) - g(-u) + g(0)$$
-
-### 3.4 Test Functions
-
-**Weil test class target:** $\hat f(\pm\tfrac{1}{2}) = 0$
-
-- **Hermite/Gaussian basis functions** are used as implementation probes and controls. They should not all be treated as admissible Weil-test functions without checking the Fourier-side vanishing conditions.
-- **Modulated Gaussian candidates** are used for the explicit-formula checks. The current code enforces/assumes the boundary condition at $\pm\tfrac{1}{2}$ for the selected $\lambda=1$ experiment; this normalization should be independently reviewed before journal submission.
-
----
-
-## 4. Results
-
-### 4.1 Li Coefficients $\lambda_n \ge 0$
+The finite Li-coefficient estimates are positive for $n=1,\dots,15$:
 
 | $n$ | $\lambda_n$ |
-|---|---|
+|---:|---:|
 | 1 | 0.01981558 |
 | 2 | 0.07922525 |
 | 3 | 0.17811790 |
@@ -111,118 +70,77 @@ $$G_g(t,u) = g(t-u) - g(t) - g(-u) + g(0)$$
 | 14 | 3.76863128 |
 | 15 | 4.30712790 |
 
-**All positive** for this finite calculation — consistent with RH, but far weaker than Li's all-$n$ criterion.
+Interpretation: this confirms the local pipeline is behaving plausibly on a well-known finite test. It is expected from prior computation and is not a new RH result.
 
----
+### 3.2 Weil Explicit Formula: One Audited Pass, Eight Quarantined Failures
 
-### 4.2 Weil Explicit Formula
+The current strongest explicit-formula calculation is:
 
-Selected test function: $f(t) = \tfrac{1}{2}(1-\cos(t/2))e^{-t^2}$ (modulated Gaussian, $\lambda=1$, using the current code's Fourier-side normalization).
-
-| Component | Value |
-|---|---|
+| Quantity | Value |
+|---|---:|
+| Test case | `gaussian_l1` |
 | Left side $L(f)$ | 5.68304939 |
 | Right side $R(f)$ | 5.67917472 |
 | Difference | 0.00387467 |
-| Relative error | **0.07%** |
+| Relative error | 0.068179% |
 
-**Sources of 0.07% error:**
-- Finite number of zeros (90)
-- Prime sum truncation at $e^{15} \approx 3.3\times 10^6$
-- Gamma integral asymptotic for $\xi > 10$
-- Finite-precision arithmetic
+This is not enough to claim a working implementation of the Weil identity. The same script reports eight other test cases with relative errors ranging from about 35% to 170%. Those rows are quarantined as an audit problem, not presented as supporting evidence. See `docs/WEIL_TABLE_AUDIT.md` and `results/d_cc_decomposition.json`.
 
-This is the strongest numerical check in the current paper. Other slower-decay or less controlled test functions in `results/d_cc_decomposition.json` do not match at this precision under the present truncation scheme, so the current evidence should be reported as a selected successful check rather than a general verification.
+Interpretation: either the current normalization/truncation is wrong for most test families, or the isolated `gaussian_l1` agreement is partly coincidental. This must be repaired before the note is ready for arXiv.
 
----
+### 3.3 Kernel Positivity: Restricted Positive Family, Broad Negative Exploration
 
-### 4.3 Suzuki Kernel Positivity
+Two facts must be stated together:
 
-$Q(f) = \iint f(t)f(u)G_g(t,u)\,dt\,du$ on Weil test class:
+- The restricted random-combination run in `scripts/suzuki_validation.py` reports 0/100 negative trials, with minimum $Q \approx -4.49\times 10^{-16}$.
+- The broader exploration in `results/positivity_exploration.json` reports 162/200 negative random trials.
 
-| Scripted Test Family | $Q(f)$ | Result |
-|---|---|---|
-| Restricted random-combination run in `suzuki_validation.py` | Min $Q = -4.5\times 10^{-16}$ | 0/100 violations within numerical tolerance |
+Interpretation: the current kernel experiment does not establish positivity on the admissible test class. It shows that a narrow scripted family behaves non-negatively to numerical tolerance, while broader naive tests are negative. The next gate is to define the admissible space and kernel normalization precisely enough that positivity is a theorem or the route is rejected.
 
-This is a useful reproducibility check, not a positivity proof. A broader exploratory script, `results/positivity_exploration.json`, produces many negative values outside the currently filtered/admissible family, so the next mathematical task is to formalize the test class and kernel normalization before using this as evidence.
+### 3.4 Screw-Function Monotonicity: Diagnostic Only
 
----
+Finite differencing of the computed screw function gives 30 negative grid values, with minimum derivative about $-31.4159$.
 
-### 4.4 Screw Function Monotonicity
-
-Finite-differencing $\Psi'(t)$ yields 30 negative values (min $-31.4159$) out of 2001 points.
-
-**Diagnosis:** Negative spikes occur near zeta zeros $\gamma_k$, where phase unwrapping and finite differencing are delicate. These spikes are consistent with a numerical artifact, but the monotonicity statement itself must be justified from Suzuki's theoretical framework rather than inferred from the finite-difference plot alone.
+Interpretation: these values are consistent with phase-unwrapping and finite-difference artifacts near zero ordinates, but the numerical plot does not prove distributional monotonicity. The monotonicity criterion must be justified from Suzuki's framework, not inferred from this diagnostic.
 
 ---
 
-## 5. Discussion
+## 4. Obstructions Identified
 
-### Scope
-- **90 zeros** ($\gamma \le 213.8$)
-- **Test families:** finite Hermite/Gaussian probes, selected modulated Gaussian explicit-formula checks, and random combinations from one scripted restricted family
-- Strongest current result: one explicit-formula check at $0.07\%$ relative error
+1. The Weil explicit-formula implementation currently works in one selected case and fails in eight nearby cases.
+2. Kernel positivity is not observed in broader naive exploration.
+3. The admissible test class is not yet formalized tightly enough for the experiments to be proof-relevant.
+4. Code-level Fourier-side boundary assumptions must be replaced with analytic verification for every proposed test family.
 
-### Limitations
-- Numerical methods cannot prove positivity for **all** functions in the test class
-- Li coefficients use only 90 zeros (literature uses thousands)
-- Weil verification currently has one strong matching test function; several other current truncation experiments fail or remain inconclusive
-- Kernel positivity depends on the admissible test class and normalization, which need formal review
-
-### Significance
-This work provides:
-1. Independent reproducible implementation of screw function and kernel
-2. One term-by-term Weil formula check with quantified error
-3. A documented positivity-testing workflow that can now be audited and strengthened
+These are useful failures. They define the next mathematical work.
 
 ---
 
-## 6. Conclusion
+## 5. Next Gates
 
-The project has a credible numerical-reproducibility contribution, but not a bridge proof. The current status is:
-
-| Criterion | Result |
-|---|---|
-| Li coefficients $\lambda_n \ge 0$ | ✅ PASS ($n=1\dots15$) |
-| Weil explicit formula | ✅ PASS for selected $\lambda=1$ test (0.07% error); other current tests are inconclusive/failing under truncation |
-| Suzuki kernel positivity | ⚠️ PASS in one restricted script; broad exploratory tests expose negative cases requiring audit |
-| $\Psi'(t) \ge 0$ | ⚠️ Finite-difference diagnostic only |
-
-**Essential blockade remains:** Proving $Q(f) \ge 0$ for **all** valid test functions is equivalent to RH itself and requires a theoretical proof, not numerical verification.
+1. Debug the Weil normalization/truncation until the quarantined rows either converge or are mathematically excluded.
+2. Prove or explicitly reject the admissibility of each test family.
+3. Re-run kernel positivity only after the admissible function space is fixed.
+4. Keep Li coefficients as a sanity check, not the headline result.
+5. Prepare arXiv only after the obstruction mapping is explicit and no table asks readers to ignore most rows.
 
 ---
 
-## 7. Code Availability
+## 6. Publication Positioning
 
-All source code, results, and environment are packaged for repository release.
+The best current genre is an Experimental Mathematics-style obstruction note:
 
-- **Key scripts:** `build_D_CC.py`, `suzuki_validation.py`, `positivity_test.py`
-- **Results:** `results/suzuki_validation.json`, `results/d_cc_decomposition.json`
+> Finite Li positivity is reproduced; naive Weil-form and kernel-positivity implementations expose precise normalization and admissibility obstructions in Suzuki's screw-function framework.
+
+This is potentially publishable because it is anchored to a real peer-reviewed RH-equivalent framework and makes no proof claim. It is not yet ready as a positive-claims preprint.
 
 ---
 
 ## References
 
-1. Masatoshi Suzuki, "Aspects of the screw function corresponding to the Riemann zeta-function," *J. London Math. Soc.* **108** (2023) 1448–1487. DOI: 10.1112/jlms.12785; arXiv:2206.03682
-2. Xian-Jin Li, "The Positivity of a Sequence of Numbers and the Riemann Hypothesis," *J. Number Theory* **65** no. 2 (1997) 325–333. DOI: 10.1006/jnth.1997.2137
-3. E. Bombieri & J.C. Lagarias, "Complements to Li's Criterion for the Riemann Hypothesis," *J. Number Theory* **77** no. 2 (1999) 274–287. DOI: 10.1006/jnth.1999.2392
-4. A. Weil, "Sur les 'formules explicites' de la théorie des nombres premiers," *Comm. Sém. Math. Univ. Lund [Medd. Lunds Univ. Mat. Sem.]* Tome Supplémentaire (1952) 252–265
-5. A.M. Odlyzko, "On the distribution of spacings between zeros of the zeta function," *Math. Comp.* **48** (1987) 273–308
-
----
-
-## Appendix A: Computational Environment
-
-| Package | Version |
-|---|---|
-| Python | 3.13.5 |
-| NumPy | 2.3.3 |
-| mpmath | 1.3.0 |
-| SymPy | 1.14.0 |
-| Standard library | — |
-
-All code is MIT licensed and available at the repository.
-
----
-
-*End of paper.*
+1. Masatoshi Suzuki, "Aspects of the screw function corresponding to the Riemann zeta-function," *Journal of the London Mathematical Society* **108** no. 4 (2023), 1448-1487. DOI: 10.1112/jlms.12785; arXiv:2206.03682.
+2. Xian-Jin Li, "The Positivity of a Sequence of Numbers and the Riemann Hypothesis," *Journal of Number Theory* **65** no. 2 (1997), 325-333. DOI: 10.1006/jnth.1997.2137.
+3. Enrico Bombieri and Jeffrey C. Lagarias, "Complements to Li's Criterion for the Riemann Hypothesis," *Journal of Number Theory* **77** no. 2 (1999), 274-287. DOI: 10.1006/jnth.1999.2392.
+4. Andre Weil, "Sur les 'formules explicites' de la theorie des nombres premiers," *Comm. Sem. Math. Univ. Lund [Medd. Lunds Univ. Mat. Sem.]* Tome Supplementaire (1952), 252-265.
+5. Andrew M. Odlyzko, "On the distribution of spacings between zeros of the zeta function," *Mathematics of Computation* **48** no. 177 (1987), 273-308.
+6. Xavier Gourdon, "The $10^{13}$ first zeros of the Riemann Zeta function, and zeros computation at very large height," unpublished manuscript, 2004.

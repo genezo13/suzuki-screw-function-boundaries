@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Weil Explicit Formula Verification with ANALYTIC Fourier transforms.
+Weil Explicit Formula Audit with ANALYTIC Fourier transforms.
 
 Uses exact f̂(ξ) for test functions to avoid numerical cancellation at high frequencies.
 This allows accurate computation of the sum over zeros at high ordinates.
@@ -57,6 +57,21 @@ ZETA_ZERO_ORDINATES = np.array([
     205.5772204356893, 207.94239725304175, 209.52698503463553,
     211.01805119526274, 212.56438527810397, 213.80520946815828
 ], dtype=float)
+
+ZETA_ZERO_SOURCE = "embedded fallback"
+
+
+def load_zeta_zero_ordinates() -> np.ndarray:
+    """Load pinned zeta-zero ordinates from the reproducibility fixture."""
+    global ZETA_ZERO_SOURCE
+    fixture = ROOT / "data" / "fixtures" / "zeta_zeros_90.csv"
+    if fixture.exists():
+        ZETA_ZERO_SOURCE = str(fixture.relative_to(ROOT))
+        return np.loadtxt(fixture, delimiter=",", skiprows=1, usecols=1, dtype=float)
+    return ZETA_ZERO_ORDINATES
+
+
+ZETA_ZERO_ORDINATES = load_zeta_zero_ordinates()
 
 
 # =============================================================================
@@ -311,9 +326,9 @@ def compute_decomposition(f: TestFunction,
 # =============================================================================
 
 def main():
-    print("Weil Explicit Formula Verification (Analytic f̂)")
+    print("Weil Explicit Formula Audit (Analytic f̂)")
     print("=" * 80)
-    print(f"Using {len(ZETA_ZERO_ORDINATES)} non-trivial zeros")
+    print(f"Using {len(ZETA_ZERO_ORDINATES)} non-trivial zeros from {ZETA_ZERO_SOURCE}")
     
     # t_max_for_primes controls how far we sum Λ(n) - use reasonable bound
     # For our test functions, f̂(log n) decays, so we don't need infinite sum
@@ -347,6 +362,7 @@ def main():
         
         results.append({
             "name": name,
+            "audit_status": "selected_pass" if res.rel_error < 0.1 else "quarantined_needs_normalization_audit",
             "zeros_sum": float(res.zeros_sum),
             "trivial_sum": float(res.trivial_sum),
             "poles": float(res.poles),
@@ -380,10 +396,6 @@ def main():
     
     print(f"\nDigamma cache size: {len(_digamma_cache)}")
     print(f"Psi grid cache size: {len(_psi_grid)}")
-
-
-if __name__ == "__main__":
-    main()
 
 
 if __name__ == "__main__":

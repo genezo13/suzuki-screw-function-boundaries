@@ -1,4 +1,10 @@
 {
+  "input_data": {
+    "zero_source": "data/fixtures/zeta_zeros_90.csv",
+    "zero_count": 90,
+    "gamma_min": 14.134725141734693,
+    "gamma_max": 213.80520946815827
+  },
   "screw_derivative": {
     "min_derivative": -31.41592653589793,
     "negative_derivative_count": 30,

@@ -67,6 +67,21 @@ ZETA_ZERO_ORDINATES = np.array([
     211.01805119526274, 212.56438527810397, 213.80520946815828
 ], dtype=float)
 
+ZETA_ZERO_SOURCE = "embedded fallback"
+
+
+def load_zeta_zero_ordinates() -> np.ndarray:
+    """Load pinned zeta-zero ordinates from the reproducibility fixture."""
+    global ZETA_ZERO_SOURCE
+    fixture = ROOT / "data" / "fixtures" / "zeta_zeros_90.csv"
+    if fixture.exists():
+        ZETA_ZERO_SOURCE = str(fixture.relative_to(ROOT))
+        return np.loadtxt(fixture, delimiter=",", skiprows=1, usecols=1, dtype=float)
+    return ZETA_ZERO_ORDINATES
+
+
+ZETA_ZERO_ORDINATES = load_zeta_zero_ordinates()
+
 
 # =============================================================================
 # SCREW FUNCTION Ψ(t) = arg ξ(1/2+it) (continuous, unwrapped)
@@ -440,6 +455,12 @@ def main():
     
     # Save results
     results = {
+        "input_data": {
+            "zero_source": ZETA_ZERO_SOURCE,
+            "zero_count": int(len(ZETA_ZERO_ORDINATES)),
+            "gamma_min": float(ZETA_ZERO_ORDINATES[0]),
+            "gamma_max": float(ZETA_ZERO_ORDINATES[-1]),
+        },
         "screw_derivative": deriv_result,
         "li_coefficients": li_result,
         "kernel_positivity": {"all_pass": bool(all_pass)},

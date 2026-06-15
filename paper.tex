@@ -1,5 +1,5 @@
 % =============================================================================
-% NUMERICAL EXPERIMENTS WITH SUZUKI SCREW-FUNCTION RH-EQUIVALENT CRITERIA
+% NUMERICAL EXPERIMENTS AND OBSTRUCTION MAPPING FOR SUZUKI SCREW-FUNCTION CRITERIA
 % =============================================================================
 % This paper documents reproducible numerical experiments around
 % RH-equivalent criteria derived from Suzuki's screw-function framework.
@@ -26,7 +26,7 @@
 
 \geometry{margin=1in}
 
-\title{Numerical Experiments with Suzuki Screw-Function Criteria\\for the Riemann Hypothesis}
+\title{Numerical Experiments and Obstruction Mapping for Suzuki Screw-Function Criteria\\toward the Riemann Hypothesis}
 \author{Alberto Farinez}
 \date{\today}
 
@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-We present reproducible numerical experiments around Riemann Hypothesis-equivalent criteria associated with Suzuki's screw-function framework. For the first 90 non-trivial zeta zeros, the current implementation checks: (1) the Li coefficients $\lambda_n \ge 0$ for $n = 1,\dots,15$; (2) one selected Weil explicit-formula test case matching to $0.07\%$ relative error; (3) a restricted Suzuki-kernel positivity experiment with zero violations in one random-combination script; and (4) a finite-difference screw-function monotonicity diagnostic, where negative spikes appear near zeta-zero locations. The results are consistent with the Suzuki/Weil/Li positivity bridge, but they do not prove RH. The main proof obstruction remains the same: one must prove the relevant positivity condition for the full admissible test class, not merely for finite numerical samples.
+We report reproducible numerical experiments around Riemann Hypothesis-equivalent criteria associated with Suzuki's screw-function framework. The experiments use the first 90 non-trivial zeta-zero ordinates, pinned as a data fixture. The strongest clean result is a finite sanity check: the Li-coefficient estimates $\lambda_n$ are positive for $n=1,\dots,15$. This is expected and should be read as a pipeline check, not as a new finding. The more interesting part is obstruction mapping. A single selected Weil explicit-formula computation matches to about $0.068\%$, but eight neighboring test-function runs fail at tens-to-hundreds of percent relative error under the current normalization/truncation. Likewise, one restricted kernel-positivity script has zero violations, while broader exploratory tests produce many negative values. The conclusion is therefore negative but useful: the current implementation does not yet supply a reliable RH bridge.
 \end{abstract}
 
 \tableofcontents
@@ -55,13 +55,13 @@ where positivity means $Q(f) = \iint f(t)f(u)G_g(t,u)\,dt\,du \ge 0$ for all $f$
 
 This paper provides a cautious numerical exploration of selected criteria for the first 90 non-trivial zeta zeros ($\gamma \le 213.8$). The phrase ``selected'' is important: the computations test finite, implementation-dependent samples and should not be read as a proof. Our contributions are:
 \begin{enumerate}
-    \item Verification of the Li coefficients $\lambda_n \ge 0$ for $n=1,\dots,15$.
-    \item One term-by-term Weil explicit-formula check matching to $0.07\%$ error.
-    \item Positivity testing of the Suzuki kernel $G_g$ in one restricted numerical family: zero violations in 100 random linear combinations.
-    \item Diagnosis of finite-difference screw-function monotonicity artifacts near zeta zeros.
+    \item Reproduction of the finite Li coefficient sanity check $\lambda_n \ge 0$ for $n=1,\dots,15$.
+    \item Identification of an explicit-formula obstruction: one selected pass and eight quarantined failures.
+    \item Identification of a kernel-positivity obstruction: a restricted non-negative family but many broader negative exploratory trials.
+    \item Documentation of finite-difference screw-function monotonicity artifacts near zeta zeros.
 \end{enumerate}
 
-All results are fully reproducible with the provided code. This work makes no claim to proving RH; it is a numerical verification contribution in the spirit of \cite{odlyzko1987, gourdon2004}.
+All results are fully reproducible with the provided code. This work makes no claim to proving RH; it is an obstruction-mapping numerical note in the spirit of experimental mathematics.
 
 \section{Background and RH-Equivalent Criteria}
 
@@ -102,7 +102,7 @@ where $\psi(s) = \Gamma'(s)/\Gamma(s)$ is the digamma function. The left side is
 \section{Numerical Methods}
 
 \subsection{Zeta Zeros}
-We use the first 90 non-trivial zeros $\gamma_1,\dots,\gamma_{90}$ from verified tables \cite{odlyzko_web}, with $\gamma_1 \approx 14.1347$ and $\gamma_{90} \approx 213.805$.
+We use the first 90 non-trivial zeros $\gamma_1,\dots,\gamma_{90}$ from verified tables \cite{odlyzko_web}, with $\gamma_1 = 14.134725141734693$ and $\gamma_{90} = 213.80520946815828$. The exact ordinates used in the computation are pinned in \texttt{data/fixtures/zeta\_zeros\_90.csv}.
 
 \subsection{Screw Function Computation}
 The screw function $\Psi(t) = \arg \xi(\tfrac{1}{2}+it)$ is computed by phase unwrapping:
@@ -168,35 +168,35 @@ $n$ & $\lambda_n$ \\
 
 All $\lambda_n > 0$ in this finite calculation, consistent with RH. This is far weaker than Li's all-$n$ criterion \cite{li1997, bombieri1999}.
 
-\subsection{Weil Explicit Formula Verification}
+\subsection{Weil Explicit Formula Audit}
 For the selected test function $f(t) = \tfrac{1}{2}(1-\cos(t/2))e^{-t^2}$ (modulated Gaussian with $\lambda=1$, using the current code's Fourier-side normalization), we compute both sides of the explicit formula:
 
 \begin{table}[H]
 \centering
-\caption{Weil explicit formula verification. Left side = spectral sum, Right side = prime sum + gamma term.}
+\caption{Selected Weil explicit-formula check. Left side = spectral sum, Right side = prime sum + gamma term.}
 \label{tab:weil}
-\begin{tabular}{lrr}
+\begin{tabular}{lr}
 \toprule
 Component & Value \\
 \midrule
 Left side $L(f)$ & 5.68304939 \\
 Right side $R(f)$ & 5.67917472 \\
 Difference & 0.00387467 \\
-Relative error & 0.07\% \\
+Relative error & 0.068179\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The sum is over 90 zeros plus the current trivial-zero, pole, prime, and gamma-term truncations. The gamma term is computed by numerical integration with asymptotic $\Re\,\psi(\tfrac{1}{4}+i\xi/2) \sim \log(\xi/2)$ for $\xi > 10$. The $0.07\%$ error is attributable to: (a) finite number of zeros, (b) prime sum truncation at $e^{15} \approx 3.3\times 10^6$, (c) gamma integral approximation, and (d) finite-precision arithmetic. Other slower-decay or less controlled test functions in \texttt{results/d\_cc\_decomposition.json} do not match at this precision under the present truncation scheme, so this should be reported as a selected successful check rather than a general verification.
+The sum is over 90 zeros plus the current trivial-zero, pole, prime, and gamma-term truncations. This is the only current audited pass. Eight other test cases in \texttt{results/d\_cc\_decomposition.json} have relative errors from about $35\%$ to $170\%$ and are quarantined in \texttt{docs/WEIL\_TABLE\_AUDIT.md}. The correct interpretation is obstruction mapping: either the broad normalization/truncation is wrong, some test functions are inadmissible, or the isolated agreement is partly coincidental.
 
-\subsection{Suzuki Kernel Positivity}
+\subsection{Suzuki Kernel Positivity Audit}
 We test $Q(f) = \iint f(t)f(u)G_g(t,u)\,dt\,du$ on the Weil test class.
 
 \begin{table}[H]
 \centering
 \caption{Restricted positivity test results for the Suzuki kernel $G_g$.}
 \label{tab:positivity}
-\begin{tabular}{llcc}
+\begin{tabular}{llc}
 \toprule
 Scripted test family & $Q(f)$ & Result \\
 \midrule
@@ -205,64 +205,56 @@ Restricted random-combination run in \texttt{suzuki\_validation.py} & $-4.5\time
 \end{tabular}
 \end{table}
 
-This is a useful reproducibility check, not a positivity proof. A broader exploratory script, \texttt{results/positivity\_exploration.json}, produces many negative values outside the currently filtered/admissible family, so the next mathematical task is to formalize the test class and kernel normalization before using this as evidence.
+This restricted run must be read together with the broader exploration: \texttt{results/positivity\_exploration.json} reports 162 negative random trials out of 200. The present kernel experiment therefore does not establish positivity on the admissible class. It shows that a narrow scripted family behaves non-negatively to numerical tolerance while broader naive tests are negative.
 
 \subsection{Screw Function Monotonicity}
 The derivative $\Psi'(t)$ computed by finite-differencing shows 30 negative values out of 2001 points, with minimum $-31.4159$. These spikes occur near zeta zeros $\gamma_k$, where phase unwrapping and finite differencing are delicate. The spikes are consistent with numerical artifacts, but the monotonicity statement itself must be justified from Suzuki's theoretical framework rather than inferred from the finite-difference diagnostic alone.
 
-\section{Discussion}
+\section{Discussion: Obstructions Identified}
 
 \subsection{Scope of Exploration}
 Our numerical exploration covers:
 \begin{itemize}
     \item 90 zeta zeros ($\gamma \le 213.8$).
     \item Test families: finite Hermite/Gaussian probes, selected modulated Gaussian explicit-formula checks, and random combinations from one scripted restricted family.
-    \item Strongest current result: one explicit-formula check at $0.07\%$ relative error.
+    \item Strongest current result: finite Li positivity as a sanity check, plus one selected explicit-formula match at $0.068\%$ relative error.
 \end{itemize}
-This is a \textbf{verification}, not a proof. Numerical methods cannot establish positivity for \textit{all} functions in the test class; they can only fail to find counterexamples.
-
-\subsection{Relation to Previous Work}
-Our results are consistent with the literature:
-\begin{itemize}
-    \item Li \cite{li1997} computed $\lambda_n$ for thousands of zeros and found all positive.
-    \item Suzuki \cite{suzuki2023} proved the equivalence of the criteria.
-    \item Our term-by-term Weil verification ($0.07\%$ error) provides a new check of the explicit formula for a specific valid test function.
-\end{itemize}
+This is an obstruction map, not a proof. Numerical methods cannot establish positivity for \textit{all} functions in the test class; they can only expose failures or support carefully delimited finite checks.
 
 \subsection{Limitations}
 \begin{itemize}
-    \item The Li coefficient verification uses only 90 zeros; Li \cite{li1997} used thousands.
-    \item The Weil verification currently has one strong matching test function; several other current truncation experiments fail or remain inconclusive.
-    \item The kernel positivity test samples a finite restricted family; it cannot prove positivity for the whole admissible subspace.
+    \item The Li coefficient check uses only 90 zeros and is expected from prior computation.
+    \item The Weil explicit-formula implementation currently has one selected matching test function and eight quarantined failures.
+    \item The kernel positivity test is non-negative in one restricted family but negative in broader naive exploration.
     \item The screw monotonicity diagnostic is not a substitute for the theoretical distributional argument.
 \end{itemize}
 
-\subsection{Significance for RH}
-The Suzuki/Weil/Li route is a \textbf{valid RH-equivalent framework}. Our numerical work adds:
+\subsection{Next Gates}
+The Suzuki/Weil/Li route is a valid RH-equivalent framework, but the current computation does not yet supply a bridge. The next gates are:
 \begin{enumerate}
-    \item An independent, reproducible implementation of the screw function and kernel.
-    \item A term-by-term Weil formula check with quantified error.
-    \item Positivity testing on a concrete basis of the Weil test class.
+    \item Debug the Weil normalization/truncation until quarantined rows converge or are mathematically excluded.
+    \item Prove or reject the admissibility of each test family.
+    \item Re-run kernel positivity only after the admissible function space is fixed.
+    \item Keep Li coefficients as a sanity check, not the headline result.
 \end{enumerate}
-This constitutes a numerical verification contribution. It does not, and cannot, constitute a proof of RH.
 
 \section{Conclusion}
 
-We have produced a reproducible numerical note around computable Suzuki/Weil/Li criteria for the first 90 zeta zeros:
+We have produced a reproducible obstruction-mapping note around computable Suzuki/Weil/Li criteria for the first 90 zeta zeros:
 \begin{enumerate}
     \item Li coefficients $\lambda_n \ge 0$ for $n=1,\dots,15$.
-    \item One selected Weil explicit-formula identity check matching to $0.07\%$ error.
-    \item Suzuki kernel $G_g$ with zero violations in one restricted 100-trial script, but negative cases in broader exploratory tests requiring audit.
+    \item One selected Weil explicit-formula identity check matching to $0.068\%$ error, with eight neighboring failures quarantined.
+    \item Suzuki kernel $G_g$ with zero violations in one restricted 100-trial script, but 162/200 negative cases in broader exploratory tests.
     \item Screw function monotonicity diagnostics whose finite-difference spikes require theoretical interpretation.
 \end{enumerate}
 
-All code is reproducible and available online. This work provides a solid numerical foundation for the Suzuki criteria but leaves the essential theoretical step—the positivity proof for the full test class—as an open problem equivalent to RH itself.
+All code is reproducible and available online. The work is worth developing, but the honest current result is obstruction mapping rather than a positive RH bridge.
 
 \section*{Data and Code Availability}
 All source code, results, and computational environment are packaged for repository release.
 
 \section*{Acknowledgments}
-We thank the authors of mpmath, NumPy, and the zeta zero databases for making this verification possible.
+We thank the authors of mpmath, NumPy, and the zeta zero databases for making this computation possible.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

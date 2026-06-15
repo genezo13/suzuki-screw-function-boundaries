@@ -1,6 +1,7 @@
 [
   {
     "name": "gaussian_l05",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 1.0722296136070373e-86,
     "trivial_sum": 0.012129411150875334,
     "poles": 9.786699274828413,
@@ -13,6 +14,7 @@
   },
   {
     "name": "gaussian_l1",
+    "audit_status": "selected_pass",
     "zeros_sum": 1.2977882487272897e-43,
     "trivial_sum": 0.1381578188387371,
     "poles": 5.544891571951024,
@@ -25,6 +27,7 @@
   },
   {
     "name": "gaussian_l2",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 3.192617275886986e-22,
     "trivial_sum": 0.33924014672673514,
     "poles": 2.951253176821102,
@@ -37,6 +40,7 @@
   },
   {
     "name": "exponential_l05",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 3.708234255101707e-05,
     "trivial_sum": 0.026981518870926872,
     "poles": 8.0,
@@ -49,6 +53,7 @@
   },
   {
     "name": "exponential_l1",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 0.00014747173652960958,
     "trivial_sum": 0.08859249588394118,
     "poles": 5.120000000000001,
@@ -61,6 +66,7 @@
   },
   {
     "name": "exponential_l2",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 0.0005765110080571839,
     "trivial_sum": 0.19262127725781675,
     "poles": 1.7716262975778547,
@@ -73,6 +79,7 @@
   },
   {
     "name": "triangular_t3",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 0.00013721187317855787,
     "trivial_sum": 0.04558044126492361,
     "poles": 110.53175659063955,
@@ -85,6 +92,7 @@
   },
   {
     "name": "triangular_t5",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 0.00014659112085635778,
     "trivial_sum": 0.03690478858881915,
     "poles": 415.24714544966145,
@@ -97,6 +105,7 @@
   },
   {
     "name": "triangular_t8",
+    "audit_status": "quarantined_needs_normalization_audit",
     "zeros_sum": 3.428546756654691e-05,
     "trivial_sum": 0.05307280088706194,
     "poles": 350.02076477733334,
