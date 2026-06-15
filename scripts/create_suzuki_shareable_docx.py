@@ -282,8 +282,14 @@ def main():
     suzuki = load_json("suzuki_validation.json")
     dcc = load_json("d_cc_decomposition.json")
     positivity = load_json("positivity_exploration.json")
+    scaling = load_json("weil_scaling_audit.json")
     selected = next(item for item in dcc if item["name"] == "gaussian_l1")
     quarantined = [item for item in dcc if item["name"] != "gaussian_l1"]
+    gaussian_scan = scaling["gaussian_lambda_scan"]
+    gaussian_focus = [
+        row for row in gaussian_scan
+        if row["lambda"] in {0.9, 1.0, 1.1}
+    ]
 
     doc = setup_document()
 
@@ -319,10 +325,10 @@ def main():
 
     add_callout(
         doc,
-        "Positioning",
-        "This is the most publishable genre for the project so far: a cautious numerical note anchored to Suzuki's "
-        "peer-reviewed screw-function framework. It is not ready as a positive RH-bridge claim; it is useful as an "
-        "obstruction map showing exactly where the naive Weil and kernel implementations fail.",
+        "Boundary",
+        "This note is anchored to Suzuki's peer-reviewed screw-function framework, but it makes no RH proof claim. "
+        "Its contribution is an obstruction map: finite Li sanity checks pass, while the naive Weil and kernel "
+        "implementations expose unresolved normalization, convergence, and admissibility failures.",
     )
 
     doc.add_heading("Abstract", level=1)
@@ -330,11 +336,12 @@ def main():
         doc,
         "This note reports reproducible numerical experiments around RH-equivalent criteria associated with "
         "Suzuki's screw-function framework. The clean result is modest: finite Li-coefficient estimates are positive "
-        "for n=1..15, as expected. The more important result is negative-but-useful. One selected Weil explicit-formula "
-        "case matches to about 0.068%, while eight neighboring test-family runs fail under the current normalization "
-        "and truncation. Kernel positivity is likewise restricted: one hand-built family has no violations, while "
-        "broader naive exploration produces many negative trials. The project therefore remains worth developing, "
-        "but the current artifact is an obstruction map, not a proof bridge.",
+        "for n=1..15, as expected. The more important result is negative-but-useful. One Weil explicit-formula "
+        "case matches to about 0.068%, but a scaling audit shows it is an isolated Gaussian-width crossing rather "
+        "than robust validation. Eight neighboring test-family runs fail under the current normalization and "
+        "truncation. Kernel positivity is likewise restricted: one hand-built family has no violations to "
+        "floating-point tolerance, while broader naive exploration produces many negative trials. The project "
+        "therefore remains worth developing, but the current artifact is an obstruction map, not a proof bridge.",
     )
 
     doc.add_heading("Mathematical Frame", level=1)
@@ -366,19 +373,44 @@ def main():
         color=MUTED,
     )
 
-    doc.add_heading("Weil Explicit Formula: One Pass, Eight Quarantined Failures", level=2)
+    doc.add_heading("Weil Explicit Formula: One Crossing, Eight Quarantined Failures", level=2)
     add_data_table(
         doc,
-        ["Audited Case", "Left", "Right", "Rel. Error", "Status"],
+        ["Closest Row", "Left", "Right", "Rel. Error", "Status"],
         [(
             selected["name"],
             f"{selected['left_total']:.8f}",
             f"{selected['right_total']:.8f}",
             f"{selected['rel_error_percent']:.6f}%",
-            "selected pass only",
+            "diagnostic crossing",
         )],
         [2100, 1700, 1700, 1700, 2160],
         numeric_cols={1, 2, 3},
+    )
+    add_data_table(
+        doc,
+        ["Gaussian lambda", "Left", "Right", "Rel. Error"],
+        [
+            (
+                f"{row['lambda']:.1f}",
+                f"{row['left_total']:.6f}",
+                f"{row['right_total']:.6f}",
+                f"{row['rel_error_percent']:.6f}%",
+            )
+            for row in gaussian_focus
+        ],
+        [2100, 2200, 2200, 2860],
+        numeric_cols={0, 1, 2, 3},
+    )
+    norm = scaling["normalization_scan"]
+    add_callout(
+        doc,
+        "Scaling audit",
+        "The close row is not robust: neighboring Gaussian widths already miss by about 13.50% and 11.58%. "
+        f"A single fitted right-side scale still has {norm['global_right_scale']['median_rel_error_percent']:.4f}% "
+        f"median relative error and {norm['global_right_scale']['max_rel_error_percent']:.4f}% max relative error. "
+        "The failure is not explained by adding more zero ordinates or by one missing global constant.",
+        fill=FILL_WARN,
     )
     add_callout(
         doc,
@@ -398,7 +430,7 @@ def main():
             (
                 "Restricted random combinations",
                 f"0/100 negative; min Q = {suzuki['random_combinations']['min_Q']:.2e}",
-                "Non-negative only in one narrow scripted family.",
+                "Consistent with non-negativity at floating-point precision in one narrow scripted family.",
             ),
             (
                 "Broader positivity exploration",
@@ -407,8 +439,8 @@ def main():
             ),
             (
                 "Finite-difference Psi derivative",
-                f"{suzuki['screw_derivative']['negative_derivative_count']} negative grid values; min {suzuki['screw_derivative']['min_derivative']:.4f}",
-                "Diagnostic only; theoretical monotonicity must come from Suzuki's framework.",
+                f"{suzuki['screw_derivative']['negative_derivative_count']} negative grid values; min = -10*pi",
+                "Phase-unwrapping/grid clue only; theoretical monotonicity must come from Suzuki's framework.",
             ),
         ],
         [2100, 2700, 4560],
@@ -416,9 +448,10 @@ def main():
 
     doc.add_heading("Proof Obligations", level=1)
     for text in [
-        "Debug the Weil normalization/truncation until quarantined rows converge or are mathematically excluded.",
+        "Re-derive the exact Weil/Suzuki normalization before adding more numerical rows.",
         "Replace code-level Fourier-side boundary assumptions with analytic admissibility proofs.",
         "Verify the Fourier-side vanishing condition for every proposed test family without code-level overrides.",
+        "Use test functions whose prime-side sums are provably convergent under the stated normalization.",
         "Re-run kernel positivity only after the admissible function space is fixed.",
         "Keep Li coefficients as a sanity check, not the headline result.",
     ]:
@@ -427,14 +460,6 @@ def main():
         p.paragraph_format.line_spacing = 1.167
         r = p.add_run(text)
         set_run_font(r, size=11, color=INK)
-
-    doc.add_heading("Publication Readiness", level=1)
-    add_para(
-        doc,
-        "Best target after the next repair pass: Experimental Mathematics. The current version should not go to arXiv "
-        "as a positive-claims preprint. It becomes much stronger if the Weil table is repaired, or if the note is "
-        "explicitly submitted as a negative/obstruction-mapping computation around a real RH-equivalent framework.",
-    )
 
     doc.add_heading("References", level=1)
     refs = [

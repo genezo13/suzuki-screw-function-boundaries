@@ -18,6 +18,8 @@ APPENDIX = ROOT / "results" / "appendix_c.md"
 APPENDIX_D = ROOT / "results" / "appendix_d.md"
 HALF_DENSITY_JSON = ROOT / "results" / "half_density_probe.json"
 HALF_DENSITY_NOTE = ROOT / "results" / "half_density_probe.md"
+WEIL_SCALING_JSON = ROOT / "results" / "weil_scaling_audit.json"
+WEIL_SCALING_NOTE = ROOT / "results" / "weil_scaling_audit.md"
 FIXTURES = ROOT / "data" / "fixtures" / "semiprimes.csv"
 README = ROOT / "README.md"
 AUDIT = ROOT / "docs" / "audits" / "spectral_claims_audit.md"
@@ -110,6 +112,24 @@ def main() -> None:
 
     readme = README.read_text(encoding="utf-8")
     check("does **not** claim to prove" in readme, "README contains non-proof boundary")
+
+    check(WEIL_SCALING_JSON.exists(), "Weil scaling audit JSON exists")
+    scaling = json.loads(WEIL_SCALING_JSON.read_text(encoding="utf-8"))
+    check(
+        scaling["diagnosis"]["gaussian_l1_interpretation"] == "scale_crossing_not_robust_validation",
+        "Weil scaling audit demotes gaussian_l1 to scale crossing",
+    )
+    check(
+        scaling["diagnosis"]["single_global_normalization_repairs_table"] is False,
+        "Weil scaling audit rejects single global normalization repair",
+    )
+    gaussian_scan = {row["lambda"]: row for row in scaling["gaussian_lambda_scan"]}
+    check(gaussian_scan[0.9]["rel_error_percent"] > 10, "Weil scaling audit records lambda=0.9 neighbor failure")
+    check(gaussian_scan[1.1]["rel_error_percent"] > 10, "Weil scaling audit records lambda=1.1 neighbor failure")
+    check(
+        WEIL_SCALING_NOTE.exists() and "scale crossing" in WEIL_SCALING_NOTE.read_text(encoding="utf-8"),
+        "Weil scaling note documents scale crossing",
+    )
 
     audit = AUDIT.read_text(encoding="utf-8")
     for label in ["Retrieved", "Inferred", "Conjectural", "Unsupported", "Rejected"]:

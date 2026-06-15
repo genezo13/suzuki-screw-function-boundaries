@@ -13,8 +13,9 @@ Current status:
   gives a real screw-function route connected to Weil/Li-type positivity.
 - The first fifteen finite Li-coefficient estimates are positive in our run,
   which is a useful sanity check but not a new result.
-- One selected Weil explicit-formula test matches to about 0.068% relative
-  error.
+- One Weil explicit-formula row matches to about 0.068% relative error, but a
+  scaling audit now suggests it is a Gaussian-width crossing rather than a
+  stable validation.
 - Eight neighboring Weil-form tests currently fail under the same implementation
   and are now quarantined as a normalization/truncation audit.
 - Kernel positivity is also not established: a narrow scripted family behaves

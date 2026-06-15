@@ -12,8 +12,8 @@ obstruction-mapping paper, not a positive RH-bridge paper.
 The public claim should be:
 
 > Finite Li positivity is reproduced as a sanity check. Naive Weil-form and
-> kernel-positivity implementations expose normalization and admissibility
-> obstructions inside Suzuki's screw-function framework.
+> kernel-positivity implementations expose normalization, convergence, and
+> admissibility obstructions inside Suzuki's screw-function framework.
 
 ## Confirmed
 
@@ -23,8 +23,11 @@ The public claim should be:
   including an analog of Weil positivity or Li's criterion.
 - The first fifteen finite Li-coefficient estimates in
   `results/suzuki_validation.json` are positive.
-- `results/d_cc_decomposition.json` contains one selected Weil explicit-formula
-  match: `gaussian_l1`, relative error about 0.068%.
+- `results/d_cc_decomposition.json` contains one close Weil explicit-formula
+  row: `gaussian_l1`, relative error about 0.068%.
+- `results/weil_scaling_audit.md` diagnoses that close row as a Gaussian-width
+  crossing: neighboring `lambda=0.9` and `lambda=1.1` rows already fail at
+  `13.497024%` and `11.581182%` relative error.
 - The same table contains eight neighboring failures with relative errors from
   about 35% to 170%; these must stay quarantined until repaired or excluded.
 - The restricted random-combination run in `results/suzuki_validation.json`
@@ -36,8 +39,8 @@ The public claim should be:
 - Do not say "comprehensive validation" or "all computable RH-equivalent
   criteria pass." Say "selected numerical experiments."
 - Do not publish the full Weil table as if readers should ignore eight bad rows.
-  Move it to `docs/WEIL_TABLE_AUDIT.md` and keep only the selected audited case
-  in the main note.
+  Move it to `docs/WEIL_TABLE_AUDIT.md` and keep only the close row plus the
+  scaling diagnosis in the main note.
 - Do not present the kernel as proven positive semi-definite. The broader file
   `results/positivity_exploration.json` reports many negative exploratory
   trials, so the admissible test class and normalization need audit.

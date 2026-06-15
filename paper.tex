@@ -35,7 +35,7 @@
 \maketitle
 
 \begin{abstract}
-We report reproducible numerical experiments around Riemann Hypothesis-equivalent criteria associated with Suzuki's screw-function framework. The experiments use the first 90 non-trivial zeta-zero ordinates, pinned as a data fixture. The strongest clean result is a finite sanity check: the Li-coefficient estimates $\lambda_n$ are positive for $n=1,\dots,15$. This is expected and should be read as a pipeline check, not as a new finding. The more interesting part is obstruction mapping. A single selected Weil explicit-formula computation matches to about $0.068\%$, but eight neighboring test-function runs fail at tens-to-hundreds of percent relative error under the current normalization/truncation. Likewise, one restricted kernel-positivity script has zero violations, while broader exploratory tests produce many negative values. The conclusion is therefore negative but useful: the current implementation does not yet supply a reliable RH bridge.
+We report reproducible numerical experiments around Riemann Hypothesis-equivalent criteria associated with Suzuki's screw-function framework. The experiments use the first 90 non-trivial zeta-zero ordinates, pinned as a data fixture. The strongest clean result is a finite sanity check: the Li-coefficient estimates $\lambda_n$ are positive for $n=1,\dots,15$. This is expected and should be read as a pipeline check, not as a new finding. The more interesting part is obstruction mapping. A single Weil explicit-formula computation at \texttt{gaussian\_l1} matches to about $0.068\%$, but a scaling audit shows this is an isolated Gaussian-width crossing rather than robust validation. Eight neighboring test-function runs fail at tens-to-hundreds of percent relative error under the current normalization/truncation. Likewise, one restricted kernel-positivity script has zero violations to floating-point tolerance, while broader exploratory tests produce many negative values. The conclusion is therefore negative but useful: the current implementation does not yet supply a reliable RH bridge.
 \end{abstract}
 
 \tableofcontents
@@ -56,7 +56,7 @@ where positivity means $Q(f) = \iint f(t)f(u)G_g(t,u)\,dt\,du \ge 0$ for all $f$
 This paper provides a cautious numerical exploration of selected criteria for the first 90 non-trivial zeta zeros ($\gamma \le 213.8$). The phrase ``selected'' is important: the computations test finite, implementation-dependent samples and should not be read as a proof. Our contributions are:
 \begin{enumerate}
     \item Reproduction of the finite Li coefficient sanity check $\lambda_n \ge 0$ for $n=1,\dots,15$.
-    \item Identification of an explicit-formula obstruction: one selected pass and eight quarantined failures.
+    \item Identification of an explicit-formula obstruction: one Gaussian scale crossing and eight quarantined failures.
     \item Identification of a kernel-positivity obstruction: a restricted non-negative family but many broader negative exploratory trials.
     \item Documentation of finite-difference screw-function monotonicity artifacts near zeta zeros.
 \end{enumerate}
@@ -124,8 +124,8 @@ We build a $1001 \times 1001$ discretization on $[-50, 50]$ with $dt = 0.1$.
 \subsection{Test Functions}
 The Weil test class requires $\hat f(\pm\tfrac{1}{2}) = 0$. We use:
 \begin{itemize}
-    \item \textbf{Hermite/Gaussian basis functions} used as implementation probes and controls. They should not all be treated as admissible Weil-test functions without checking the Fourier-side vanishing conditions.
-    \item \textbf{Modulated Gaussian candidates}: $f(t) = \tfrac{1}{2}(1-\cos(t/2))e^{-\lambda t^2}$ for explicit-formula checks. The current code enforces/assumes the boundary condition at $\pm\tfrac{1}{2}$ for the selected $\lambda=1$ experiment; this normalization should be independently reviewed before journal submission.
+    \item \textbf{Gaussian, exponential, and triangular probes} in \texttt{build\_D\_CC.py}. These are implementation probes for the current explicit-formula decomposition and should not be treated as admissible Weil-test functions without checking the Fourier-side vanishing conditions.
+    \item \textbf{Restricted kernel-test functions} in \texttt{suzuki\_validation.py}, used only as a narrow numerical family. The current code-level boundary assumptions must be replaced by analytic admissibility proofs before any positivity claim is made.
 \end{itemize}
 
 \subsection{Li Coefficients}
@@ -169,11 +169,11 @@ $n$ & $\lambda_n$ \\
 All $\lambda_n > 0$ in this finite calculation, consistent with RH. This is far weaker than Li's all-$n$ criterion \cite{li1997, bombieri1999}.
 
 \subsection{Weil Explicit Formula Audit}
-For the selected test function $f(t) = \tfrac{1}{2}(1-\cos(t/2))e^{-t^2}$ (modulated Gaussian with $\lambda=1$, using the current code's Fourier-side normalization), we compute both sides of the explicit formula:
+For the closest current row, \texttt{gaussian\_l1} in \texttt{build\_D\_CC.py}, we compute both sides of the implemented explicit-formula decomposition:
 
 \begin{table}[H]
 \centering
-\caption{Selected Weil explicit-formula check. Left side = spectral sum, Right side = prime sum + gamma term.}
+\caption{Closest Weil explicit-formula row. Left side = spectral sum, Right side = prime sum + gamma term under the current implementation.}
 \label{tab:weil}
 \begin{tabular}{lr}
 \toprule
@@ -187,7 +187,19 @@ Relative error & 0.068179\% \\
 \end{tabular}
 \end{table}
 
-The sum is over 90 zeros plus the current trivial-zero, pole, prime, and gamma-term truncations. This is the only current audited pass. Eight other test cases in \texttt{results/d\_cc\_decomposition.json} have relative errors from about $35\%$ to $170\%$ and are quarantined in \texttt{docs/WEIL\_TABLE\_AUDIT.md}. The correct interpretation is obstruction mapping: either the broad normalization/truncation is wrong, some test functions are inadmissible, or the isolated agreement is partly coincidental.
+The sum is over 90 zeros plus the current trivial-zero, pole, prime, and gamma-term truncations. This is not a validation of the Weil identity. Eight other test cases in \texttt{results/d\_cc\_decomposition.json} have relative errors from about $35\%$ to $170\%$ and are quarantined in \texttt{docs/WEIL\_TABLE\_AUDIT.md}. The correct interpretation is obstruction mapping: either the broad normalization/truncation is wrong, some test functions are inadmissible, or the isolated agreement is partly coincidental.
+
+\subsection{Weil Scaling Audit}
+A scaling audit in \texttt{results/weil\_scaling\_audit.md} characterizes the failure more precisely:
+\begin{itemize}
+    \item The signed Gaussian error changes sign around $\lambda=1$. The neighboring rows already fail: $\lambda=0.9$ has $13.497024\%$ relative error and $\lambda=1.1$ has $11.581182\%$ relative error. The \texttt{gaussian\_l1} agreement is therefore a scale crossing, not robust evidence for the normalization.
+    \item Changing from 10 to 90 zero ordinates has negligible effect on the failures; zero-count truncation is not the observed driver.
+    \item The gamma-integral cutoff is stable from $\xi_{\max}=50$ to $\xi_{\max}=400$.
+    \item The exponential rows remain sensitive to the prime cutoff. The triangular rows show a stable sign/normalization imbalance rather than a zero-truncation problem.
+    \item A fitted global right-side scale still has $106.5275\%$ median relative error and $191.6127\%$ maximum relative error. A two-coefficient fit $a\cdot\text{prime\_half}+b\cdot\gamma$ still has $65.8505\%$ median relative error and $94.7086\%$ maximum relative error.
+\end{itemize}
+
+Thus the eight failures are not explained by missing more zeros or by one simple global constant. The next step is an analytic re-derivation of the exact Weil/Suzuki normalization and admissible test class before broad tables are reported.
 
 \subsection{Suzuki Kernel Positivity Audit}
 We test $Q(f) = \iint f(t)f(u)G_g(t,u)\,dt\,du$ on the Weil test class.
@@ -205,10 +217,10 @@ Restricted random-combination run in \texttt{suzuki\_validation.py} & $-4.5\time
 \end{tabular}
 \end{table}
 
-This restricted run must be read together with the broader exploration: \texttt{results/positivity\_exploration.json} reports 162 negative random trials out of 200. The present kernel experiment therefore does not establish positivity on the admissible class. It shows that a narrow scripted family behaves non-negatively to numerical tolerance while broader naive tests are negative.
+The minimum value is at machine precision, so the restricted family is consistent with non-negativity at floating-point tolerance. This restricted run must be read together with the broader exploration: \texttt{results/positivity\_exploration.json} reports 162 negative random trials out of 200. The present kernel experiment therefore does not establish positivity on the admissible class. It shows that a narrow scripted family behaves non-negatively to numerical tolerance while broader naive tests are negative.
 
 \subsection{Screw Function Monotonicity}
-The derivative $\Psi'(t)$ computed by finite-differencing shows 30 negative values out of 2001 points, with minimum $-31.4159$. These spikes occur near zeta zeros $\gamma_k$, where phase unwrapping and finite differencing are delicate. The spikes are consistent with numerical artifacts, but the monotonicity statement itself must be justified from Suzuki's theoretical framework rather than inferred from the finite-difference diagnostic alone.
+The derivative $\Psi'(t)$ computed by finite-differencing shows 30 negative values out of 2001 points, with minimum $-31.41592653589793=-10\pi$ at the displayed precision. The round value is a phase-unwrapping/grid clue worth preserving. These spikes occur near zeta zeros $\gamma_k$, where phase unwrapping and finite differencing are delicate. The monotonicity statement itself must be justified from Suzuki's theoretical framework rather than inferred from the finite-difference diagnostic alone.
 
 \section{Discussion: Obstructions Identified}
 
@@ -216,15 +228,16 @@ The derivative $\Psi'(t)$ computed by finite-differencing shows 30 negative valu
 Our numerical exploration covers:
 \begin{itemize}
     \item 90 zeta zeros ($\gamma \le 213.8$).
-    \item Test families: finite Hermite/Gaussian probes, selected modulated Gaussian explicit-formula checks, and random combinations from one scripted restricted family.
-    \item Strongest current result: finite Li positivity as a sanity check, plus one selected explicit-formula match at $0.068\%$ relative error.
+    \item Test families: finite Gaussian, exponential, triangular, Hermite/Gaussian, and restricted random-combination probes.
+    \item Strongest current result: finite Li positivity as a sanity check, plus an explicit diagnosis that the closest Weil row is a Gaussian scale crossing rather than robust validation.
 \end{itemize}
 This is an obstruction map, not a proof. Numerical methods cannot establish positivity for \textit{all} functions in the test class; they can only expose failures or support carefully delimited finite checks.
 
 \subsection{Limitations}
 \begin{itemize}
     \item The Li coefficient check uses only 90 zeros and is expected from prior computation.
-    \item The Weil explicit-formula implementation currently has one selected matching test function and eight quarantined failures.
+    \item The Weil explicit-formula implementation currently has one Gaussian scale crossing and eight quarantined failures.
+    \item The eight failures are not explained by adding more zero ordinates or by applying a single global right-side normalization factor.
     \item The kernel positivity test is non-negative in one restricted family but negative in broader naive exploration.
     \item The screw monotonicity diagnostic is not a substitute for the theoretical distributional argument.
 \end{itemize}
@@ -232,8 +245,9 @@ This is an obstruction map, not a proof. Numerical methods cannot establish posi
 \subsection{Next Gates}
 The Suzuki/Weil/Li route is a valid RH-equivalent framework, but the current computation does not yet supply a bridge. The next gates are:
 \begin{enumerate}
-    \item Debug the Weil normalization/truncation until quarantined rows converge or are mathematically excluded.
+    \item Re-derive the exact Weil/Suzuki normalization before adding more numerical rows.
     \item Prove or reject the admissibility of each test family.
+    \item Choose test functions whose prime-side sums are provably convergent under the stated normalization.
     \item Re-run kernel positivity only after the admissible function space is fixed.
     \item Keep Li coefficients as a sanity check, not the headline result.
 \end{enumerate}
@@ -243,9 +257,10 @@ The Suzuki/Weil/Li route is a valid RH-equivalent framework, but the current com
 We have produced a reproducible obstruction-mapping note around computable Suzuki/Weil/Li criteria for the first 90 zeta zeros:
 \begin{enumerate}
     \item Li coefficients $\lambda_n \ge 0$ for $n=1,\dots,15$.
-    \item One selected Weil explicit-formula identity check matching to $0.068\%$ error, with eight neighboring failures quarantined.
-    \item Suzuki kernel $G_g$ with zero violations in one restricted 100-trial script, but 162/200 negative cases in broader exploratory tests.
-    \item Screw function monotonicity diagnostics whose finite-difference spikes require theoretical interpretation.
+    \item One closest Weil explicit-formula row matching to $0.068\%$ error, now diagnosed as a Gaussian scale crossing rather than a robust pass.
+    \item Eight neighboring Weil failures not explained by zero-count truncation or a single global normalization factor.
+    \item Suzuki kernel $G_g$ with zero violations in one restricted 100-trial script to floating-point tolerance, but 162/200 negative cases in broader exploratory tests.
+    \item Screw function monotonicity diagnostics whose finite-difference minimum is exactly $-10\pi$ at displayed precision and requires theoretical interpretation.
 \end{enumerate}
 
 All code is reproducible and available online. The work is worth developing, but the honest current result is obstruction mapping rather than a positive RH bridge.
