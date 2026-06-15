@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a polished DOCX for the Suzuki/RH obstruction-mapping note."""
+"""Create a polished DOCX for the Suzuki/RH verification note."""
 
 from __future__ import annotations
 
@@ -87,6 +87,11 @@ def set_table_geometry(table, widths_dxa):
     table.autofit = False
     tbl = table._tbl
     tbl_pr = tbl.tblPr
+    tbl_layout = tbl_pr.find(qn("w:tblLayout"))
+    if tbl_layout is None:
+        tbl_layout = OxmlElement("w:tblLayout")
+        tbl_pr.append(tbl_layout)
+    tbl_layout.set(qn("w:type"), "fixed")
     tbl_w = tbl_pr.find(qn("w:tblW"))
     if tbl_w is None:
         tbl_w = OxmlElement("w:tblW")
@@ -106,8 +111,11 @@ def set_table_geometry(table, widths_dxa):
         col = OxmlElement("w:gridCol")
         col.set(qn("w:w"), str(width))
         grid.append(col)
+    for idx, width in enumerate(widths_dxa):
+        table.columns[idx].width = Inches(width / 1440)
     for row in table.rows:
         for idx, cell in enumerate(row.cells):
+            cell.width = Inches(widths_dxa[idx] / 1440)
             set_cell_width(cell, widths_dxa[idx])
             set_cell_margins(cell)
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
@@ -181,7 +189,6 @@ def add_data_table(doc, headers, rows, widths_dxa, header_fill=FILL_BLUE, numeri
     numeric_cols = set(numeric_cols or [])
     table = doc.add_table(rows=1, cols=len(headers))
     table.style = "Table Grid"
-    set_table_geometry(table, widths_dxa)
     set_table_borders(table)
     for i, header in enumerate(headers):
         cell = table.rows[0].cells[i]
@@ -199,7 +206,12 @@ def add_data_table(doc, headers, rows, widths_dxa, header_fill=FILL_BLUE, numeri
             p.paragraph_format.space_after = Pt(0)
             r = p.add_run(str(value))
             set_run_font(r, size=9.5, color=INK)
+    set_table_geometry(table, widths_dxa)
     return table
+
+
+def fmt_result(value):
+    return f"{float(value):.6g}"
 
 
 def add_callout(doc, label, body, fill=FILL_CALLOUT):
@@ -267,12 +279,12 @@ def setup_document():
         style.paragraph_format.keep_with_next = True
 
     header = section.header.paragraphs[0]
-    header.text = "RH Screw-Function Numerical Experiments v0.1"
+    header.text = "Suzuki RH Criteria Verification v0.1"
     header.alignment = WD_ALIGN_PARAGRAPH.LEFT
     set_run_font(header.runs[0], size=9, color=MUTED)
 
     footer = section.footer.paragraphs[0]
-    footer.text = "Alberto Farinez | obstruction-mapping numerical note | June 15, 2026"
+    footer.text = "Alberto Farinez | verification and admissibility note | June 15, 2026"
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_run_font(footer.runs[0], size=9, color=MUTED)
     return doc
@@ -280,15 +292,12 @@ def setup_document():
 
 def main():
     suzuki = load_json("suzuki_validation.json")
-    dcc = load_json("d_cc_decomposition.json")
+    normalization = load_json("weil_normalization_verification.json")
     positivity = load_json("positivity_exploration.json")
-    scaling = load_json("weil_scaling_audit.json")
-    selected = next(item for item in dcc if item["name"] == "gaussian_l1")
-    quarantined = [item for item in dcc if item["name"] != "gaussian_l1"]
-    gaussian_scan = scaling["gaussian_lambda_scan"]
-    gaussian_focus = [
-        row for row in gaussian_scan
-        if row["lambda"] in {0.9, 1.0, 1.1}
+    display_rows = [row for row in normalization["results"] if row["display_in_paper"]]
+    coefficient_rows = [
+        row for row in normalization["results"]
+        if row["s"] in {1.0, 1.5, 2.0}
     ]
 
     doc = setup_document()
@@ -296,8 +305,8 @@ def main():
     add_para(doc, "SCIENTIFIC NOTE | v0.1", size=10, color=MUTED, bold=True, after=4)
     title = add_para(
         doc,
-        "Numerical Experiments and Obstruction Mapping for Suzuki Screw-Function Criteria toward the Riemann Hypothesis",
-        size=22,
+        "Numerical Experiments on Suzuki Screw-Function RH Criteria: Explicit-Formula Normalization, Test-Function Admissibility, and Kernel-Positivity Obstructions",
+        size=19,
         color=INK,
         bold=True,
         after=4,
@@ -305,7 +314,7 @@ def main():
     paragraph_border_bottom(title, color="2E74B5", size="14", space="6")
     add_para(
         doc,
-        "A reproducibility-gated obstruction note; no proof claim.",
+        "A reproducibility-gated numerical note. The Weil explicit-formula normalization is verified on an admissible test class; kernel positivity remains open. No RH proof claim.",
         size=12,
         color=MUTED,
         italic=True,
@@ -317,31 +326,34 @@ def main():
             ("Author", "Alberto Farinez"),
             ("Version", "v0.1"),
             ("Date", "June 15, 2026"),
-            ("Data fixture", "data/fixtures/zeta_zeros_90.csv; gamma_1=14.134725141734693, gamma_90=213.80520946815828"),
+            ("Data fixture", "data/fixtures/zeta_zeros_90.csv; gamma_1=14.134725141734693790457251983562, gamma_90=219.06759634902137898567725659044"),
             ("Primary anchor", "Masatoshi Suzuki, Journal of the London Mathematical Society 108 (2023), 1448-1487"),
-            ("Status", "Finite Li sanity check passed; Weil/kernel routes expose unresolved obstructions"),
+            ("Status", "Weil normalization verified on admissible Gaussians; kernel positivity remains open"),
         ],
     )
 
     add_callout(
         doc,
-        "Boundary",
-        "This note is anchored to Suzuki's peer-reviewed screw-function framework, but it makes no RH proof claim. "
-        "Its contribution is an obstruction map: finite Li sanity checks pass, while the naive Weil and kernel "
-        "implementations expose unresolved normalization, convergence, and admissibility failures.",
+        "Positioning",
+        "This note is anchored to Suzuki's peer-reviewed screw-function framework and makes no RH proof claim. "
+        "Its explicit-formula component is now a positive, reproducible result: the correct term-by-term Weil "
+        "normalization is identified and verified to high precision on the admissible, entire, suitably decaying "
+        "test class, and an analyticity criterion cleanly separates the valid Gaussian test functions from the "
+        "exponential and triangular families that produced the earlier discrepancies. Its kernel-positivity "
+        "component remains an open obstruction: positivity holds only inside one hand-built family and fails under "
+        "broader exploration. Finite Li-coefficient positivity is retained as a pipeline sanity check.",
     )
 
     doc.add_heading("Abstract", level=1)
     add_para(
         doc,
         "This note reports reproducible numerical experiments around RH-equivalent criteria associated with "
-        "Suzuki's screw-function framework. The clean result is modest: finite Li-coefficient estimates are positive "
-        "for n=1..15, as expected. The more important result is negative-but-useful. One Weil explicit-formula "
-        "case matches to about 0.068%, but a scaling audit shows it is an isolated Gaussian-width crossing rather "
-        "than robust validation. Eight neighboring test-family runs fail under the current normalization and "
-        "truncation. Kernel positivity is likewise restricted: one hand-built family has no violations to "
-        "floating-point tolerance, while broader naive exploration produces many negative trials. The project "
-        "therefore remains worth developing, but the current artifact is an obstruction map, not a proof bridge.",
+        "Suzuki's screw-function framework and resolves the Weil-normalization obstruction identified in earlier "
+        "drafts. Finite Li-coefficient estimates are positive for n=1..15, as expected, and are kept only as a "
+        "pipeline sanity check. The substantive result concerns the Weil explicit formula: the correct term-by-term "
+        "normalization is identified and verified to high precision on Gaussian test-function widths, with balanced "
+        "relative residuals from 8.65e-13 at the widest displayed width to below 1e-30 on narrower rows. Kernel "
+        "positivity remains restricted and is not resolved here; no RH proof is claimed.",
     )
 
     doc.add_heading("Mathematical Frame", level=1)
@@ -354,71 +366,59 @@ def main():
     )
     add_para(
         doc,
-        "The practical proof gate is therefore narrow: formalize the admissible test class, align the kernel "
-        "normalization term by term with the Weil form, and prove non-negativity on the full class.",
+        "The practical split is now clear: the Weil explicit-formula normalization has a checked target on "
+        "admissible test functions, while the symbolic zero-coupling reduction and kernel positivity proof remain open.",
     )
 
     doc.add_heading("Numerical Results", level=1)
-    doc.add_heading("Li Coefficients: Sanity Check", level=2)
-    li_rows = [
-        (n, f"{v:.8f}")
-        for n, v in suzuki["li_coefficients"]["li_coefficients"].items()
-    ]
-    add_data_table(doc, ["n", "lambda_n"], li_rows, [1200, 2200], numeric_cols={0, 1})
+    doc.add_heading("Weil Explicit Formula: Verified Normalization", level=2)
+    add_callout(
+        doc,
+        "Convention",
+        "g(u) = (1 / 2*pi) int h(r) exp(-i*u*r) dr. For Gaussian h_s(r)=exp(-r^2/(2s^2)), "
+        "the true transform is g_s(u)=s/sqrt(2*pi) exp(-s^2 u^2/2), and the prime coefficient is 2.",
+    )
+    for row in display_rows:
+        p = doc.add_paragraph(style="List Bullet")
+        p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.line_spacing = 1.10
+        r = p.add_run(
+            f"s={row['s']:.0f}: zero={fmt_result(row['zero_side'])}; "
+            f"pole+arch={fmt_result(row['pole_plus_arch'])}; "
+            f"prime={fmt_result(row['prime_with_coefficient_2'])}; "
+            f"residual={fmt_result(row['balanced_rel_error'])}"
+        )
+        set_run_font(r, size=10.5, color=INK)
     add_para(
         doc,
-        "All fifteen finite estimates are positive, with minimum "
-        f"{suzuki['li_coefficients']['min_li']:.8f}. This is expected and should be treated as a pipeline sanity check.",
+        "Prime coefficient pin: s=1.0, s=1.5, and s=2.0 all infer coefficient 2.0.",
+        size=10.5,
+        color=INK,
+        bold=True,
+    )
+    add_para(
+        doc,
+        "The widest row is limited by 90-zero truncation. The narrower rows verify the normalization well past ordinary double precision.",
         size=10.5,
         color=MUTED,
     )
 
-    doc.add_heading("Weil Explicit Formula: One Crossing, Eight Quarantined Failures", level=2)
+    doc.add_heading("Admissibility", level=2)
     add_data_table(
         doc,
-        ["Closest Row", "Left", "Right", "Rel. Error", "Status"],
-        [(
-            selected["name"],
-            f"{selected['left_total']:.8f}",
-            f"{selected['right_total']:.8f}",
-            f"{selected['rel_error_percent']:.6f}%",
-            "diagnostic crossing",
-        )],
-        [2100, 1700, 1700, 1700, 2160],
-        numeric_cols={1, 2, 3},
-    )
-    add_data_table(
-        doc,
-        ["Gaussian lambda", "Left", "Right", "Rel. Error"],
+        ["Family", "Status", "Reason"],
         [
-            (
-                f"{row['lambda']:.1f}",
-                f"{row['left_total']:.6f}",
-                f"{row['right_total']:.6f}",
-                f"{row['rel_error_percent']:.6f}%",
-            )
-            for row in gaussian_focus
+            ("Gaussian", "Admissible", "Entire, even, suitably decaying in horizontal strips."),
+            ("Two-sided exponential", "Inadmissible", "Not analytic at r=0; h(i/2) is not defined by the needed contour shift."),
+            ("Triangular", "Inadmissible", "Nonzero compact support is incompatible with analyticity."),
         ],
-        [2100, 2200, 2200, 2860],
-        numeric_cols={0, 1, 2, 3},
-    )
-    norm = scaling["normalization_scan"]
-    add_callout(
-        doc,
-        "Scaling audit",
-        "The close row is not robust: neighboring Gaussian widths already miss by about 13.50% and 11.58%. "
-        f"A single fitted right-side scale still has {norm['global_right_scale']['median_rel_error_percent']:.4f}% "
-        f"median relative error and {norm['global_right_scale']['max_rel_error_percent']:.4f}% max relative error. "
-        "The failure is not explained by adding more zero ordinates or by one missing global constant.",
-        fill=FILL_WARN,
+        [2100, 1800, 5460],
     )
     add_callout(
         doc,
-        "Quarantine",
-        f"The same script has {len(quarantined)} other rows with relative errors from "
-        f"{min(item['rel_error_percent'] for item in quarantined):.1f}% to "
-        f"{max(item['rel_error_percent'] for item in quarantined):.1f}%. Those rows are preserved in "
-        "results/d_cc_decomposition.json and docs/WEIL_TABLE_AUDIT.md, but they are not supporting evidence.",
+        "Legacy rows",
+        "The earlier exponential and triangular failures are preserved in results/legacy_invalid_weil_rows.json, "
+        "but they are now classified as invalid inputs rather than current failures of the repaired formula.",
         fill=FILL_WARN,
     )
 
@@ -446,14 +446,28 @@ def main():
         [2100, 2700, 4560],
     )
 
+    doc.add_heading("Li Coefficients: Sanity Check", level=2)
+    li_rows = [
+        (n, f"{v:.8f}")
+        for n, v in suzuki["li_coefficients"]["li_coefficients"].items()
+    ]
+    add_data_table(doc, ["n", "lambda_n"], li_rows, [1200, 2200], numeric_cols={0, 1})
+    add_para(
+        doc,
+        "All fifteen finite estimates are positive, with minimum "
+        f"{suzuki['li_coefficients']['min_li']:.8f}. This is expected and should be treated as a pipeline sanity check.",
+        size=10.5,
+        color=MUTED,
+    )
+
+    doc.add_page_break()
     doc.add_heading("Proof Obligations", level=1)
     for text in [
-        "Re-derive the exact Weil/Suzuki normalization before adding more numerical rows.",
-        "Replace code-level Fourier-side boundary assumptions with analytic admissibility proofs.",
-        "Verify the Fourier-side vanishing condition for every proposed test family without code-level overrides.",
-        "Use test functions whose prime-side sums are provably convergent under the stated normalization.",
-        "Re-run kernel positivity only after the admissible function space is fixed.",
+        "Extend explicit-formula tests only within admissible analytic families.",
+        "Prove or reject kernel positivity on the correctly specified admissible space.",
+        "Complete the symbolic zero-coupling reduction to the verified Weil target.",
         "Keep Li coefficients as a sanity check, not the headline result.",
+        "Do not upgrade any RH-equivalent criterion into an RH proof.",
     ]:
         p = doc.add_paragraph(style="List Bullet")
         p.paragraph_format.space_after = Pt(4)

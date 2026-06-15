@@ -1,4 +1,11 @@
-# Weil Scaling Audit
+# Legacy Weil Scaling Audit
+
+**Status:** superseded by `results/weil_normalization_verification.md`.
+
+This file is retained as a historical audit of the pre-repair implementation
+and invalid-input table. The current result is that the Weil normalization is
+verified on the admissible Gaussian class, while the former exponential and
+triangular rows are inadmissible for the contour-shift identity.
 
 Date: June 15, 2026
 

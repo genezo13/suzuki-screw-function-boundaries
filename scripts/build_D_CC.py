@@ -51,11 +51,12 @@ ZETA_ZERO_ORDINATES = np.array([
     174.75419181125534, 176.4414340578804, 178.2569834330332,
     179.0832329241209, 180.70549222195405, 182.4747812908651,
     183.65441990938736, 185.34835482552225, 187.22925927005273,
-    189.41634836478878, 192.0266563314216, 193.07972675706923,
-    195.2653965343523, 196.87648137343583, 198.01530637393594,
-    201.26481057063697, 202.49410225053575, 204.1894930472169,
-    205.5772204356893, 207.94239725304175, 209.52698503463553,
-    211.01805119526274, 212.56438527810397, 213.80520946815828
+    189.41634836478878, 192.0266563314216, 193.0797266038457,
+    195.26539667952924, 196.87648184095832, 198.0153096762519,
+    201.2647519437038, 202.49359451414054, 204.18967180310455,
+    205.3946972021633, 207.9062588878062, 209.57650971685626,
+    211.6908625953653, 213.34791935971267, 214.54704478349142,
+    216.1695385082637, 219.06759634902138
 ], dtype=float)
 
 ZETA_ZERO_SOURCE = "embedded fallback"
@@ -326,76 +327,10 @@ def compute_decomposition(f: TestFunction,
 # =============================================================================
 
 def main():
-    print("Weil Explicit Formula Audit (Analytic f̂)")
-    print("=" * 80)
-    print(f"Using {len(ZETA_ZERO_ORDINATES)} non-trivial zeros from {ZETA_ZERO_SOURCE}")
-    
-    # t_max_for_primes controls how far we sum Λ(n) - use reasonable bound
-    # For our test functions, f̂(log n) decays, so we don't need infinite sum
-    t_max_for_primes = 15.0  # exp(15) ≈ 3.3 million
-    xi_max_for_gamma = 200.0
-    
-    basis = [
-        ("gaussian_l05", GaussianTestFunction(lam=0.5)),
-        ("gaussian_l1", GaussianTestFunction(lam=1.0)),
-        ("gaussian_l2", GaussianTestFunction(lam=2.0)),
-        ("exponential_l05", ExponentialTestFunction(lam=0.5)),
-        ("exponential_l1", ExponentialTestFunction(lam=1.0)),
-        ("exponential_l2", ExponentialTestFunction(lam=2.0)),
-        ("triangular_t3", TriangularTestFunction(t=3.0)),
-        ("triangular_t5", TriangularTestFunction(t=5.0)),
-        ("triangular_t8", TriangularTestFunction(t=8.0)),
-    ]
-    
-    print("\nDecomposition results:")
-    print("-" * 110)
-    print(f"{'Function':<20} | {'Zeros':>12} | {'Trivial':>10} | {'Poles':>10} | {'Left':>12} | {'Prime^(1/2)':>12} | {'Gamma':>10} | {'Right':>12} | {'Diff':>10} | {'Rel%':>6}")
-    print("-" * 110)
-    
-    results = []
-    for name, f in basis:
-        res = compute_decomposition(f, t_max_for_primes, xi_max_for_gamma)
-        
-        print(f"{name:<20} | {res.zeros_sum:>12.6f} | {res.trivial_sum:>10.6f} | "
-              f"{res.poles:>10.6f} | {res.left_total:>12.6f} | {res.prime_half:>12.6f} | "
-              f"{res.gamma:>10.6f} | {res.right_total:>12.6f} | {res.diff:>10.6f} | {res.rel_error:>6.2f}")
-        
-        results.append({
-            "name": name,
-            "audit_status": "selected_pass" if res.rel_error < 0.1 else "quarantined_needs_normalization_audit",
-            "zeros_sum": float(res.zeros_sum),
-            "trivial_sum": float(res.trivial_sum),
-            "poles": float(res.poles),
-            "left_total": float(res.left_total),
-            "prime_half": float(res.prime_half),
-            "gamma": float(res.gamma),
-            "right_total": float(res.right_total),
-            "diff": float(res.diff),
-            "rel_error_percent": float(res.rel_error),
-        })
-    
-    # Save
-    output_path = RESULTS_DIR / "d_cc_decomposition.json"
-    output_path.write_text(json.dumps(results, indent=2))
-    print(f"\nResults saved to {output_path.relative_to(ROOT)}")
-    
-    # Detailed analysis
-    print("\n\nDetailed analysis for gaussian_l1:")
-    f = GaussianTestFunction(lam=1.0)
-    res = compute_decomposition(f, t_max_for_primes, xi_max_for_gamma)
-    
-    print(f"  Zeros sum (non-trivial): {res.zeros_sum:.8f}")
-    print(f"  Trivial zeros sum:       {res.trivial_sum:.8f}")
-    print(f"  Poles sum:               {res.poles:.8f}")
-    print(f"  Left total:              {res.left_total:.8f}")
-    print(f"  Prime half-density:      {res.prime_half:.8f}")
-    print(f"  Gamma term:              {res.gamma:.8f}")
-    print(f"  Right total:             {res.right_total:.8f}")
-    print(f"  Difference:              {res.diff:.8f}")
-    print(f"  Rel. error:              {res.rel_error:.4f}%")
-    
-    print(f"\nDigamma cache size: {len(_digamma_cache)}")
-    print(f"Psi grid cache size: {len(_psi_grid)}")
+    from weil_normalization_admissibility import main as verified_main
+
+    print("Delegating to scripts/weil_normalization_admissibility.py")
+    verified_main()
 
 
 if __name__ == "__main__":

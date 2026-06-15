@@ -3,32 +3,29 @@
 I have been developing a reproducibility-gated numerical research note around
 Suzuki's screw-function criteria for the Riemann Hypothesis.
 
-The goal is not to claim a proof. The goal is narrower and more useful right
-now: build a transparent computational map around known RH-equivalent positivity
-frameworks, then let the data show where the path holds and where it breaks.
+The goal is not to claim a proof. The goal is narrower: test RH-equivalent
+positivity frameworks carefully enough to separate verified computations from
+open mathematical obligations.
 
 Current status:
 
 - Suzuki's 2023 Journal of the London Mathematical Society paper checks out and
   gives a real screw-function route connected to Weil/Li-type positivity.
-- The first fifteen finite Li-coefficient estimates are positive in our run,
-  which is a useful sanity check but not a new result.
-- One Weil explicit-formula row matches to about 0.068% relative error, but a
-  scaling audit now suggests it is a Gaussian-width crossing rather than a
-  stable validation.
-- Eight neighboring Weil-form tests currently fail under the same implementation
-  and are now quarantined as a normalization/truncation audit.
-- Kernel positivity is also not established: a narrow scripted family behaves
-  well, while broader exploratory tests produce many negative cases.
+- The zero fixture has been corrected through the genuine 90th positive
+  ordinate, `219.06759634902137898567725659044`.
+- The Weil explicit-formula normalization is now verified on the admissible
+  Gaussian class, with the prime coefficient pinned at `2`.
+- The older exponential and triangular rows are no longer treated as failed
+  computations; they are inadmissible inputs for this contour-shift identity.
+- Finite Li coefficients remain positive in the local run, but only as a
+  pipeline sanity check.
+- Kernel positivity remains open: a narrow scripted family behaves well, while
+  broader exploratory tests produce many negative cases.
 
-The main conclusion is disciplined: this is an obstruction map, not a solution
-of RH. The next gate is mathematical, not cosmetic: formalize the admissible
-test class, repair or reject the Weil normalization, align the kernel with the
-Weil form, and only then ask whether a positivity bridge remains.
+The main conclusion is disciplined: this is not a solution of RH. It is a
+verification-and-admissibility note that repairs the Weil normalization side and
+keeps the kernel positivity problem honestly open.
 
 I am sharing the manuscript, code, and result files to invite review from
 analytic number theorists, computational mathematicians, and anyone experienced
 with Weil positivity, Li's criterion, or Suzuki's screw-function framework.
-
-Feedback especially welcome on whether these obstructions are repairable, or
-whether the computations are pointing toward a better formulation.

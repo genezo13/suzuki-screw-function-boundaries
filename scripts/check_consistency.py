@@ -20,7 +20,12 @@ HALF_DENSITY_JSON = ROOT / "results" / "half_density_probe.json"
 HALF_DENSITY_NOTE = ROOT / "results" / "half_density_probe.md"
 WEIL_SCALING_JSON = ROOT / "results" / "weil_scaling_audit.json"
 WEIL_SCALING_NOTE = ROOT / "results" / "weil_scaling_audit.md"
+WEIL_NORMALIZATION_JSON = ROOT / "results" / "weil_normalization_verification.json"
+WEIL_NORMALIZATION_NOTE = ROOT / "results" / "weil_normalization_verification.md"
+LEGACY_INVALID_WEIL = ROOT / "results" / "legacy_invalid_weil_rows.json"
 FIXTURES = ROOT / "data" / "fixtures" / "semiprimes.csv"
+ZETA_FIXTURE = ROOT / "data" / "fixtures" / "zeta_zeros_90.csv"
+ZETA_PROVENANCE = ROOT / "data" / "fixtures" / "zeta_zeros_90_provenance.md"
 README = ROOT / "README.md"
 AUDIT = ROOT / "docs" / "audits" / "spectral_claims_audit.md"
 GATE_6_3_ATTEMPT = ROOT / "docs" / "gates" / "GATE_6_3_ZERO_COUPLING_ATTEMPT.md"
@@ -113,22 +118,47 @@ def main() -> None:
     readme = README.read_text(encoding="utf-8")
     check("does **not** claim to prove" in readme, "README contains non-proof boundary")
 
-    check(WEIL_SCALING_JSON.exists(), "Weil scaling audit JSON exists")
+    check(ZETA_FIXTURE.exists(), "corrected zeta-zero fixture exists")
+    with ZETA_FIXTURE.open(newline="", encoding="utf-8") as f:
+        zeta_rows = list(csv.DictReader(f))
+    check(len(zeta_rows) == 90, "corrected zeta-zero fixture has 90 rows")
+    check(
+        zeta_rows[-1]["gamma"].startswith("219.06759634902137898567725659044"),
+        "corrected zeta-zero fixture records true gamma_90",
+    )
+    check(
+        ZETA_PROVENANCE.exists() and "213.80520946815828" in ZETA_PROVENANCE.read_text(encoding="utf-8"),
+        "zeta-zero provenance records corrected bad endpoint",
+    )
+
+    check(WEIL_NORMALIZATION_JSON.exists(), "Weil normalization verification JSON exists")
+    normalization = json.loads(WEIL_NORMALIZATION_JSON.read_text(encoding="utf-8"))
+    check(
+        normalization["status"] == "verified_normalization_on_admissible_gaussian_class",
+        "Weil normalization JSON records verified status",
+    )
+    check(
+        normalization["input_data"]["gamma_90"].startswith("219.06759634902137898567725659044"),
+        "Weil normalization JSON uses corrected gamma_90",
+    )
+    by_width = {row["s"]: row for row in normalization["results"]}
+    check(float(by_width[2.0]["balanced_rel_error"]) < 1e-30, "Weil normalization verifies s=2 to high precision")
+    check(float(by_width[30.0]["balanced_rel_error"]) < 1e-12, "Weil normalization keeps s=30 within truncation tolerance")
+    for width in [1.0, 1.5, 2.0]:
+        check(by_width[width]["coefficient_pin"].startswith("2.0"), f"Weil prime coefficient pinned at 2 for s={width}")
+    note = WEIL_NORMALIZATION_NOTE.read_text(encoding="utf-8") if WEIL_NORMALIZATION_NOTE.exists() else ""
+    check("Two-sided exponential" in note and "Inadmissible" in note, "Weil normalization note records inadmissible families")
+    check(LEGACY_INVALID_WEIL.exists(), "legacy invalid Weil rows are preserved")
+
+    check(WEIL_SCALING_JSON.exists(), "legacy Weil scaling audit JSON exists")
     scaling = json.loads(WEIL_SCALING_JSON.read_text(encoding="utf-8"))
     check(
         scaling["diagnosis"]["gaussian_l1_interpretation"] == "scale_crossing_not_robust_validation",
-        "Weil scaling audit demotes gaussian_l1 to scale crossing",
+        "legacy Weil scaling audit demotes gaussian_l1 to scale crossing",
     )
     check(
-        scaling["diagnosis"]["single_global_normalization_repairs_table"] is False,
-        "Weil scaling audit rejects single global normalization repair",
-    )
-    gaussian_scan = {row["lambda"]: row for row in scaling["gaussian_lambda_scan"]}
-    check(gaussian_scan[0.9]["rel_error_percent"] > 10, "Weil scaling audit records lambda=0.9 neighbor failure")
-    check(gaussian_scan[1.1]["rel_error_percent"] > 10, "Weil scaling audit records lambda=1.1 neighbor failure")
-    check(
-        WEIL_SCALING_NOTE.exists() and "scale crossing" in WEIL_SCALING_NOTE.read_text(encoding="utf-8"),
-        "Weil scaling note documents scale crossing",
+        WEIL_SCALING_NOTE.exists() and "superseded" in WEIL_SCALING_NOTE.read_text(encoding="utf-8"),
+        "legacy Weil scaling note is marked superseded",
     )
 
     audit = AUDIT.read_text(encoding="utf-8")

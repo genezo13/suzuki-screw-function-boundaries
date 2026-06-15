@@ -1,19 +1,21 @@
-# Veracity Review: Suzuki Screw-Function Obstruction Note
+# Veracity Review: Suzuki Screw-Function Verification Note
 
 Date: June 15, 2026
 
 ## Bottom Line
 
 The Suzuki reference is real, relevant, and should be cited in its published
-Journal of the London Mathematical Society form. The project is worth developing
-as a reproducible numerical note, but the current evidence supports an
-obstruction-mapping paper, not a positive RH-bridge paper.
+Journal of the London Mathematical Society form. The current project is no
+longer merely an unresolved obstruction note on the Weil side: the explicit
+formula normalization is verified on the admissible Gaussian class, while kernel
+positivity remains open.
 
 The public claim should be:
 
-> Finite Li positivity is reproduced as a sanity check. Naive Weil-form and
-> kernel-positivity implementations expose normalization, convergence, and
-> admissibility obstructions inside Suzuki's screw-function framework.
+> Finite Li positivity is reproduced as a sanity check. The Weil explicit
+> formula is normalized and verified on admissible Gaussian test functions. The
+> exponential and triangular families are inadmissible for this contour-shift
+> identity. Kernel positivity remains unresolved.
 
 ## Confirmed
 
@@ -21,31 +23,26 @@ The public claim should be:
   corresponding to the Riemann zeta-function.
 - The Suzuki abstract explicitly describes several RH-equivalent conditions,
   including an analog of Weil positivity or Li's criterion.
-- The first fifteen finite Li-coefficient estimates in
-  `results/suzuki_validation.json` are positive.
-- `results/d_cc_decomposition.json` contains one close Weil explicit-formula
-  row: `gaussian_l1`, relative error about 0.068%.
-- `results/weil_scaling_audit.md` diagnoses that close row as a Gaussian-width
-  crossing: neighboring `lambda=0.9` and `lambda=1.1` rows already fail at
-  `13.497024%` and `11.581182%` relative error.
-- The same table contains eight neighboring failures with relative errors from
-  about 35% to 170%; these must stay quarantined until repaired or excluded.
-- The restricted random-combination run in `results/suzuki_validation.json`
-  reports 0/100 negative trials, with minimum `Q` at numerical roundoff scale.
-- The broader positivity exploration reports 162/200 negative random trials.
+- The first 90 positive zero ordinates fixture has been corrected; `gamma_90`
+  is now `219.06759634902137898567725659044`.
+- `results/weil_normalization_verification.md` verifies the corrected
+  explicit-formula normalization on Gaussian widths `s=2,5,8,12,20,30`.
+- The prime coefficient is pinned at `2.0` for `s=1,1.5,2`.
+- The old exponential and triangular rows are invalid inputs, not evidence
+  against the repaired formula.
+- The restricted random-combination kernel run reports `0/100` negative trials,
+  with minimum `Q` at numerical roundoff scale.
+- The broader positivity exploration reports `162/200` negative random trials.
 
 ## Corrected Or Demoted Claims
 
-- Do not say "comprehensive validation" or "all computable RH-equivalent
-  criteria pass." Say "selected numerical experiments."
-- Do not publish the full Weil table as if readers should ignore eight bad rows.
-  Move it to `docs/WEIL_TABLE_AUDIT.md` and keep only the close row plus the
-  scaling diagnosis in the main note.
-- Do not present the kernel as proven positive semi-definite. The broader file
-  `results/positivity_exploration.json` reports many negative exploratory
-  trials, so the admissible test class and normalization need audit.
-- Treat finite-difference screw-function derivative spikes as diagnostics, not
-  as proof of distributional monotonicity.
+- Do not describe the old `gaussian_l1` crossing as a validation result.
+- Do not describe the old exponential/triangular rows as current Weil failures;
+  they are inadmissible inputs.
+- Do not present the Suzuki kernel as proven positive semi-definite. The broader
+  file `results/positivity_exploration.json` reports many negative exploratory
+  trials, so the kernel route remains open.
+- Do not upgrade any RH-equivalent criterion into an RH proof.
 
 ## Bibliography Fixes Applied
 
@@ -56,16 +53,18 @@ The public claim should be:
 - Bombieri--Lagarias corrected to pages 274-287 and DOI
   `10.1006/jnth.1999.2392`.
 - Weil corrected to the Lund proceedings citation, pages 252-265.
+- Odlyzko table source added for the zero fixture provenance.
 
 ## Venue Recommendation
 
-1. Experimental Mathematics is the best eventual journal target if the paper is
-   framed as obstruction mapping with code, data, and explicit limitations.
-2. arXiv should wait until the Weil table is repaired or the negative-results
-   framing is fully explicit.
-3. Mathematics of Computation only after certified error bounds, stronger
-   computational scale, and a more formal algorithmic/error analysis.
-4. Journal of Number Theory only after a new theorem or materially stronger
-   analytic-number-theory contribution.
+1. Experimental Mathematics remains the best eventual journal target if the
+   paper is framed as verified normalization/admissibility plus an open kernel
+   positivity problem.
+2. arXiv should wait until the corrected fixture, scripts, and paper text are
+   stable and externally reviewed.
+3. Mathematics of Computation requires certified error bounds and stronger
+   computational scale.
+4. Journal of Number Theory likely requires a new theorem or a materially
+   stronger analytic-number-theory contribution.
 5. Google Scholar is not a publication venue; it indexes papers hosted by
    publishers, repositories, preprint servers, and scholarly websites.

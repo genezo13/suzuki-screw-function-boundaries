@@ -1,6 +1,6 @@
-# Suzuki Screw-Function Criteria: Numerical Diagnostic Audit
+# Suzuki Screw-Function Criteria: Verification and Admissibility Gate
 
-**Status**: Revised obstruction map, not a validation report  
+**Status**: explicit-formula normalization verified; kernel positivity open  
 **Date**: June 15, 2026  
 **Reference**: Masatoshi Suzuki, "Aspects of the screw function corresponding to the Riemann zeta-function," J. London Math. Soc. 108, no. 4 (2023): 1448-1487. DOI: 10.1112/jlms.12785; arXiv:2206.03682
 
@@ -8,19 +8,21 @@
 
 ## Verdict
 
-This gate does not establish a Riemann Hypothesis bridge. It records a useful
-negative/diagnostic state:
+This gate still does not establish a Riemann Hypothesis proof. It now records a
+stronger and cleaner state:
 
-- finite Li-coefficient checks are positive, as expected;
-- one Weil explicit-formula case is close, but the scaling audit diagnoses it
-  as a Gaussian-width crossing rather than robust validation;
-- eight neighboring Weil cases fail badly under the current implementation;
-- restricted Suzuki-kernel tests are nonnegative, but a broader exploration
-  produces many negative cases;
-- the screw-derivative diagnostic is not currently proof-grade.
+- the zero fixture has been corrected through the genuine 90th positive
+  ordinate, `219.06759634902137898567725659044`;
+- finite Li-coefficient checks remain positive, as expected;
+- the Weil explicit-formula normalization is verified on the admissible
+  Gaussian class;
+- exponential and triangular test functions are classified as inadmissible for
+  this contour-shift identity;
+- Suzuki kernel positivity remains open: one restricted family is nonnegative
+  to numerical precision, while broader exploration gives many negative cases.
 
-The correct public framing is obstruction mapping around Suzuki/Weil/Li
-criteria, not numerical confirmation of all computable RH-equivalent criteria.
+The correct public framing is a verification-and-admissibility note with an
+open kernel-positivity obstruction, not an RH bridge.
 
 ---
 
@@ -29,45 +31,39 @@ criteria, not numerical confirmation of all computable RH-equivalent criteria.
 | Object | RH relevance | Current result | Status |
 |---|---|---:|---|
 | Li coefficients | Equivalent in the full theorem | `lambda_1..lambda_15 > 0` | Expected sanity check |
-| Weil explicit formula, `gaussian_l1` | Central positivity route | `0.068179%` relative error | Diagnostic scale crossing |
-| Weil explicit formula, other rows | Central positivity route | `35.505672%` to `169.658445%` relative error | Quarantined |
+| Weil explicit formula | Central positivity route | Gaussian widths verified, residuals down to high precision | Verified on admissible class |
+| Prime coefficient | Weil explicit formula | `(pole+arch-zero)/bare_prime = 2.0` at `s=1,1.5,2` | Verified |
+| Exponential family | Former test input | Not holomorphic at `r=0` | Inadmissible |
+| Triangular family | Former test input | Nonzero compact support incompatible with analyticity | Inadmissible |
 | Suzuki kernel, restricted random family | Suzuki/Weil positivity route | `0/100` negative trials | Restricted support only |
-| Suzuki kernel, broader exploration | Suzuki/Weil positivity route | `162/200` negative trials | Naive broad test fails |
-| Screw derivative grid diagnostic | Related screw-function behavior | `30/2001` negative grid values | Inconclusive |
-| Enneper/FRC/prime-error claims | No verified implication here | Not tested as RH route | Quarantined |
+| Suzuki kernel, broader exploration | Suzuki/Weil positivity route | `162/200` negative trials | Open obstruction |
+| Screw derivative grid diagnostic | Related screw-function behavior | `30/2001` negative grid values | Diagnostic only |
 
 ---
 
 ## Data Provenance
 
-The current runs use the pinned zero fixture:
+The current runs use the corrected pinned zero fixture:
 
 - `data/fixtures/zeta_zeros_90.csv`
+- provenance: `data/fixtures/zeta_zeros_90_provenance.md`
 - zero count: `90`
-- first ordinate: `14.134725141734693`
-- last ordinate: `213.80520946815828`
+- first ordinate: `14.134725141734693790457251983562`
+- 90th ordinate: `219.06759634902137898567725659044`
 
-This fixture is included so future reruns can distinguish code changes from
-changes in upstream zero data or precision.
+The previous fixture endpoint `213.80520946815828` was not the 90th positive
+ordinate and has been replaced.
 
 ---
 
 ## Gate 6.3 Implication
 
-Gate 6.3 remains closed. A legitimate bridge would require a derived
-term-by-term identity with the Weil quadratic form, including:
+The numerical target for Gate 6.3 is now checked: the pole contribution,
+archimedean integral, and prime-power sum reproduce the term-by-term Weil form
+on admissible Gaussian test functions under the stated Fourier convention.
 
-1. exact admissibility conditions on the test class;
-2. correct normalization of the screw/Weil kernel;
-3. controlled truncation errors for zeros, prime sums, pole terms, gamma terms,
-   and trivial-zero terms;
-4. a proof that positivity holds for the full admissible class, not a finite
-   test family.
-
-The isolated `gaussian_l1` agreement is now best treated as a scale crossing:
-neighboring Gaussian widths fail at `13.497024%` and `11.581182%` relative error
-for `lambda=0.9` and `lambda=1.1`, respectively. It is worth debugging, but it
-is not enough to promote the Suzuki route to a proof claim.
+Gate 6.3 as a proof gate remains open because the symbolic zero-coupling
+reduction and full positivity proof have not been established.
 
 ---
 
@@ -75,24 +71,25 @@ is not enough to promote the Suzuki route to a proof claim.
 
 | File | Purpose |
 |---|---|
+| `scripts/regenerate_zeta_zeros_fixture.py` | Rebuilds the corrected zero fixture |
+| `scripts/weil_normalization_admissibility.py` | Verifies the corrected Weil normalization |
+| `scripts/build_D_CC.py` | Compatibility entrypoint for the verified normalization audit |
+| `results/weil_normalization_verification.md` | Human-readable normalization/admissibility result |
+| `results/weil_normalization_verification.json` | Machine-readable normalization/admissibility result |
+| `results/legacy_invalid_weil_rows.json` | Preserved old invalid-input table |
 | `scripts/suzuki_validation.py` | Li/kernel/screw diagnostics using the pinned zero fixture |
-| `scripts/build_D_CC.py` | Explicit-formula decomposition audit |
 | `results/suzuki_validation.json` | Raw Suzuki diagnostic output |
-| `results/d_cc_decomposition.json` | Explicit-formula table with quarantine statuses |
-| `docs/WEIL_TABLE_AUDIT.md` | Detailed audit of the one close row and eight failures |
-| `results/weil_scaling_audit.md` | Scaling diagnosis for the quarantined Weil table |
 
 ---
 
 ## Recommended Next Steps
 
-1. Re-derive the exact Weil/Suzuki identity before tuning code or adding rows.
-2. Audit admissibility of every test family in `build_D_CC.py`.
-3. Add certified truncation/error estimates.
-4. Re-run the full Weil table only after the normalization is fixed.
-5. Keep the current public note framed as an obstruction-mapping numerical
-   note until the broad failures are resolved.
+1. Extend explicit-formula tests only within admissible analytic families.
+2. Rework kernel positivity using the same admissibility discipline.
+3. Preserve the old exponential and triangular rows only as invalid-input
+   evidence.
+4. Keep the no-proof boundary explicit.
 
-Bottom line: Suzuki remains a serious literature anchor for RH-equivalent
-positivity criteria, but the current project has not yet produced a proper
-bridge or proof.
+Bottom line: the Weil normalization problem is repaired numerically on the
+admissible class; the kernel positivity route remains the main unresolved
+mathematical obstruction.

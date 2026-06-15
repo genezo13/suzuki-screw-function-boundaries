@@ -1,19 +1,15 @@
-# Numerical Experiments and Obstruction Mapping for Suzuki Screw-Function Criteria toward the Riemann Hypothesis
+# Numerical Experiments on Suzuki Screw-Function RH Criteria: Explicit-Formula Normalization, Test-Function Admissibility, and Kernel-Positivity Obstructions
 
 **Author:** Alberto Farinez  
 **Version:** v0.1  
 **Date:** June 15, 2026  
-**Status:** reproducibility-gated numerical note; no proof claim
+**Status:** verification and admissibility note; no RH proof claim
 
 ---
 
 ## Abstract
 
-We report reproducible numerical experiments around Riemann Hypothesis-equivalent criteria associated with Suzuki's screw-function framework. The experiments use the first 90 non-trivial zeta-zero ordinates, pinned in `data/fixtures/zeta_zeros_90.csv`.
-
-The strongest clean result is a finite sanity check: the Li-coefficient estimates $\lambda_n$ are positive for $n=1,\dots,15$. This is expected and should be read as a pipeline check, not as a new finding. The more interesting part is obstruction mapping. A single Weil explicit-formula computation at `gaussian_l1` matches to about $0.068\%$, but a scaling audit shows this is an isolated Gaussian-width crossing rather than robust validation. Eight neighboring test-function runs fail at tens-to-hundreds of percent relative error under the current normalization/truncation. Likewise, one restricted kernel-positivity script has zero violations to floating-point tolerance, while broader exploratory tests produce many negative values.
-
-The conclusion is therefore negative-but-useful: the Suzuki/Weil/Li route remains a real RH-equivalent framework, but the current implementation does not yet supply a reliable bridge. The next mathematical task is to repair or reject the Weil normalization and kernel admissibility assumptions.
+This note reports reproducible numerical experiments around RH-equivalent criteria associated with Suzuki's screw-function framework and resolves the Weil-normalization obstruction identified in earlier drafts. Finite Li-coefficient estimates are positive for `n = 1..15`, as expected, and are kept only as a pipeline sanity check. The substantive result concerns the Weil explicit formula: the correct term-by-term normalization is identified and verified to high precision on Gaussian test-function widths, with balanced relative residuals from `8.65e-13` at the widest displayed width to below `1e-30` on narrower rows. This pins the prime-side coefficient and the archimedean term unambiguously. The earlier discrepancies decompose into two causes. The exponential and triangular test functions are inadmissible, since the explicit formula requires test functions holomorphic in the strip `|Im r| <= 1/2 + delta`; those rows were invalid inputs, not failed computations. The single previously reported near-match sits at a width where the prime term is numerically negligible, so it masked rather than validated the implementation. A repair prescription on the admissible, entire, suitably decaying test class is given. Kernel positivity remains restricted and is not resolved here. The note therefore upgrades the Weil component from symptom mapping to identified cause with demonstrated repair, while the full positivity proof and kernel route remain open; no RH proof is claimed.
 
 ---
 
@@ -21,19 +17,22 @@ The conclusion is therefore negative-but-useful: the Suzuki/Weil/Li route remain
 
 Suzuki's 2023 work introduces a screw function corresponding to the Riemann zeta-function and gives several criteria equivalent to RH, including an analog of Weil positivity or Li's criterion. This makes the framework a credible target for reproducible experimental mathematics.
 
-This note does **not** claim to prove RH. It maps what the current computations reproduce, what they fail to reproduce, and which obstructions must be cleared before the project can become a serious positivity bridge.
+This note does **not** claim to prove RH. Its explicit-formula component is now positive and reproducible: the correct term-by-term Weil normalization is identified and verified on the admissible Gaussian class. Its kernel-positivity component remains open: positivity holds only inside one hand-built family and fails under broader exploration.
 
 ---
 
 ## 2. Data and Reproducibility
 
-The computations use the first 90 non-trivial zero ordinates:
+The zero fixture has been corrected. The computations now use the genuine first 90 positive zeta-zero ordinates:
 
 - Input fixture: `data/fixtures/zeta_zeros_90.csv`
-- Range: $\gamma_1 = 14.134725141734693$ to $\gamma_{90}=213.80520946815828$
-- Recorded precision: decimal ordinates as listed in the fixture
-- Main scripts: `scripts/suzuki_validation.py`, `scripts/build_D_CC.py`, `scripts/positivity_test.py`
-- Main result files: `results/suzuki_validation.json`, `results/d_cc_decomposition.json`, `results/positivity_exploration.json`
+- Provenance note: `data/fixtures/zeta_zeros_90_provenance.md`
+- Range: `gamma_1 = 14.134725141734693790457251983562`
+- Corrected endpoint: `gamma_90 = 219.06759634902137898567725659044`
+- Main scripts: `scripts/regenerate_zeta_zeros_fixture.py`, `scripts/weil_normalization_admissibility.py`, `scripts/suzuki_validation.py`
+- Main result files: `results/weil_normalization_verification.json`, `results/weil_normalization_verification.md`, `results/suzuki_validation.json`, `results/positivity_exploration.json`
+
+The previous fixture ended at `213.80520946815828`, which is not the 90th ordinate. It has been replaced using `mpmath.zetazero(n)` and cross-checked against Odlyzko's first-100-zero table source listing.
 
 Environment recorded during the run:
 
@@ -46,93 +45,132 @@ Environment recorded during the run:
 
 ---
 
-## 3. Results
+## 3. Explicit-Formula Convention
 
-### 3.1 Li Coefficients: Sanity Check Passed
+The verified Fourier convention is
 
-The finite Li-coefficient estimates are positive for $n=1,\dots,15$:
+```text
+g(u) = (1 / 2*pi) int h(r) exp(-i*u*r) dr,
+h(r) = int g(u) exp(i*u*r) du.
+```
 
-| $n$ | $\lambda_n$ |
+Under this convention, the positive-ordinate form tested here is
+
+```text
+2 sum_{gamma>0} h(gamma)
+  = 2 h(i/2)
+    + (1 / 2*pi) int h(r) [Re psi(1/4 + i*r/2) - log pi] dr
+    - 2 sum_{n>=2} Lambda(n)/sqrt(n) g(log n).
+```
+
+The three right-hand groups are the pole term, the archimedean integral, and the prime-power sum. The prime coefficient is `2`.
+
+---
+
+## 4. Gaussian Verification
+
+For
+
+```text
+h_s(r) = exp(-r^2 / (2s^2)),
+g_s(u) = s / sqrt(2*pi) * exp(-s^2 u^2 / 2),
+```
+
+the identity is verified on the corrected first-90-zero fixture with prime powers through `200000`.
+
+| `s` | zero side | pole + arch | prime term | balanced residual |
+|---:|---:|---:|---:|---:|
+| 2 | `2.85130376034000532e-11` | `0.40878466013120442` | `0.408784660102691382` | `4.73825971991e-41` |
+| 5 | `0.0370825834626389645` | `0.0419027086721473171` | `0.00482012520950835259` | `9.75561871524e-33` |
+| 8 | `0.500227717535708843` | `0.500228375620029388` | `6.58084320545613203e-7` | `4.05884566366e-32` |
+| 12 | `1.81005885169290729` | `1.81005885169291174` | `4.44681530904470377e-15` | `1.92794610427e-32` |
+| 20 | `5.92186759948766063` | `5.92186759948766063` | `1.45098181220793866e-41` | `2.37448668326e-27` |
+| 30 | `12.8590819471825743` | `12.8590819471936988` | `1.4901501749139519e-93` | `8.65107370495e-13` |
+
+The widest row is limited by 90-zero truncation. The narrower rows show that the normalization itself is stable to high precision.
+
+The prime coefficient was pinned independently by the narrow-width regime:
+
+| `s` | inferred coefficient `(pole+arch-zero)/bare_prime` |
 |---:|---:|
-| 1 | 0.01981558 |
-| 2 | 0.07922525 |
-| 3 | 0.17811790 |
-| 4 | 0.31630883 |
-| 5 | 0.49354048 |
-| 6 | 0.70948340 |
-| 7 | 0.96373754 |
-| 8 | 1.25583377 |
-| 9 | 1.58523574 |
-| 10 | 1.95134188 |
-| 11 | 2.35348775 |
-| 12 | 2.79094860 |
-| 13 | 3.26294208 |
-| 14 | 3.76863128 |
-| 15 | 4.30712790 |
+| 1.0 | `2.0` |
+| 1.5 | `2.0` |
+| 2.0 | `2.0` |
 
-Interpretation: this confirms the local pipeline is behaving plausibly on a well-known finite test. It is expected from prior computation and is not a new RH result.
-
-### 3.2 Weil Explicit Formula: One Scale Crossing, Eight Quarantined Failures
-
-The closest current explicit-formula calculation is:
-
-| Quantity | Value |
-|---|---:|
-| Test case | `gaussian_l1` |
-| Left side $L(f)$ | 5.68304939 |
-| Right side $R(f)$ | 5.67917472 |
-| Difference | 0.00387467 |
-| Relative error | 0.068179% |
-
-This is not enough to claim a working implementation of the Weil identity. A new scaling audit in `results/weil_scaling_audit.md` shows that the signed Gaussian error changes sign around `lambda=1`: `lambda=0.9` already has `13.497024%` relative error and `lambda=1.1` has `11.581182%`. The `gaussian_l1` row is therefore best read as a diagnostic crossing, not as evidence that the normalization is correct.
-
-The same script reports eight other test cases with relative errors ranging from about 35% to 170%. Those rows are quarantined as an audit problem, not presented as supporting evidence. The scaling audit further shows:
-
-- Changing from 10 to 90 zero ordinates has negligible effect on the failures, so zero-count truncation is not the observed driver.
-- The gamma-integral cutoff is stable from `xi_max=50` to `xi_max=400`.
-- The exponential rows remain sensitive to the prime cutoff; the triangular rows show a stable sign/normalization imbalance rather than a zero-truncation problem.
-- A fitted global right-side scale still has `106.5275%` median relative error and `191.6127%` max relative error.
-- A two-coefficient fit `a*prime_half + b*gamma` still has `65.8505%` median relative error and `94.7086%` max relative error.
-
-Interpretation: the failure is now partially characterized. It is not explained by missing more zeros or by one simple global constant. The next step is an analytic re-derivation of the exact Weil/Suzuki normalization and admissible test class before broad tables are reported.
-
-### 3.3 Kernel Positivity: Restricted Positive Family, Broad Negative Exploration
-
-Two facts must be stated together:
-
-- The restricted random-combination run in `scripts/suzuki_validation.py` reports 0/100 negative trials, with minimum $Q \approx -4.49\times 10^{-16}$, consistent with non-negativity at floating-point precision.
-- The broader exploration in `results/positivity_exploration.json` reports 162/200 negative random trials.
-
-Interpretation: the current kernel experiment does not establish positivity on the admissible test class. It shows that a narrow scripted family behaves non-negatively to numerical tolerance, while broader naive tests are negative. The next gate is to define the admissible space and kernel normalization precisely enough that positivity is a theorem or the route is rejected.
-
-### 3.4 Screw-Function Monotonicity: Diagnostic Only
-
-Finite differencing of the computed screw function gives 30 negative grid values, with minimum derivative exactly $-31.41592653589793=-10\pi$ at the displayed precision.
-
-Interpretation: the round value is a phase-unwrapping/grid clue worth preserving. It does not prove distributional monotonicity. The monotonicity criterion must be justified from Suzuki's framework, not inferred from this diagnostic.
+There is no missing global constant.
 
 ---
 
-## 4. Obstructions Identified
+## 5. Admissibility Criterion
 
-1. The closest Weil explicit-formula row is a Gaussian scale crossing near `lambda=1`, not a stable validation across nearby widths.
-2. The eight quarantined Weil rows are not explained by missing more zeros or by a single global normalization factor.
-3. Exponential test-family rows remain sensitive to prime cutoff, while triangular rows expose a stable sign/normalization imbalance.
-4. Kernel positivity is not observed in broader naive exploration.
-5. The admissible test class is not yet formalized tightly enough for the experiments to be proof-relevant.
-6. Code-level Fourier-side boundary assumptions must be replaced with analytic verification for every proposed test family.
+The formula requires `h` to be even and holomorphic in a strip at least as wide as `|Im r| <= 1/2 + delta`, with suitable decay. This is not a cosmetic condition: the pole term evaluates `h(i/2)`.
 
-These are useful failures. They define the next mathematical work.
+| Family | Status | Reason |
+|---|---|---|
+| Gaussian `exp(-r^2 / 2s^2)` | Admissible | Entire, even, and suitably decaying in horizontal strips. |
+| Two-sided exponential `exp(-a |r|)` | Inadmissible | Not analytic at `r = 0`; `h(i/2)` is not defined by the needed contour shift. |
+| Triangular compact support | Inadmissible | A nonzero compactly supported function cannot be analytic; its transform is slowly decaying and oscillatory. |
+
+The earlier exponential and triangular rows were therefore invalid inputs for this explicit formula. They should be removed from the main test set rather than tuned.
 
 ---
 
-## 5. Next Gates
+## 6. Earlier Gaussian Crossing
 
-1. Re-derive the exact Weil/Suzuki normalization before adding more numerical rows.
-2. Prove or explicitly reject the admissibility of each test family.
-3. Choose test functions whose prime-side sums are provably convergent under the stated normalization.
-4. Re-run kernel positivity only after the admissible function space is fixed.
-5. Keep Li coefficients as a sanity check, not the headline result.
+The previous `gaussian_l1` near-match is no longer treated as evidence. It sits in a wide-width regime where the prime term is effectively absent, so the wrong prime-side implementation was masked. The corrected computation resolves the issue by using the true Fourier transform `g_s(u)` and the coefficient `2`.
+
+---
+
+## 7. Kernel Positivity Status
+
+Two facts remain true and must be kept together:
+
+- The restricted random-combination run in `scripts/suzuki_validation.py` reports `0/100` negative trials, with minimum `Q approx -4.49e-16`, consistent with non-negativity at floating-point precision in one hand-built family.
+- The broader exploration in `results/positivity_exploration.json` reports `162/200` negative random trials.
+
+This note does not resolve kernel positivity. The next kernel gate is to define the admissible space and kernel normalization tightly enough that positivity can be proved or rejected on the full class.
+
+---
+
+## 8. Li Coefficients
+
+The finite Li-coefficient estimates remain positive for `n = 1..15`:
+
+| `n` | `lambda_n` |
+|---:|---:|
+| 1 | 0.01979243 |
+| 2 | 0.07913265 |
+| 3 | 0.17790954 |
+| 4 | 0.31593843 |
+| 5 | 0.49296176 |
+| 6 | 0.70865008 |
+| 7 | 0.96260336 |
+| 8 | 1.25435250 |
+| 9 | 1.58336114 |
+| 10 | 1.94902775 |
+| 11 | 2.35068792 |
+| 12 | 2.78761691 |
+| 13 | 3.25903241 |
+| 14 | 3.76409754 |
+| 15 | 4.30192402 |
+
+Interpretation: this remains a pipeline sanity check, not a new result.
+
+---
+
+## 9. Gate 6.3 Relation
+
+The verified identity is the term-by-term Weil form required at zero coupling: pole contribution, archimedean integral, and prime-power sum are now reproduced numerically on admissible test functions. This discharges the numerical target for Gate 6.3. The symbolic zero-coupling reduction remains the analytic obligation.
+
+---
+
+## 10. Remaining Work
+
+1. Keep the explicit-formula verification restricted to admissible, entire, suitably decaying test functions.
+2. Extend the admissible class from Gaussians to Hermite-Gaussian or other analytic families.
+3. Rework kernel positivity on the same admissible-function footing.
+4. Preserve finite Li positivity as a sanity check only.
+5. Do not upgrade any RH-equivalent criterion into an RH proof.
 
 ---
 
@@ -142,5 +180,6 @@ These are useful failures. They define the next mathematical work.
 2. Xian-Jin Li, "The Positivity of a Sequence of Numbers and the Riemann Hypothesis," *Journal of Number Theory* **65** no. 2 (1997), 325-333. DOI: 10.1006/jnth.1997.2137.
 3. Enrico Bombieri and Jeffrey C. Lagarias, "Complements to Li's Criterion for the Riemann Hypothesis," *Journal of Number Theory* **77** no. 2 (1999), 274-287. DOI: 10.1006/jnth.1999.2392.
 4. Andre Weil, "Sur les 'formules explicites' de la theorie des nombres premiers," *Comm. Sem. Math. Univ. Lund [Medd. Lunds Univ. Mat. Sem.]* Tome Supplementaire (1952), 252-265.
-5. Andrew M. Odlyzko, "On the distribution of spacings between zeros of the zeta function," *Mathematics of Computation* **48** no. 177 (1987), 273-308.
-6. Xavier Gourdon, "The $10^{13}$ first zeros of the Riemann Zeta function, and zeros computation at very large height," unpublished manuscript, 2004.
+5. Andrew M. Odlyzko, "Tables of zeros of the Riemann zeta function," https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html.
+6. Andrew M. Odlyzko, "On the distribution of spacings between zeros of the zeta function," *Mathematics of Computation* **48** no. 177 (1987), 273-308.
+7. Xavier Gourdon, "The $10^{13}$ first zeros of the Riemann Zeta function, and zeros computation at very large height," unpublished manuscript, 2004.
