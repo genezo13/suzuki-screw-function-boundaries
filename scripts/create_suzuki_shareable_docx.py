@@ -12,6 +12,7 @@ from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Inches, Pt, RGBColor
 
 
@@ -46,6 +47,43 @@ def set_run_font(run, size=None, color=None, bold=None, italic=None, name="Calib
         run.bold = bold
     if italic is not None:
         run.italic = italic
+
+
+def add_hyperlink(paragraph, text, url, size=11, color_hex="2E74B5"):
+    part = paragraph.part
+    r_id = part.relate_to(url, RT.HYPERLINK, is_external=True)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+    new_run = OxmlElement("w:r")
+    r_pr = OxmlElement("w:rPr")
+
+    r_style = OxmlElement("w:rStyle")
+    r_style.set(qn("w:val"), "Hyperlink")
+    r_pr.append(r_style)
+
+    color_node = OxmlElement("w:color")
+    color_node.set(qn("w:val"), color_hex)
+    r_pr.append(color_node)
+
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    r_pr.append(underline)
+
+    size_node = OxmlElement("w:sz")
+    size_node.set(qn("w:val"), str(int(size * 2)))
+    r_pr.append(size_node)
+
+    font_node = OxmlElement("w:rFonts")
+    font_node.set(qn("w:ascii"), "Calibri")
+    font_node.set(qn("w:hAnsi"), "Calibri")
+    r_pr.append(font_node)
+
+    new_run.append(r_pr)
+    text_node = OxmlElement("w:t")
+    text_node.text = text
+    new_run.append(text_node)
+    hyperlink.append(new_run)
+    paragraph._p.append(hyperlink)
 
 
 def set_cell_shading(cell, fill):
@@ -180,8 +218,11 @@ def add_key_value(doc, rows):
         set_run_font(r0, bold=True, color=DARK_BLUE)
         p1 = cells[1].paragraphs[0]
         p1.paragraph_format.space_after = Pt(0)
-        r1 = p1.add_run(value)
-        set_run_font(r1, color=INK)
+        if isinstance(value, str) and value.startswith("https://"):
+            add_hyperlink(p1, value, value, size=11)
+        else:
+            r1 = p1.add_run(value)
+            set_run_font(r1, color=INK)
     return table
 
 
@@ -325,6 +366,7 @@ def main():
         [
             ("Author", "Alberto Farinez"),
             ("Date", "June 15, 2026"),
+            ("Repository", "https://github.com/genezo13/suzuki-screw-function-boundaries"),
             ("Primary fixture", "data/fixtures/zeta_zeros_90.csv; gamma_1=14.134725141734693790457251983562, gamma_90=219.06759634902137898567725659044"),
             ("Scale audit", "data/fixtures/odlyzko_zeros_100k.txt.gz; first 100,000 ordinates; source accuracy about 3e-9"),
             ("Primary anchor", "Masatoshi Suzuki, Journal of the London Mathematical Society 108 (2023), 1448-1487"),

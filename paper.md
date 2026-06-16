@@ -33,6 +33,7 @@ The zero fixture has been corrected. The computations now use the genuine first 
 - Provenance note: `data/fixtures/zeta_zeros_90_provenance.md`
 - Range: `gamma_1 = 14.134725141734693790457251983562`
 - Corrected endpoint: `gamma_90 = 219.06759634902137898567725659044`
+- Public code repository: https://github.com/genezo13/suzuki-screw-function-boundaries
 - Scale-audit fixture: `data/fixtures/odlyzko_zeros_100k.txt.gz`
 - Main scripts: `scripts/regenerate_zeta_zeros_fixture.py`, `scripts/weil_normalization_admissibility.py`, `scripts/weil_odlyzko_100k_sweep.py`, `scripts/suzuki_validation.py`
 - Main result files: `results/weil_normalization_verification.json`, `results/weil_normalization_verification.md`, `results/weil_odlyzko_100k_sweep.json`, `results/weil_odlyzko_100k_sweep.md`, `results/suzuki_validation.json`, `results/positivity_exploration.json`
