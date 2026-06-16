@@ -1,21 +1,22 @@
-# Veracity Review: Suzuki Screw-Function Verification Note
+# Veracity Review: Suzuki Screw-Function Boundary Manuscript
 
 Date: June 15, 2026
 
 ## Bottom Line
 
 The Suzuki reference is real, relevant, and should be cited in its published
-Journal of the London Mathematical Society form. The current project is no
-longer merely an unresolved obstruction note on the Weil side: the explicit
-formula normalization is verified on the admissible Gaussian class, while kernel
-positivity remains open.
+Journal of the London Mathematical Society form. The current project is best
+framed as a reproducible boundary-mapping manuscript: the explicit formula
+normalization is verified on the admissible Gaussian class, while the tested
+kernel positivity route fails broadly outside a narrow scripted family.
 
 The public claim should be:
 
 > Finite Li positivity is reproduced as a sanity check. The Weil explicit
 > formula is normalized and verified on admissible Gaussian test functions. The
 > exponential and triangular families are inadmissible for this contour-shift
-> identity. Kernel positivity remains unresolved.
+> identity. The current kernel normalization is not robustly positive in
+> broader exploratory tests. No RH proof is claimed.
 
 ## Confirmed
 
@@ -32,7 +33,12 @@ The public claim should be:
   against the repaired formula.
 - The restricted random-combination kernel run reports `0/100` negative trials,
   with minimum `Q` at numerical roundoff scale.
-- The broader positivity exploration reports `162/200` negative random trials.
+- The broader positivity exploration reports `162/200` negative random trials,
+  minimum `Q = -14.108775068623805`, and a discretized operator with `819`
+  negative eigenvalues.
+- The Odlyzko first-100,000-zero fixture has been added for wide-Gaussian scale
+  auditing, but its public source accuracy is about `3e-9`, so it is not a
+  `1e-28` precision certificate.
 
 ## Corrected Or Demoted Claims
 
@@ -41,7 +47,9 @@ The public claim should be:
   they are inadmissible inputs.
 - Do not present the Suzuki kernel as proven positive semi-definite. The broader
   file `results/positivity_exploration.json` reports many negative exploratory
-  trials, so the kernel route remains open.
+  trials, so the current kernel route is a mapped empirical obstruction.
+- Do not state that the Odlyzko 100k sweep proves `1e-28` residuals; the source
+  table is not accurate enough for that claim.
 - Do not upgrade any RH-equivalent criterion into an RH proof.
 
 ## Bibliography Fixes Applied
@@ -53,15 +61,15 @@ The public claim should be:
 - Bombieri--Lagarias corrected to pages 274-287 and DOI
   `10.1006/jnth.1999.2392`.
 - Weil corrected to the Lund proceedings citation, pages 252-265.
-- Odlyzko table source added for the zero fixture provenance.
+- Odlyzko table source added for the zero fixture provenance and for the
+  source-limited first-100,000-zero scale audit.
 
 ## Venue Recommendation
 
-1. Experimental Mathematics remains the best eventual journal target if the
-   paper is framed as verified normalization/admissibility plus an open kernel
-   positivity problem.
-2. arXiv should wait until the corrected fixture, scripts, and paper text are
-   stable and externally reviewed.
+1. arXiv is reasonable after the current deep-audit pass if the manuscript is
+   framed as boundary mapping and keeps the no-proof boundary explicit.
+2. Experimental Mathematics remains the best eventual journal target if the
+   kernel-boundary narrative is sharpened into a compact computational note.
 3. Mathematics of Computation requires certified error bounds and stronger
    computational scale.
 4. Journal of Number Theory likely requires a new theorem or a materially

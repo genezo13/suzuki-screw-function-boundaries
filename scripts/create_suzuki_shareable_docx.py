@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a polished DOCX for the Suzuki/RH verification note."""
+"""Create a polished DOCX for the Suzuki screw-function boundary manuscript."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "manuscripts" / "current" / "Farinez_RH_screw_function_numerical_experiments_v0.1_2026-06-15.docx"
+OUT = ROOT / "manuscripts" / "current" / "Farinez_Suzuki_kernel_positivity_boundaries_2026-06-15.docx"
 
 BLUE = RGBColor(46, 116, 181)
 DARK_BLUE = RGBColor(31, 77, 120)
@@ -279,12 +279,12 @@ def setup_document():
         style.paragraph_format.keep_with_next = True
 
     header = section.header.paragraphs[0]
-    header.text = "Suzuki RH Criteria Verification v0.1"
+    header.text = "Kernel Positivity and Admissibility in Suzuki's Framework"
     header.alignment = WD_ALIGN_PARAGRAPH.LEFT
     set_run_font(header.runs[0], size=9, color=MUTED)
 
     footer = section.footer.paragraphs[0]
-    footer.text = "Alberto Farinez | verification and admissibility note | June 15, 2026"
+    footer.text = "Alberto Farinez | reproducible boundary-mapping manuscript | June 15, 2026"
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_run_font(footer.runs[0], size=9, color=MUTED)
     return doc
@@ -293,6 +293,7 @@ def setup_document():
 def main():
     suzuki = load_json("suzuki_validation.json")
     normalization = load_json("weil_normalization_verification.json")
+    odlyzko = load_json("weil_odlyzko_100k_sweep.json")
     positivity = load_json("positivity_exploration.json")
     display_rows = [row for row in normalization["results"] if row["display_in_paper"]]
     coefficient_rows = [
@@ -302,10 +303,9 @@ def main():
 
     doc = setup_document()
 
-    add_para(doc, "SCIENTIFIC NOTE | v0.1", size=10, color=MUTED, bold=True, after=4)
     title = add_para(
         doc,
-        "Numerical Experiments on Suzuki Screw-Function RH Criteria: Explicit-Formula Normalization, Test-Function Admissibility, and Kernel-Positivity Obstructions",
+        "Empirical Boundaries of Kernel Positivity and Test-Function Admissibility in Suzuki's Screw-Function Framework",
         size=19,
         color=INK,
         bold=True,
@@ -314,7 +314,7 @@ def main():
     paragraph_border_bottom(title, color="2E74B5", size="14", space="6")
     add_para(
         doc,
-        "A reproducibility-gated numerical note. The Weil explicit-formula normalization is verified on an admissible test class; kernel positivity remains open. No RH proof claim.",
+        "A reproducibility-gated boundary-mapping manuscript. Weil normalization is verified on an admissible test class; the current kernel route fails broadly under exploratory tests. No RH proof claim.",
         size=12,
         color=MUTED,
         italic=True,
@@ -324,37 +324,35 @@ def main():
         doc,
         [
             ("Author", "Alberto Farinez"),
-            ("Version", "v0.1"),
             ("Date", "June 15, 2026"),
-            ("Data fixture", "data/fixtures/zeta_zeros_90.csv; gamma_1=14.134725141734693790457251983562, gamma_90=219.06759634902137898567725659044"),
+            ("Primary fixture", "data/fixtures/zeta_zeros_90.csv; gamma_1=14.134725141734693790457251983562, gamma_90=219.06759634902137898567725659044"),
+            ("Scale audit", "data/fixtures/odlyzko_zeros_100k.txt.gz; first 100,000 ordinates; source accuracy about 3e-9"),
             ("Primary anchor", "Masatoshi Suzuki, Journal of the London Mathematical Society 108 (2023), 1448-1487"),
-            ("Status", "Weil normalization verified on admissible Gaussians; kernel positivity remains open"),
+            ("Status", "Weil normalization verified on admissible Gaussians; kernel positivity fails broadly in exploratory tests"),
         ],
     )
 
     add_callout(
         doc,
         "Positioning",
-        "This note is anchored to Suzuki's peer-reviewed screw-function framework and makes no RH proof claim. "
-        "Its explicit-formula component is now a positive, reproducible result: the correct term-by-term Weil "
-        "normalization is identified and verified to high precision on the admissible, entire, suitably decaying "
-        "test class, and an analyticity criterion cleanly separates the valid Gaussian test functions from the "
-        "exponential and triangular families that produced the earlier discrepancies. Its kernel-positivity "
-        "component remains an open obstruction: positivity holds only inside one hand-built family and fails under "
-        "broader exploration. Finite Li-coefficient positivity is retained as a pipeline sanity check.",
+        "This manuscript is anchored to Suzuki's peer-reviewed screw-function framework and makes no RH proof claim. "
+        "Its explicit-formula component is positive and reproducible on admissible Gaussian test functions. Its "
+        "main negative finding is empirical: the current kernel normalization is nonnegative in one narrow scripted "
+        "family but fails broadly under exploratory tests. The paper therefore maps a practical boundary of the "
+        "current computational route rather than presenting an RH bridge.",
     )
 
     doc.add_heading("Abstract", level=1)
     add_para(
         doc,
-        "This note reports reproducible numerical experiments around RH-equivalent criteria associated with "
-        "Suzuki's screw-function framework and resolves the Weil-normalization obstruction identified in earlier "
-        "drafts. Finite Li-coefficient estimates are positive for n=1..15, as expected, and are kept only as a "
-        "pipeline sanity check. The substantive result concerns the Weil explicit formula: the correct term-by-term "
-        "normalization is identified and verified to high precision on Gaussian test-function widths, including "
-        "balanced relative residuals below 1e-30 at s=2,5,8,12; the widest displayed row, s=30, is "
-        "truncation-limited by the 90-zero fixture at 8.65e-13. Kernel "
-        "positivity remains restricted and is not resolved here; no RH proof is claimed.",
+        "We present reproducible numerical experiments on explicit-formula normalization and kernel positivity "
+        "conditions within Suzuki's screw-function framework for the Riemann zeta-function. The Weil explicit-formula "
+        "target is verified on admissible, entire Gaussian test functions, with balanced relative residuals below "
+        "1e-30 on the high-precision rows s=2,5,8,12. A larger Odlyzko first-100,000-zero fixture is added as a "
+        "truncation and scaling audit; because that public table is advertised as accurate to about 3e-9, it is "
+        "not used as a 1e-28 precision certificate. The main negative finding is empirical: kernel positivity holds "
+        "in one narrow scripted family but fails broadly in exploratory tests, including 162/200 negative random "
+        "trials and a discretized operator with many negative eigenvalues. No RH proof is claimed.",
     )
 
     doc.add_heading("Mathematical Frame", level=1)
@@ -362,13 +360,13 @@ def main():
         doc,
         "Suzuki introduces a screw function corresponding to the Riemann zeta-function and proves several "
         "conditions equivalent to RH, including an analog of Weil positivity or Li's criterion. The present "
-        "project uses that work as a literature-anchored positivity route: numerical agreement can motivate "
-        "the bridge, but only a full positivity proof or exact Weil-form identity would create a serious RH route.",
+        "project uses that work as a literature-anchored positivity route while treating numerical agreement as "
+        "diagnostic only. Only a full positivity theorem or exact Weil-form identity could create a serious RH route.",
     )
     add_para(
         doc,
         "The practical split is now clear: the Weil explicit-formula normalization has a checked target on "
-        "admissible test functions, while the symbolic zero-coupling reduction and kernel positivity proof remain open.",
+        "admissible test functions, while the current kernel search maps a negative boundary under broader exploration.",
     )
 
     doc.add_heading("Numerical Results", level=1)
@@ -406,6 +404,32 @@ def main():
         color=MUTED,
     )
 
+    doc.add_heading("Odlyzko 100k-Zero Scale Audit", level=2)
+    odlyzko_rows = [
+        (
+            f"{row['s']:.0f}",
+            row["zero_side"],
+            row["pole_plus_arch"],
+            row["balanced_rel_error"],
+        )
+        for row in odlyzko["results"]
+    ]
+    add_data_table(
+        doc,
+        ["s", "zero side", "pole + arch", "balanced rel. residual"],
+        odlyzko_rows,
+        [900, 3000, 3000, 2460],
+        numeric_cols={0, 1, 2, 3},
+    )
+    add_para(
+        doc,
+        "This larger fixture removes the first-90-zero truncation bottleneck for wide Gaussians, but it is "
+        "a scale audit rather than a high-precision certificate because Odlyzko's public first-100,000-zero "
+        "table is advertised as accurate only to about 3e-9.",
+        size=10.5,
+        color=MUTED,
+    )
+
     doc.add_heading("Admissibility", level=2)
     add_data_table(
         doc,
@@ -425,7 +449,7 @@ def main():
         fill=FILL_WARN,
     )
 
-    doc.add_heading("Kernel and Monotonicity Diagnostics", level=2)
+    doc.add_heading("Empirical Boundaries of Kernel Positivity", level=2)
     add_data_table(
         doc,
         ["Diagnostic", "Observed Result", "Public Interpretation"],
@@ -438,7 +462,12 @@ def main():
             (
                 "Broader positivity exploration",
                 f"{positivity['random_combinations']['num_negative']}/{positivity['random_combinations']['total_trials']} negative random trials",
-                "Naive broader positivity is negative, so the kernel route is not validated.",
+                f"Minimum Q = {positivity['random_combinations']['min_Q']:.6g}; the current kernel route is not validated.",
+            ),
+            (
+                "Discretized operator spectrum",
+                f"min eigenvalue = {positivity['eigenvalues']['min_eig']:.6g}; {positivity['eigenvalues']['num_negative']} negative eigenvalues",
+                "Broad discretized exploration is incompatible with a robust positive-definite kernel.",
             ),
             (
                 "Finite-difference Psi derivative",
@@ -450,11 +479,23 @@ def main():
     )
 
     doc.add_heading("Li Coefficients: Sanity Check", level=2)
-    li_rows = [
-        (n, f"{v:.8f}")
+    li_pairs = sorted(
+        (int(n), float(v))
         for n, v in suzuki["li_coefficients"]["li_coefficients"].items()
-    ]
-    add_data_table(doc, ["n", "lambda_n"], li_rows, [1200, 2200], numeric_cols={0, 1})
+    )
+    li_rows = []
+    for i in range(5):
+        row = []
+        for n, value in (li_pairs[i], li_pairs[i + 5], li_pairs[i + 10]):
+            row.extend([n, f"{value:.8f}"])
+        li_rows.append(tuple(row))
+    add_data_table(
+        doc,
+        ["n", "lambda_n", "n", "lambda_n", "n", "lambda_n"],
+        li_rows,
+        [760, 1780, 760, 1780, 760, 1780],
+        numeric_cols={0, 1, 2, 3, 4, 5},
+    )
     add_para(
         doc,
         "All fifteen finite estimates are positive, with minimum "
@@ -467,7 +508,7 @@ def main():
     doc.add_heading("Proof Obligations", level=1)
     for text in [
         "Extend explicit-formula tests only within admissible analytic families.",
-        "Prove or reject kernel positivity on the correctly specified admissible space.",
+        "Prove or reject kernel positivity on the correctly specified admissible space; the 162/200 exploratory failure rate is the baseline obstruction.",
         "Complete the symbolic zero-coupling reduction to the verified Weil target.",
         "Keep Li coefficients as a sanity check, not the headline result.",
         "Do not upgrade any RH-equivalent criterion into an RH proof.",

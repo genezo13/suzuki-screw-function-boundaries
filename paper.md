@@ -1,15 +1,14 @@
-# Numerical Experiments on Suzuki Screw-Function RH Criteria: Explicit-Formula Normalization, Test-Function Admissibility, and Kernel-Positivity Obstructions
+# Empirical Boundaries of Kernel Positivity and Test-Function Admissibility in Suzuki's Screw-Function Framework
 
 **Author:** Alberto Farinez  
-**Version:** v0.1  
 **Date:** June 15, 2026  
-**Status:** verification and admissibility note; no RH proof claim
+**Status:** reproducible boundary-mapping manuscript; no RH proof claim
 
 ---
 
 ## Abstract
 
-This note reports reproducible numerical experiments around RH-equivalent criteria associated with Suzuki's screw-function framework and resolves the Weil-normalization obstruction identified in earlier drafts. Finite Li-coefficient estimates are positive for `n = 1..15`, as expected, and are kept only as a pipeline sanity check. The substantive result concerns the Weil explicit formula: the correct term-by-term normalization is identified and verified to high precision on Gaussian test-function widths, including balanced relative residuals below `1e-30` at `s = 2, 5, 8, 12`; the widest displayed row, `s = 30`, is truncation-limited by the 90-zero fixture at `8.65e-13`. This pins the prime-side coefficient and the archimedean term unambiguously. The earlier discrepancies decompose into two causes. The exponential and triangular test functions are inadmissible, since the explicit formula requires test functions holomorphic in the strip `|Im r| <= 1/2 + delta`; those rows were invalid inputs, not failed computations. The single previously reported near-match sits at a width where the prime term is numerically negligible, so it masked rather than validated the implementation. A repair prescription on the admissible, entire, suitably decaying test class is given. Kernel positivity remains restricted and is not resolved here. The note therefore upgrades the Weil component from symptom mapping to identified cause with demonstrated repair, while the full positivity proof and kernel route remain open; no RH proof is claimed.
+We present reproducible numerical experiments on explicit-formula normalization and kernel positivity conditions within Suzuki's screw-function framework for the Riemann zeta-function. The Weil explicit-formula target is verified on an admissible class of entire, rapidly decaying Gaussian test functions, with balanced relative residuals below `1e-30` on the high-precision rows `s = 2, 5, 8, 12`. A larger Odlyzko first-100,000-zero fixture is added as a truncation and scaling audit for wider Gaussians; because that public table is advertised as accurate to about `3e-9`, it is not used as a `1e-28` precision certificate. The earlier exponential and triangular discrepancies are explained by admissibility failure: the explicit formula requires test functions holomorphic in the strip `|Im r| <= 1/2 + delta`, whereas the exponential family has a kink at the origin and nonzero compactly supported triangular functions cannot be analytic. The main negative finding is empirical: kernel positivity holds in one narrow scripted family but fails broadly in exploratory tests, including `162/200` negative random trials and a discretized operator with many negative eigenvalues. These computations map a practical boundary for the present approach. Under the tested kernel normalization and standard families, the current construction does not supply a positive-definite bridge to the Riemann Hypothesis; any future proof route through this framework requires a structurally constrained analytic family or a corrected kernel normalization with an actual positivity theorem. No RH proof is claimed.
 
 ---
 
@@ -17,7 +16,12 @@ This note reports reproducible numerical experiments around RH-equivalent criter
 
 Suzuki's 2023 work introduces a screw function corresponding to the Riemann zeta-function and gives several criteria equivalent to RH, including an analog of Weil positivity or Li's criterion. This makes the framework a credible target for reproducible experimental mathematics.
 
-This note does **not** claim to prove RH. Its explicit-formula component is now positive and reproducible: the correct term-by-term Weil normalization is identified and verified on the admissible Gaussian class. Its kernel-positivity component remains open: positivity holds only inside one hand-built family and fails under broader exploration.
+This manuscript does **not** claim to prove RH. It records two separable outcomes:
+
+1. The explicit-formula normalization is positive and reproducible on the admissible Gaussian class.
+2. Kernel positivity is the current empirical boundary: it survives a narrow hand-built family but fails under broader exploratory tests.
+
+The contribution is therefore a boundary map for the current computational route, not a bridge theorem.
 
 ---
 
@@ -29,10 +33,13 @@ The zero fixture has been corrected. The computations now use the genuine first 
 - Provenance note: `data/fixtures/zeta_zeros_90_provenance.md`
 - Range: `gamma_1 = 14.134725141734693790457251983562`
 - Corrected endpoint: `gamma_90 = 219.06759634902137898567725659044`
-- Main scripts: `scripts/regenerate_zeta_zeros_fixture.py`, `scripts/weil_normalization_admissibility.py`, `scripts/suzuki_validation.py`
-- Main result files: `results/weil_normalization_verification.json`, `results/weil_normalization_verification.md`, `results/suzuki_validation.json`, `results/positivity_exploration.json`
+- Scale-audit fixture: `data/fixtures/odlyzko_zeros_100k.txt.gz`
+- Main scripts: `scripts/regenerate_zeta_zeros_fixture.py`, `scripts/weil_normalization_admissibility.py`, `scripts/weil_odlyzko_100k_sweep.py`, `scripts/suzuki_validation.py`
+- Main result files: `results/weil_normalization_verification.json`, `results/weil_normalization_verification.md`, `results/weil_odlyzko_100k_sweep.json`, `results/weil_odlyzko_100k_sweep.md`, `results/suzuki_validation.json`, `results/positivity_exploration.json`
 
 The previous fixture ended at `213.80520946815828`, which is not the 90th ordinate. It has been replaced using `mpmath.zetazero(n)` and cross-checked against Odlyzko's first-100-zero table source listing.
+
+For wide Gaussian scale checks, the public Odlyzko first-100,000-zero table was also added. This fixture removes the first-90-zero truncation bottleneck for `s = 30, 50, 75, 100`, with observed balanced relative residuals from approximately `3.30e-12` down to `1.46e-13`. Because Odlyzko's table index advertises the first-100,000-zero file as accurate only to about `3e-9`, this run is used as a scaling audit rather than as a high-precision residual certificate.
 
 Environment recorded during the run:
 
@@ -121,14 +128,17 @@ The previous `gaussian_l1` near-match is no longer treated as evidence. It sits 
 
 ---
 
-## 7. Kernel Positivity Status
+## 7. Empirical Boundaries of Kernel Positivity
 
-Two facts remain true and must be kept together:
+The central unresolved requirement in this route is kernel positivity. The present computations isolate that requirement as the primary failure point of the current methodology.
+
+Two diagnostic regimes must be kept together:
 
 - The restricted random-combination run in `scripts/suzuki_validation.py` reports `0/100` negative trials, with minimum `Q approx -4.49e-16`, consistent with non-negativity at floating-point precision in one hand-built family.
-- The broader exploration in `results/positivity_exploration.json` reports `162/200` negative random trials.
+- The broader exploration in `results/positivity_exploration.json` reports `162/200` negative random trials, with minimum `Q = -14.108775068623805`.
+- The same exploratory file reports a discretized operator spectrum with minimum eigenvalue `-308.74588526021284` and `819` negative eigenvalues.
 
-This note does not resolve kernel positivity. The next kernel gate is to define the admissible space and kernel normalization tightly enough that positivity can be proved or rejected on the full class.
+These outcomes do not disprove Suzuki's RH-equivalent criteria. They do show that the current kernel normalization and standard exploratory families do not produce a robust positive-definite object. Positivity appears confined to a narrow scripted regime, while broader numerical exploration finds negative evaluations. The next step is therefore analytic, not merely computational: either identify a structurally constrained admissible family for which positivity can be proved, or revise the kernel normalization and repeat the boundary test.
 
 ---
 
@@ -164,11 +174,13 @@ The verified identity is the term-by-term Weil form required at zero coupling: p
 
 ---
 
-## 10. Remaining Work
+## 10. Conclusion and Remaining Work
+
+This study validates the Weil normalization mechanics within Suzuki's framework and separates admissible from inadmissible test-function families. It also maps the current kernel-positivity obstruction: under the tested kernel normalization and standard exploratory families, positivity is not robust. That negative result redirects the project from larger numerical sweeps toward the analytic search for a non-standard positive family or a corrected kernel identity.
 
 1. Keep the explicit-formula verification restricted to admissible, entire, suitably decaying test functions.
 2. Extend the admissible class from Gaussians to Hermite-Gaussian or other analytic families.
-3. Rework kernel positivity on the same admissible-function footing.
+3. Rework kernel positivity on the same admissible-function footing and treat the `162/200` exploratory failure rate as the baseline obstruction to beat.
 4. Preserve finite Li positivity as a sanity check only.
 5. Do not upgrade any RH-equivalent criterion into an RH proof.
 

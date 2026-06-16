@@ -1,6 +1,6 @@
-# Suzuki Screw-Function Criteria: Verification and Admissibility Gate
+# Suzuki Screw-Function Criteria: Boundary-Mapping Gate
 
-**Status**: explicit-formula normalization verified; kernel positivity open  
+**Status**: explicit-formula normalization verified; current kernel positivity route fails broadly in exploratory tests  
 **Date**: June 15, 2026  
 **Reference**: Masatoshi Suzuki, "Aspects of the screw function corresponding to the Riemann zeta-function," J. London Math. Soc. 108, no. 4 (2023): 1448-1487. DOI: 10.1112/jlms.12785; arXiv:2206.03682
 
@@ -21,8 +21,9 @@ stronger and cleaner state:
 - Suzuki kernel positivity remains open: one restricted family is nonnegative
   to numerical precision, while broader exploration gives many negative cases.
 
-The correct public framing is a verification-and-admissibility note with an
-open kernel-positivity obstruction, not an RH bridge.
+The correct public framing is a reproducible boundary-mapping manuscript with a
+verified explicit-formula component and a mapped kernel-positivity obstruction,
+not an RH bridge.
 
 ---
 
@@ -36,7 +37,8 @@ open kernel-positivity obstruction, not an RH bridge.
 | Exponential family | Former test input | Not holomorphic at `r=0` | Inadmissible |
 | Triangular family | Former test input | Nonzero compact support incompatible with analyticity | Inadmissible |
 | Suzuki kernel, restricted random family | Suzuki/Weil positivity route | `0/100` negative trials | Restricted support only |
-| Suzuki kernel, broader exploration | Suzuki/Weil positivity route | `162/200` negative trials | Open obstruction |
+| Suzuki kernel, broader exploration | Suzuki/Weil positivity route | `162/200` negative trials; min `Q=-14.108775068623805` | Empirical obstruction |
+| Discretized operator spectrum | Suzuki/Weil positivity route | `819` negative eigenvalues; min eigenvalue `-308.74588526021284` | Empirical obstruction |
 | Screw derivative grid diagnostic | Related screw-function behavior | `30/2001` negative grid values | Diagnostic only |
 
 ---
@@ -53,6 +55,14 @@ The current runs use the corrected pinned zero fixture:
 
 The previous fixture endpoint `213.80520946815828` was not the 90th positive
 ordinate and has been replaced.
+
+A separate source-limited scale audit uses:
+
+- `data/fixtures/odlyzko_zeros_100k.txt.gz`
+- result file: `results/weil_odlyzko_100k_sweep.md`
+- zero count: `100000`
+- source-advertised accuracy: about `3e-9`
+- role: truncation/scale audit only, not a `1e-28` residual certificate
 
 ---
 
@@ -76,6 +86,8 @@ reduction and full positivity proof have not been established.
 | `scripts/build_D_CC.py` | Compatibility entrypoint for the verified normalization audit |
 | `results/weil_normalization_verification.md` | Human-readable normalization/admissibility result |
 | `results/weil_normalization_verification.json` | Machine-readable normalization/admissibility result |
+| `scripts/weil_odlyzko_100k_sweep.py` | Runs the source-limited first-100,000-zero scale audit |
+| `results/weil_odlyzko_100k_sweep.md` | Human-readable 100k-zero scale audit |
 | `results/legacy_invalid_weil_rows.json` | Preserved old invalid-input table |
 | `scripts/suzuki_validation.py` | Li/kernel/screw diagnostics using the pinned zero fixture |
 | `results/suzuki_validation.json` | Raw Suzuki diagnostic output |
@@ -85,11 +97,13 @@ reduction and full positivity proof have not been established.
 ## Recommended Next Steps
 
 1. Extend explicit-formula tests only within admissible analytic families.
-2. Rework kernel positivity using the same admissibility discipline.
+2. Rework kernel positivity using the same admissibility discipline; treat the
+   `162/200` negative broader sweep as the current baseline obstruction.
 3. Preserve the old exponential and triangular rows only as invalid-input
    evidence.
 4. Keep the no-proof boundary explicit.
 
 Bottom line: the Weil normalization problem is repaired numerically on the
-admissible class; the kernel positivity route remains the main unresolved
-mathematical obstruction.
+admissible class; the kernel positivity route is the main unresolved
+mathematical obstruction and is currently negative under broad exploratory
+tests.

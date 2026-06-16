@@ -47,6 +47,20 @@ Here "balanced relative residual" means
 The widest row is limited by the first-90-zero truncation. The narrower rows
 verify the normalization to high precision.
 
+## Odlyzko 100k-Zero Scale Audit
+
+See `results/weil_odlyzko_100k_sweep.md` and
+`results/weil_odlyzko_100k_sweep.json`.
+
+The public Odlyzko first-100,000-zero fixture was added to test whether the
+wide-Gaussian row is a truncation artifact. It removes the first-90-zero
+truncation bottleneck for `s=30,50,75,100`, with balanced relative residuals
+from about `3.30e-12` down to `1.46e-13`.
+
+This run is **not** a `1e-28` precision certificate. Odlyzko's table index
+advertises the first-100,000-zero file as accurate to about `3e-9`, so the
+100k fixture is used here only as a source-limited scaling and truncation audit.
+
 ## Prime Coefficient
 
 The narrow-width coefficient pin gives:
@@ -83,4 +97,5 @@ Interpretation of the old rows:
 3. Use `results/legacy_invalid_weil_rows.json` only as a record of invalid
    inputs, not as a current failure table.
 4. Move the remaining mathematical work to kernel positivity and symbolic
-   Gate 6.3 reduction.
+   Gate 6.3 reduction; the `162/200` negative broader kernel trials are the
+   current empirical boundary to beat.

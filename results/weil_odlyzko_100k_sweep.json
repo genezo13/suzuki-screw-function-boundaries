@@ -1,0 +1,53 @@
+{
+  "status": "scale_audit_not_high_precision_certificate",
+  "no_rh_proof_claim": true,
+  "input_data": {
+    "source_url": "https://www-users.cse.umn.edu/~odlyzko/zeta_tables/zeros1.gz",
+    "source_advertised_accuracy": "3e-9",
+    "fixture": "data/fixtures/odlyzko_zeros_100k.txt.gz",
+    "zero_count": 100000,
+    "gamma_1": "14.134725142",
+    "gamma_last": "74920.827498994",
+    "mpmath_dps": 50,
+    "prime_power_cutoff": 200000
+  },
+  "results": [
+    {
+      "s": 30.0,
+      "zero_side": "12.8590819471511998",
+      "pole_plus_arch": "12.8590819471936988",
+      "prime_with_coefficient_2": "1.4901501749139519e-93",
+      "right_total": "12.8590819471936988",
+      "abs_error": "4.24989506299e-11",
+      "balanced_rel_error": "3.30497548771e-12"
+    },
+    {
+      "s": 50.0,
+      "zero_side": "30.4536342222960698",
+      "pole_plus_arch": "30.4536342223164983",
+      "prime_with_coefficient_2": "2.94174199921566859e-260",
+      "right_total": "30.4536342223164983",
+      "abs_error": "2.04284698537e-11",
+      "balanced_rel_error": "6.70805648501e-13"
+    },
+    {
+      "s": 75.0,
+      "zero_side": "56.9368436622193152",
+      "pole_plus_arch": "56.9368436622311722",
+      "prime_with_coefficient_2": "4.13452769057210257e-586",
+      "right_total": "56.9368436622311722",
+      "abs_error": "1.18569622901e-11",
+      "balanced_rel_error": "2.08247621882e-13"
+    },
+    {
+      "s": 100.0,
+      "zero_side": "86.8091445911376877",
+      "pole_plus_arch": "86.8091445911503209",
+      "prime_with_coefficient_2": "2.00348793931920647e-1042",
+      "right_total": "86.8091445911503209",
+      "abs_error": "1.26331765731e-11",
+      "balanced_rel_error": "1.4552817716e-13"
+    }
+  ],
+  "interpretation": "Odlyzko 100k removes the 90-zero truncation bottleneck for wide Gaussians but cannot certify 1e-28 residuals because the source ordinates are only advertised to about 3e-9."
+}
