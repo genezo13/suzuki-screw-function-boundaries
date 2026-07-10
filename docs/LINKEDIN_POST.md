@@ -1,34 +1,37 @@
-# LinkedIn Post
+# LinkedIn Post: Corrected v0.4 Research Update
 
-I have been developing a reproducibility-gated boundary-mapping manuscript
-around Suzuki's screw-function criteria for the Riemann Hypothesis.
+I have completed a deep correction and reproducibility audit of my numerical
+work around Masatoshi Suzuki's screw-function formulations of the Riemann
+Hypothesis.
 
-The goal is not to claim a proof. The goal is narrower: test RH-equivalent
-positivity frameworks carefully enough to separate verified computations from
-open mathematical obligations.
+The most important result is methodological: an earlier implementation used an
+unwrapped zeta phase or a zero-counting step function where Suzuki's theorem
+requires a specific continuous arithmetic screw function. I have withdrawn the
+kernel-positivity conclusions produced by those experiments.
 
-Current status:
+The corrected repository now:
 
-- Suzuki's 2023 Journal of the London Mathematical Society paper checks out and
-  gives a real screw-function route connected to Weil/Li-type positivity.
-- The zero fixture has been corrected through the genuine 90th positive
-  ordinate, `219.06759634902137898567725659044`.
-- The Weil explicit-formula normalization is now verified on the admissible
-  Gaussian class, with the prime coefficient pinned at `2`.
-- The older exponential and triangular rows are no longer treated as failed
-  computations; they are inadmissible inputs for this contour-shift identity.
-- Finite Li coefficients remain positive in the local run, but only as a
-  pipeline sanity check.
-- A source-limited Odlyzko first-100,000-zero audit confirms the wide-Gaussian
-  scaling behavior, but is not used as a high-precision residual certificate.
-- Kernel positivity is the main empirical obstruction: a narrow scripted family
-  behaves well, while broader exploratory tests produce `162/200` negative
-  random trials and a discretized operator with many negative eigenvalues.
+- implements Suzuki's exact function `g=-Psi` from its prime, pole, and
+  archimedean terms;
+- constructs the projected finite-interval operator `G_a=P_a G P_a`;
+- verifies its self-adjoint and projection structure numerically;
+- reproduces the published identity `<G_a Dv,Dv>=W(v*tilde(v))` on three test
+  windows to about `1e-10` relative agreement using 100,000 zeta-zero
+  ordinates; and
+- preserves all withdrawn results with explicit invalidation metadata.
 
-The main conclusion is disciplined: this is not a solution of RH. It is a
-boundary-mapping paper that repairs the Weil normalization side and identifies
-where the current kernel-positivity route breaks down.
+This is not a proof of RH and not a new theorem. It is a corrected computational
+base. The next credible target is Suzuki's 2026 conditional bridge: constructing
+the finite-interval characteristic functions and investigating the required
+uniform-on-compact limit without fitting to known zeros.
 
-I am sharing the manuscript, code, and result files to invite review from
-analytic number theorists, computational mathematicians, and anyone experienced
-with Weil positivity, Li's criterion, or Suzuki's screw-function framework.
+Repository:
+https://github.com/genezo13/suzuki-screw-function-boundaries
+
+I welcome technical review from researchers in analytic number theory,
+operator theory, explicit formulas, and rigorous numerics. I am also seeking a
+personal endorsement from an established arXiv author so the corrected note can
+be shared there with the appropriate scope.
+
+#RiemannHypothesis #NumberTheory #AnalyticNumberTheory #OperatorTheory
+#ComputationalMathematics #ReproducibleResearch #OpenScience #arXiv

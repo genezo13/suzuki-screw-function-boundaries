@@ -1,4 +1,7 @@
 {
+  "status": "invalidated_wrong_screw_function_and_missing_generator",
+  "do_not_use_for_suzuki_claims": true,
+  "invalidation_note": "The saved values use a phase/zero-counting surrogate rather than Suzuki's continuous arithmetic screw function, and no tracked script reproduces the exact 200-trial run.",
   "grid": {
     "t_max": 40.0,
     "dt": 0.05,

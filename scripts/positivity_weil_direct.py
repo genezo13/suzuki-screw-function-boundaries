@@ -7,6 +7,12 @@ For valid test functions, poles vanish and LHS should equal RHS (verified)
 Positivity means Q(f) ≥ 0 for all valid f.
 """
 
+raise SystemExit(
+    "LEGACY INVALID: this script uses ad hoc Fourier formulas and an incorrect "
+    "Weil decomposition. Use scripts/weil_normalization_admissibility.py or "
+    "scripts/weil_screw_identity_verification.py."
+)
+
 import math
 import numpy as np
 import json

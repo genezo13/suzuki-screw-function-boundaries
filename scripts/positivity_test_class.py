@@ -5,6 +5,11 @@ Positivity test with CORRECT test class: functions f with f̂(0) = f̂(1) = 0.
 This is the Weil/Suzuki test class condition to remove pole contributions.
 """
 
+raise SystemExit(
+    "LEGACY INVALID: this script uses the wrong screw function and an incorrect "
+    "description of Suzuki's test space. Use scripts/suzuki_operator_2026.py."
+)
+
 import math
 import numpy as np
 import json

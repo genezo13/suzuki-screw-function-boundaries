@@ -3,6 +3,11 @@
 Debug phase unwrapping.
 """
 
+raise SystemExit(
+    "LEGACY INVALID: phase unwrapping is not a computation of Suzuki's continuous "
+    "screw function. Use scripts/suzuki_screw_exact.py."
+)
+
 import mpmath as mp
 import numpy as np
 import math

@@ -1,5 +1,9 @@
 # Gate 6.3 Zero-Coupling Attempt
 
+> **Historical note, superseded in v0.4.** The exact identity target is now
+> reproduced by adopting Suzuki's established projected operator. This file
+> remains as the record of the unsuccessful project-specific derivation.
+
 Status: attempted; gate remains closed.
 
 Question:

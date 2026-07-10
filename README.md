@@ -1,100 +1,109 @@
-# Empirical Boundaries in Suzuki's Screw-Function Framework
+# Weil-Suzuki Identity: Reproducible Numerical Calibration
 
-This repository contains a reproducibility-gated boundary-mapping manuscript on
-explicit-formula normalization, test-function admissibility, and kernel
-positivity in Suzuki's screw-function framework for the Riemann zeta-function.
+This repository audits and numerically calibrates the Weil explicit formula and
+Masatoshi Suzuki's screw-function realization of the Weil quadratic form. It
+also corrects an earlier repository implementation that used the wrong screw
+function.
 
-Current manuscript title:
+## Scientific Status
 
-**Empirical Boundaries of Kernel Positivity and Test-Function Admissibility in
-Suzuki's Screw-Function Framework**
+This work does **not** prove the Riemann Hypothesis and does not establish a new
+RH-equivalent theorem.
 
-## Status
+- **Verified numerically:** the standard Gaussian explicit-formula
+  normalization, including prime coefficient `2`.
+- **Implemented:** Suzuki's continuous arithmetic function `g=-Psi` and the
+  projected finite-interval operator `G_a=P_a G P_a`.
+- **Reproduced:** Suzuki's published identity
+  `<G_a Dv,Dv> = W(v*tilde(v))` on three compactly supported cosine windows.
+- **Withdrawn:** the former phase/step-function random-trial, eigenvalue, and
+  derivative claims. Those experiments did not use Suzuki's `Psi`.
+- **Open:** full positivity and Suzuki's 2026 uniform-on-compact
+  characteristic-function limit.
 
-This project does **not** claim to prove the Riemann Hypothesis.
+Using Odlyzko's first 100,000 positive zero ordinates, the arithmetic and
+spectral forms agree as follows:
 
-The current public claim is deliberately narrow:
+| `a` | arithmetic form | 100k-zero form | balanced relative difference |
+|---:|---:|---:|---:|
+| 0.5 | `1.61150670545e-3` | `1.61150670498e-3` | `2.94e-10` |
+| 1.0 | `1.25345653484e-4` | `1.25345653497e-4` | `9.85e-11` |
+| 1.5 | `1.92042003067e-4` | `1.92042003138e-4` | `3.71e-10` |
 
-- Suzuki's published screw-function reference is real and relevant.
-- The pinned zero fixture has been corrected through the genuine 90th positive
-  ordinate, `gamma_90 = 219.06759634902137898567725659044`.
-- The Weil explicit-formula normalization is verified on the admissible
-  Gaussian test class under the stated Fourier convention.
-- The prime-side coefficient is pinned as `2.0` at `s = 1.0, 1.5, 2.0`.
-- The Odlyzko first-100,000-zero fixture is used only as a source-limited
-  truncation and scale audit; it is not a `1e-28` precision certificate.
-- The former exponential and triangular Weil rows are classified as
-  inadmissible inputs, not as current failures of the repaired formula.
-- Kernel positivity is the mapped empirical obstruction: one restricted family
-  is nonnegative to floating-point precision, while broader exploration gives
-  `162/200` negative random trials and a discretized operator with many
-  negative eigenvalues.
-- Finite Li-coefficient positivity is retained only as a pipeline sanity check.
+This is a calibration of a published theorem, not a new proof of the identity.
 
-## Main Files
+## Manuscript
 
-- `paper.tex` - LaTeX source for the manuscript.
-- `paper.md` - readable Markdown version.
-- `references.bib` - BibTeX bibliography with the published Suzuki JLMS
-  citation.
-- `manuscripts/current/Farinez_Suzuki_kernel_positivity_boundaries_2026-06-15.docx`
-  - rendered Word document.
-- `manuscripts/current/Farinez_Suzuki_kernel_positivity_boundaries_2026-06-15.pdf`
-  - rendered PDF.
-- `data/fixtures/zeta_zeros_90.csv` - corrected pinned first-90-zero fixture.
-- `data/fixtures/zeta_zeros_90_provenance.md` - fixture provenance and
-  correction note.
-- `data/fixtures/odlyzko_zeros_100k.txt.gz` - Odlyzko first-100,000-zero
-  scale-audit fixture.
-- `results/weil_normalization_verification.md` - high-precision
-  normalization/admissibility result.
-- `results/weil_odlyzko_100k_sweep.md` - source-limited first-100,000-zero
-  scale audit.
-- `results/positivity_exploration.json` - broader kernel-positivity exploration.
-- `results/legacy_invalid_weil_rows.json` - preserved old invalid-input rows.
-- `docs/WEIL_TABLE_AUDIT.md` - audit of the repaired Weil calculation.
-- `docs/gates/SUZUKI_VALIDATION.md` - Suzuki validation and boundary gate.
-- `docs/VERACITY_REVIEW.md` - claim audit and venue guidance.
-- `docs/LINKEDIN_POST.md` - share-ready LinkedIn post.
+- [`paper.md`](paper.md) - readable manuscript.
+- [`paper.tex`](paper.tex) - LaTeX manuscript source.
+- [`references.bib`](references.bib) - bibliography.
+- [`manuscripts/current/Farinez_Weil_Suzuki_identity_calibration_v0_4_2026-07-10.pdf`](manuscripts/current/Farinez_Weil_Suzuki_identity_calibration_v0_4_2026-07-10.pdf) - shareable PDF.
+- [`manuscripts/current/Farinez_Weil_Suzuki_identity_calibration_v0_4_2026-07-10.docx`](manuscripts/current/Farinez_Weil_Suzuki_identity_calibration_v0_4_2026-07-10.docx) - shareable Word document.
 
-## Reproducibility
+Earlier Suzuki manuscripts are retained under `manuscripts/previous/` and are
+superseded for all kernel claims.
 
-Python version recorded during the local run:
+## Reproduce
 
-```bash
-Python 3.13.5
-```
-
-Install the recorded Python packages:
+The recorded environment is Python `3.13.5`, NumPy `2.3.3`, mpmath `1.3.0`,
+and SymPy `1.14.0`.
 
 ```bash
 python3 -m pip install -r requirements.txt
-```
-
-Regenerate the corrected zero fixture:
-
-```bash
-python3 scripts/regenerate_zeta_zeros_fixture.py
-```
-
-Run the main Suzuki/Weil diagnostics:
-
-```bash
-python3 scripts/suzuki_validation.py
-python3 scripts/build_D_CC.py
 python3 scripts/weil_normalization_admissibility.py
 python3 scripts/weil_odlyzko_100k_sweep.py
-```
-
-Run the broader project consistency gate:
-
-```bash
+python3 scripts/weil_screw_identity_verification.py
+python3 scripts/suzuki_operator_2026.py
+python3 -m unittest tests/test_suzuki_v04.py -v
 python3 scripts/check_consistency.py
 ```
 
-## Boundary
+The two new result generators are deterministic: rerunning them produces
+byte-identical CSV, JSON, and Markdown outputs.
 
-The verified explicit formula gives a reproducible numerical target for the
-Gate 6.3 zero-coupling program. It does not prove RH. The remaining hard
-mathematical work is the symbolic zero-coupling reduction and a genuine
-kernel-positivity theorem or a formal obstruction.
+## Key Files
+
+- `scripts/suzuki_screw_exact.py` - direct and local-series implementations of
+  Suzuki's exact continuous arithmetic function.
+- `scripts/suzuki_operator_2026.py` - finite weighted discretizations of
+  `G_a=P_a G P_a`.
+- `scripts/weil_screw_identity_verification.py` - arithmetic-versus-spectral
+  calibration of the published identity.
+- `results/weil_screw_identity_verification.*` - identity results.
+- `results/suzuki_operator_2026.*` - structural operator diagnostics.
+- `data/fixtures/zeta_zeros_90.csv` - corrected 90-zero fixture.
+- `data/fixtures/odlyzko_zeros_100k.txt.gz` - source-limited 100,000-zero
+  truncation fixture.
+- `docs/LEGACY_KERNEL_INVALIDATION.md` - exact withdrawal boundary.
+- `docs/gates/SUZUKI_VALIDATION.md` - present gate and next obligation.
+- `docs/audits/spectral_claims_audit.md` - claim-by-claim status audit.
+
+Legacy-invalid scripts exit immediately with a `LEGACY INVALID` message. Their
+source and result records remain only for reproducibility and provenance.
+
+## Next Research Gate
+
+Suzuki's 2026 construction gives finite-interval entire characteristic
+functions with real zeros. Corollary 1.6 supplies a conditional RH bridge if a
+suitably normalized sequence converges uniformly on compact subsets to
+`z^2*xi(1/2-iz)/xi'(1/2-iz)`.
+
+The next credible task is to construct those finite characteristic functions
+without fitting to known zeta zeros, test convergence under precision and
+discretization refinement, and seek analytic control of the prime contribution.
+No part of that compact-limit proof is established here.
+
+## Primary Sources
+
+- Masatoshi Suzuki, "Aspects of the screw function corresponding to the
+  Riemann zeta-function," *Journal of the London Mathematical Society* 108(4),
+  1448-1487 (2023), [doi:10.1112/jlms.12785](https://doi.org/10.1112/jlms.12785).
+- Masatoshi Suzuki, "Weil's quadratic form via the screw function,"
+  [arXiv:2606.09096](https://arxiv.org/abs/2606.09096) (2026).
+- Andrew M. Odlyzko,
+  [Tables of zeros of the Riemann zeta function](https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html).
+
+## License
+
+Code and repository materials are released under the MIT License. The cited
+papers and external zero tables remain under their respective terms.

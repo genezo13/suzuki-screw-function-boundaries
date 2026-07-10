@@ -3,6 +3,11 @@
 Direct screw function with mpmath phase unwrapping - cached.
 """
 
+raise SystemExit(
+    "LEGACY INVALID: the unwrapped phase of xi is not Suzuki's continuous screw "
+    "function. Use scripts/suzuki_screw_exact.py."
+)
+
 import math
 import numpy as np
 import mpmath as mp

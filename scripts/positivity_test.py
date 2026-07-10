@@ -3,6 +3,11 @@
 Positivity test with step-function screw function g(t) = -π N(t).
 """
 
+raise SystemExit(
+    "LEGACY INVALID: g(t)=-pi*N(t) is not Suzuki's continuous screw function. "
+    "Use scripts/suzuki_operator_2026.py."
+)
+
 import math
 import numpy as np
 import json

@@ -332,6 +332,13 @@ def setup_document():
 
 
 def main():
+    # The June 15 builder encoded kernel claims that were invalidated in v0.4.
+    # Preserve its formatting helpers, but route all manuscript generation to
+    # the corrected exact-screw-function manuscript.
+    from create_suzuki_v04_docx import main as create_v04
+
+    return create_v04()
+
     suzuki = load_json("suzuki_validation.json")
     normalization = load_json("weil_normalization_verification.json")
     odlyzko = load_json("weil_odlyzko_100k_sweep.json")

@@ -1,5 +1,9 @@
 # Gate 6.3 Half-Density Candidate
 
+> **Historical note, superseded in v0.4.** The exact zero-coupling base now
+> uses Suzuki's projected operator and published identity. This candidate is
+> retained only to document the earlier normalization investigation.
+
 Status: candidate advanced; gate still closed.
 
 ## Candidate

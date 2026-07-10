@@ -96,6 +96,7 @@ Interpretation of the old rows:
    analytic test classes.
 3. Use `results/legacy_invalid_weil_rows.json` only as a record of invalid
    inputs, not as a current failure table.
-4. Move the remaining mathematical work to kernel positivity and symbolic
-   Gate 6.3 reduction; the `162/200` negative broader kernel trials are the
-   current empirical boundary to beat.
+4. Use the exact Suzuki function `g=-Psi` for all subsequent operator work.
+   The older phase/step-function kernel trials are invalidated and are not an
+   empirical boundary. The next genuine target is Suzuki's 2026
+   uniform-on-compact characteristic-function limit.

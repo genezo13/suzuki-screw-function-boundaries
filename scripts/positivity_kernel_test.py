@@ -4,6 +4,11 @@ Test positivity via KERNEL directly for functions that satisfy f̂(±1/2)=0.
 Uses Suzuki kernel which is known to be positive definite on the correct test class.
 """
 
+raise SystemExit(
+    "LEGACY INVALID: this script uses an arg-xi phase kernel and forces Fourier "
+    "values at selected points. Use scripts/suzuki_operator_2026.py."
+)
+
 import math
 import numpy as np
 import json

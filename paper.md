@@ -1,48 +1,62 @@
-# Empirical Boundaries of Kernel Positivity and Test-Function Admissibility in Suzuki's Screw-Function Framework
+# Numerical Calibration of the Weil-Suzuki Identity: Explicit-Formula Normalization and Exact Screw-Function Implementation
 
-**Author:** Alberto Farinez  
-**Date:** June 15, 2026  
-**Status:** reproducible boundary-mapping manuscript; no RH proof claim
+**Author:** Alberto Farinez
+**Date:** July 10, 2026
+**Status:** reproducible calibration manuscript; no new theorem and no RH proof claim
 
 ---
 
 ## Abstract
 
-We present reproducible numerical experiments on explicit-formula normalization and kernel positivity conditions within Suzuki's screw-function framework for the Riemann zeta-function. The Weil explicit-formula target is verified on an admissible class of entire, rapidly decaying Gaussian test functions, with balanced relative residuals below `1e-30` on the high-precision rows `s = 2, 5, 8, 12`. A larger Odlyzko first-100,000-zero fixture is added as a truncation and scaling audit for wider Gaussians; because that public table is advertised as accurate to about `3e-9`, it is not used as a `1e-28` precision certificate. The earlier exponential and triangular discrepancies are explained by admissibility failure: the explicit formula requires test functions holomorphic in the strip `|Im r| <= 1/2 + delta`, whereas the exponential family has a kink at the origin and nonzero compactly supported triangular functions cannot be analytic. The main negative finding is empirical: kernel positivity holds in one narrow scripted family but fails broadly in exploratory tests, including `162/200` negative random trials and a discretized operator with many negative eigenvalues. These computations map a practical boundary for the present approach. Under the tested kernel normalization and standard families, the current construction does not supply a positive-definite bridge to the Riemann Hypothesis; any future proof route through this framework requires a structurally constrained analytic family or a corrected kernel normalization with an actual positivity theorem. No RH proof is claimed.
+We report a reproducible numerical calibration of two established constructions related to the Riemann hypothesis: the Weil explicit formula and Suzuki's screw-function realization of the Weil quadratic form. First, under the Fourier convention `g(u)=(1/2pi) int h(r)e^(-iur)dr`, the positive-ordinate Weil formula is reproduced on entire Gaussian test functions, including the prime coefficient `2`, with balanced relative residuals below `1e-30` on the high-precision widths. Second, we correct a material implementation error in earlier repository versions: Suzuki's continuous even function `Psi(t)` is not the unwrapped argument of `xi(1/2+it)` and is not `pi*N(t)`. We implement Suzuki's arithmetic definition of `g=-Psi`, construct the projected finite-interval operator `G_a=P_a G P_a`, and independently compare `<G_a Dv,Dv>` with the spectral Weil form for compactly supported cosine windows. Using Odlyzko's first 100,000 positive zero ordinates, the two sides agree to approximately `1e-10` balanced relative error for `a=0.5,1.0,1.5`. The former claims of `162/200` negative kernel trials and `819` negative eigenvalues are withdrawn because they tested the wrong function and lacked a reproducible generator. The present work therefore calibrates a published identity rather than proving positivity. The genuine open bridge is Suzuki's 2026 uniform-on-compact limit for characteristic functions of self-adjoint extensions; no part of that limit is proved here.
 
 ---
 
 ## 1. Purpose and Boundary
 
-Suzuki's 2023 work introduces a screw function corresponding to the Riemann zeta-function and gives several criteria equivalent to RH, including an analog of Weil positivity or Li's criterion. This makes the framework a credible target for reproducible experimental mathematics.
+Suzuki's 2023 paper introduces a continuous function associated with the Riemann zeta-function and proves several conditions equivalent to RH. His 2026 preprint develops the corresponding Weil quadratic form, projected integral operator, Friedrichs extension, and a conjectural operator limit that would imply RH.
 
-This manuscript does **not** claim to prove RH. It records two separable outcomes:
+This manuscript makes no RH proof claim and no claim of a new equivalence. Its contribution is computational and corrective:
 
-1. The explicit-formula normalization is positive and reproducible on the admissible Gaussian class.
-2. Kernel positivity is the current empirical boundary: it survives a narrow hand-built family but fails under broader exploratory tests.
-
-The contribution is therefore a boundary map for the current computational route, not a bridge theorem.
+1. preserve the verified Weil explicit-formula normalization;
+2. replace the incorrect phase/step-function kernel with Suzuki's actual continuous arithmetic function;
+3. reproduce the published identity `<G_a Dv,Dv>=W(v*v~)` through independent arithmetic-kernel and zero-spectral calculations;
+4. state precisely what remains open.
 
 ---
 
-## 2. Data and Reproducibility
+## 2. Correction of the Earlier Kernel Experiment
 
-The zero fixture has been corrected. The computations now use the genuine first 90 positive zeta-zero ordinates:
+Earlier repository scripts defined `Psi(t)` as either the unwrapped argument of `xi(1/2+it)` or the zero-counting step function `pi*N(t)`. Those are not Suzuki's `Psi`. The resulting derivative spikes, random quadratic-form counts, and discretized eigenvalues therefore do not test Suzuki's theorem.
 
-- Input fixture: `data/fixtures/zeta_zeros_90.csv`
-- Provenance note: `data/fixtures/zeta_zeros_90_provenance.md`
-- Range: `gamma_1 = 14.134725141734693790457251983562`
-- Corrected endpoint: `gamma_90 = 219.06759634902137898567725659044`
-- Public code repository: https://github.com/genezo13/suzuki-screw-function-boundaries
-- Scale-audit fixture: `data/fixtures/odlyzko_zeros_100k.txt.gz`
-- Main scripts: `scripts/regenerate_zeta_zeros_fixture.py`, `scripts/weil_normalization_admissibility.py`, `scripts/weil_odlyzko_100k_sweep.py`, `scripts/suzuki_validation.py`
-- Main result files: `results/weil_normalization_verification.json`, `results/weil_normalization_verification.md`, `results/weil_odlyzko_100k_sweep.json`, `results/weil_odlyzko_100k_sweep.md`, `results/suzuki_validation.json`, `results/positivity_exploration.json`
+The following values are withdrawn from the scientific argument:
 
-The previous fixture ended at `213.80520946815828`, which is not the 90th ordinate. It has been replaced using `mpmath.zetazero(n)` and cross-checked against Odlyzko's first-100-zero table source listing.
+- `0/100` negative trials in a restricted scripted family;
+- `162/200` negative trials in the saved broad exploration;
+- `819` negative eigenvalues in the saved discretization;
+- the finite-difference value near `-10*pi`;
+- any conclusion that these values establish a boundary of Suzuki positivity.
 
-For wide Gaussian scale checks, the public Odlyzko first-100,000-zero table was also added. This fixture removes the first-90-zero truncation bottleneck for `s = 30, 50, 75, 100`, with observed balanced relative residuals from approximately `3.30e-12` down to `1.46e-13`. Because Odlyzko's table index advertises the first-100,000-zero file as accurate only to about `3e-9`, this run is used as a scaling audit rather than as a high-precision residual certificate.
+The underlying records remain in the repository with explicit invalidation metadata. No replacement positivity claim is made.
 
-Environment recorded during the run:
+---
+
+## 3. Data and Reproducibility
+
+The public repository is:
+
+https://github.com/genezo13/suzuki-screw-function-boundaries
+
+Primary inputs:
+
+- `data/fixtures/zeta_zeros_90.csv`: 90 high-precision ordinates generated with `mpmath.zetazero`;
+- `data/fixtures/odlyzko_zeros_100k.txt.gz`: Odlyzko's first 100,000 ordinates, source accuracy about `3e-9`;
+- `scripts/weil_normalization_admissibility.py`: Gaussian explicit-formula verification;
+- `scripts/suzuki_screw_exact.py`: exact arithmetic screw function;
+- `scripts/suzuki_operator_2026.py`: projected operator diagnostics;
+- `scripts/weil_screw_identity_verification.py`: independent identity calibration.
+
+Environment:
 
 | Package | Version |
 |---|---|
@@ -51,40 +65,29 @@ Environment recorded during the run:
 | mpmath | 1.3.0 |
 | SymPy | 1.14.0 |
 
+The Odlyzko fixture is byte-identical to the public source archive. The 90-zero fixture agrees with a fresh 80-digit regeneration to within `4.8e-30` in absolute ordinate difference.
+
 ---
 
-## 3. Explicit-Formula Convention
+## 4. Weil Explicit-Formula Calibration
 
-The verified Fourier convention is
+The Fourier convention is
 
 ```text
 g(u) = (1 / 2*pi) int h(r) exp(-i*u*r) dr,
 h(r) = int g(u) exp(i*u*r) du.
 ```
 
-Under this convention, the positive-ordinate form tested here is
+For even admissible `h`, the positive-ordinate formula is
 
 ```text
 2 sum_{gamma>0} h(gamma)
   = 2 h(i/2)
-    + (1 / 2*pi) int h(r) [Re psi(1/4 + i*r/2) - log pi] dr
+    + (1 / 2*pi) int h(r)[Re digamma(1/4+i*r/2)-log pi] dr
     - 2 sum_{n>=2} Lambda(n)/sqrt(n) g(log n).
 ```
 
-The three right-hand groups are the pole term, the archimedean integral, and the prime-power sum. The prime coefficient is `2`.
-
----
-
-## 4. Gaussian Verification
-
-For
-
-```text
-h_s(r) = exp(-r^2 / (2s^2)),
-g_s(u) = s / sqrt(2*pi) * exp(-s^2 u^2 / 2),
-```
-
-the identity is verified on the corrected first-90-zero fixture with prime powers through `200000`.
+For `h_s(r)=exp(-r^2/(2s^2))`, the transform is `g_s(u)=s/sqrt(2pi) exp(-s^2u^2/2)`.
 
 | `s` | zero side | pole + arch | prime term | balanced relative residual |
 |---:|---:|---:|---:|---:|
@@ -92,107 +95,120 @@ the identity is verified on the corrected first-90-zero fixture with prime power
 | 5 | `0.0370825834626389645` | `0.0419027086721473171` | `0.00482012520950835259` | `9.75561871524e-33` |
 | 8 | `0.500227717535708843` | `0.500228375620029388` | `6.58084320545613203e-7` | `4.05884566366e-32` |
 | 12 | `1.81005885169290729` | `1.81005885169291174` | `4.44681530904470377e-15` | `1.92794610427e-32` |
-| 20 | `5.92186759948766063` | `5.92186759948766063` | `1.45098181220793866e-41` | `2.37448668326e-27` |
-| 30 | `12.8590819471825743` | `12.8590819471936988` | `1.4901501749139519e-93` | `8.65107370495e-13` |
 
-Here "balanced relative residual" means `|zero - (pole + arch - prime)| / max(|zero|, |pole + arch|, |prime|, 1)`. The widest row is limited by 90-zero truncation. The narrower rows show that the normalization itself is stable to high precision.
-
-The prime coefficient was pinned independently by the narrow-width regime:
-
-| `s` | inferred coefficient `(pole+arch-zero)/bare_prime` |
-|---:|---:|
-| 1.0 | `2.0` |
-| 1.5 | `2.0` |
-| 2.0 | `2.0` |
-
-There is no missing global constant.
+The prime coefficient is independently recovered as `2.0` at `s=1,1.5,2`. Recalculation at 50, 80, and 100 decimal digits preserves the displayed residuals. This confirms the implementation of a standard identity; it is not a new number-theoretic theorem.
 
 ---
 
-## 5. Admissibility Criterion
+## 5. Suzuki's Continuous Arithmetic Function
 
-The formula requires `h` to be even and holomorphic in a strip at least as wide as `|Im r| <= 1/2 + delta`, with suitable decay. This is not a cosmetic condition: the pole term evaluates `h(i/2)`.
+For `t>=0`, Suzuki defines `g(t)=-Psi(t)` by
 
-| Family | Status | Reason |
-|---|---|---|
-| Gaussian `exp(-r^2 / 2s^2)` | Admissible | Entire, even, and suitably decaying in horizontal strips. |
-| Two-sided exponential `exp(-a |r|)` | Inadmissible | Not analytic at `r = 0`; `h(i/2)` is not defined by the needed contour shift. |
-| Triangular compact support | Inadmissible | A nonzero compactly supported function cannot be analytic; its transform is slowly decaying and oscillatory. |
+```text
+g(t) = -4(exp(t/2)+exp(-t/2)-2)
+       + sum_{n<=exp(t)} Lambda(n)/sqrt(n) (t-log n)
+       - t/2 (digamma(1/4)-log pi)
+       - 1/4 (zeta(2,1/4)-exp(-t/2) Phi(exp(-2t),2,1/4)),
+```
 
-The earlier exponential and triangular rows were therefore invalid inputs for this explicit formula. They should be removed from the main test set rather than tuned.
+extended evenly to the real line. The implementation also uses Suzuki's convergent local expansion, which isolates the `|t| log|t|` cusp. Across `t=0.1,1,2,3`, the maximum direct-versus-series difference is `9.10e-14`; at `t<=2`, agreement is better than `1e-50` at the working precision.
 
----
+Let `G` be convolution by `g`, and let `P_a` project onto the zero-mean subspace of `L^2(-a,a)`. The finite-interval operator is
 
-## 6. Earlier Gaussian Crossing
+```text
+G_a = P_a G P_a.
+```
 
-The previous `gaussian_l1` near-match is no longer treated as evidence. It sits in a wide-width regime where the prime term is effectively absent, so the wrong prime-side implementation was masked. The corrected computation resolves the issue by using the true Fourier transform `g_s(u)` and the coefficient `2`.
-
----
-
-## 7. Empirical Boundaries of Kernel Positivity
-
-The central unresolved requirement in this route is kernel positivity. The present computations isolate that requirement as the primary failure point of the current methodology.
-
-Two diagnostic regimes must be kept together:
-
-- The restricted random-combination run in `scripts/suzuki_validation.py` reports `0/100` negative trials, with minimum `Q approx -4.49e-16`, consistent with non-negativity at floating-point precision in one hand-built family.
-- The broader exploration in `results/positivity_exploration.json` reports `162/200` negative random trials, with minimum `Q = -14.108775068623805`.
-- The same exploratory file reports a discretized operator spectrum with minimum eigenvalue `-308.74588526021284` and `819` negative eigenvalues.
-
-These outcomes do not disprove Suzuki's RH-equivalent criteria. They do show that the current kernel normalization and standard exploratory families do not produce a robust positive-definite object. Positivity appears confined to a narrow scripted regime, while broader numerical exploration finds negative evaluations. The next step is therefore analytic, not merely computational: either identify a structurally constrained admissible family for which positivity can be proved, or revise the kernel normalization and repeat the boundary test.
+Weighted discretizations at `101`, `201`, and `401` points for `a=0.5,1.0,1.5` have self-adjointness errors below `2e-18`, projection errors below `2e-15`, and agreement between the convolution and full Krein-kernel quadratic forms below `6e-17`.
 
 ---
 
-## 8. Li Coefficients
+## 6. Weil-Suzuki Identity Calibration
 
-The finite Li-coefficient estimates remain positive for `n = 1..15`:
+For
 
-| `n` | `lambda_n` |
-|---:|---:|
-| 1 | 0.01979243 |
-| 2 | 0.07913265 |
-| 3 | 0.17790954 |
-| 4 | 0.31593843 |
-| 5 | 0.49296176 |
-| 6 | 0.70865008 |
-| 7 | 0.96260336 |
-| 8 | 1.25435250 |
-| 9 | 1.58336114 |
-| 10 | 1.94902775 |
-| 11 | 2.35068792 |
-| 12 | 2.78761691 |
-| 13 | 3.25903241 |
-| 14 | 3.76409754 |
-| 15 | 4.30192402 |
+```text
+v_a(x)=cos(pi*x/(2a)), |x|<=a,
+v_a(x)=0,              |x|>a,
+```
 
-Interpretation: this remains a pipeline sanity check, not a new result.
+we have `v_a in H_0^1(-a,a)`. Its Fourier transform is
+
+```text
+vhat_a(r) = 2k cos(ar)/(k^2-r^2),  k=pi/(2a),
+```
+
+with removable values at `r=+/-k`. Its derivative autocorrelation is available in closed form, reducing the arithmetic kernel calculation to one dimension and preserving the logarithmic cusp of `g`.
+
+The checked published identity is
+
+```text
+<G_a Dv_a,Dv_a> = W(v_a*v_a~).
+```
+
+| `a` | arithmetic kernel | 90-zero spectral | 100k-zero spectral | balanced relative difference |
+|---:|---:|---:|---:|---:|
+| 0.5 | `0.00161150670545119433` | `0.00161072906670530554` | `0.00161150670497792973` | `2.94e-10` |
+| 1.0 | `1.25345653484271558e-4` | `1.25165080811180825e-4` | `1.25345653496621468e-4` | `9.85e-11` |
+| 1.5 | `1.92042003067033817e-4` | `1.91960622027233566e-4` | `1.92042003138202496e-4` | `3.71e-10` |
+
+The 90-to-100,000-zero change is much larger than the final arithmetic-versus-spectral difference, showing why the deeper fixture is necessary for this compactly supported family. The remaining discrepancy is consistent with zero truncation, source precision, and endpoint convergence of the local expansion.
+
+This result reproduces Suzuki's Proposition 3.1 and the 2026 operator identity. It does not prove the identity anew and does not prove positivity for all test functions.
 
 ---
 
-## 9. Gate 6.3 Relation
+## 7. Gate 6.3 Status
 
-The verified identity is the term-by-term Weil form required at zero coupling: pole contribution, archimedean integral, and prime-power sum are now reproduced numerically on admissible test functions. This discharges the numerical target for Gate 6.3. The symbolic zero-coupling reduction remains the analytic obligation.
+The earlier project question was whether a zero-coupling object could reproduce the Weil form. After removing the unsupported conic and residue corrections, the correct base is now explicit:
+
+```text
+Q_CC^0(v) := <G_a Dv,Dv> = W(v*v~).
+```
+
+Thus the identity target can be met exactly by importing Suzuki's established operator. This closes the normalization and implementation subgate, but it does not create a new project-derived bridge: the imported equality is already part of the Weil-Suzuki framework.
+
+The remaining proof obligation is not another normalization. It is a new analytic argument that forces the required positivity or establishes Suzuki's operator limit.
 
 ---
 
-## 10. Conclusion and Remaining Work
+## 8. The Genuine Open Bridge
 
-This study validates the Weil normalization mechanics within Suzuki's framework and separates admissible from inadmissible test-function families. It also maps the current kernel-positivity obstruction: under the tested kernel normalization and standard exploratory families, positivity is not robust. That negative result redirects the project from larger numerical sweeps toward the analytic search for a non-standard positive family or a corrected kernel identity.
+Suzuki's 2026 construction gives entire functions `W(a,theta;z)` whose zeros are real because they are spectra of self-adjoint extensions. His Corollary 1.6 states that RH would follow if one can choose `theta(a)` and a nonvanishing normalization `exp(phi(a,z))` such that
 
-1. Keep the explicit-formula verification restricted to admissible, entire, suitably decaying test functions.
-2. Extend the admissible class from Gaussians to Hermite-Gaussian or other analytic families.
-3. Rework kernel positivity on the same admissible-function footing and treat the `162/200` exploratory failure rate as the baseline obstruction to beat.
-4. Preserve finite Li positivity as a sanity check only.
-5. Do not upgrade any RH-equivalent criterion into an RH proof.
+```text
+exp(phi(a,z)) W(a,theta(a);z)
+  -> z^2 xi(1/2-iz)/xi'(1/2-iz)
+```
+
+uniformly on every compact subset of the complex plane as `a->infinity`.
+
+This is an actual bridge: the approximants have real zeros, and sufficiently controlled compact convergence would transfer the required zero structure. It is also entirely open. The difficult term is the arithmetic contribution of the primes as the interval grows.
+
+The next research version should therefore:
+
+1. solve the finite Fredholm equations defining the deficiency vectors;
+2. construct `W(a,theta;z)` without fitting to known zeros;
+3. choose `theta(a)` and any normalization by an a priori analytic rule;
+4. test compact convergence on complex grids with precision, interval, and discretization controls;
+5. seek analytic bounds for the prime contribution strong enough to prove convergence.
+
+---
+
+## 9. Conclusion
+
+The project now has a correct computational base. The Weil explicit formula is normalized, Suzuki's actual continuous screw function is implemented, the projected operator is self-adjoint to numerical precision, and the published Weil-Suzuki identity is reproduced independently to about `1e-10` relative error on three finite-interval tests.
+
+This is meaningful repair and calibration, not progress toward a proof by itself. The previous kernel-obstruction narrative is withdrawn. The only current bridge with a stated implication to RH is Suzuki's 2026 uniform-limit problem, and future work should concentrate there rather than return to Stern-Brocot, mod-24 spectral fitting, or phase-based kernels.
 
 ---
 
 ## References
 
 1. Masatoshi Suzuki, "Aspects of the screw function corresponding to the Riemann zeta-function," *Journal of the London Mathematical Society* **108** no. 4 (2023), 1448-1487. DOI: 10.1112/jlms.12785; arXiv:2206.03682.
-2. Xian-Jin Li, "The Positivity of a Sequence of Numbers and the Riemann Hypothesis," *Journal of Number Theory* **65** no. 2 (1997), 325-333. DOI: 10.1006/jnth.1997.2137.
-3. Enrico Bombieri and Jeffrey C. Lagarias, "Complements to Li's Criterion for the Riemann Hypothesis," *Journal of Number Theory* **77** no. 2 (1999), 274-287. DOI: 10.1006/jnth.1999.2392.
-4. Andre Weil, "Sur les 'formules explicites' de la theorie des nombres premiers," *Comm. Sem. Math. Univ. Lund [Medd. Lunds Univ. Mat. Sem.]* Tome Supplementaire (1952), 252-265.
-5. Andrew M. Odlyzko, "Tables of zeros of the Riemann zeta function," https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html.
-6. Andrew M. Odlyzko, "On the distribution of spacings between zeros of the zeta function," *Mathematics of Computation* **48** no. 177 (1987), 273-308.
-7. Xavier Gourdon, "The $10^{13}$ first zeros of the Riemann Zeta function, and zeros computation at very large height," unpublished manuscript, 2004.
+2. Masatoshi Suzuki, "Weil's quadratic form via the screw function," arXiv:2606.09096, 2026.
+3. Xian-Jin Li, "The Positivity of a Sequence of Numbers and the Riemann Hypothesis," *Journal of Number Theory* **65** no. 2 (1997), 325-333.
+4. Enrico Bombieri and Jeffrey C. Lagarias, "Complements to Li's Criterion for the Riemann Hypothesis," *Journal of Number Theory* **77** no. 2 (1999), 274-287.
+5. Andre Weil, "Sur les formules explicites de la theorie des nombres premiers," *Comm. Sem. Math. Univ. Lund*, Tome Supplementaire (1952), 252-265.
+6. Andrew M. Odlyzko, "Tables of zeros of the Riemann zeta function," https://www-users.cse.umn.edu/~odlyzko/zeta_tables/index.html.
+7. Andrew M. Odlyzko, "On the distribution of spacings between zeros of the zeta function," *Mathematics of Computation* **48** no. 177 (1987), 273-308.

@@ -1,78 +1,63 @@
-# Veracity Review: Suzuki Screw-Function Boundary Manuscript
+# Veracity Review: Weil-Suzuki Calibration Manuscript
 
-Date: June 15, 2026
+Date: July 10, 2026
 
 ## Bottom Line
 
-The Suzuki reference is real, relevant, and should be cited in its published
-Journal of the London Mathematical Society form. The current project is best
-framed as a reproducible boundary-mapping manuscript: the explicit formula
-normalization is verified on the admissible Gaussian class, while the tested
-kernel positivity route fails broadly outside a narrow scripted family.
+The repository now supports a narrow, accurate claim: it implements Suzuki's
+continuous arithmetic screw function and numerically reproduces his published
+Weil quadratic-form identity on three compactly supported test functions. It
+does not prove positivity, establish a new RH-equivalent criterion, or advance
+Suzuki's 2026 limiting argument analytically.
 
-The public claim should be:
-
-> Finite Li positivity is reproduced as a sanity check. The Weil explicit
-> formula is normalized and verified on admissible Gaussian test functions. The
-> exponential and triangular families are inadmissible for this contour-shift
-> identity. The current kernel normalization is not robustly positive in
-> broader exploratory tests. No RH proof is claimed.
+The former kernel-boundary narrative is withdrawn. Its scripts used the wrong
+function, so their random-trial and eigenvalue counts have no evidentiary value
+for Suzuki's theorem.
 
 ## Confirmed
 
-- Suzuki (2023) exists, is published, and introduces a screw function
-  corresponding to the Riemann zeta-function.
-- The Suzuki abstract explicitly describes several RH-equivalent conditions,
-  including an analog of Weil positivity or Li's criterion.
-- The first 90 positive zero ordinates fixture has been corrected; `gamma_90`
-  is now `219.06759634902137898567725659044`.
-- `results/weil_normalization_verification.md` verifies the corrected
-  explicit-formula normalization on Gaussian widths `s=2,5,8,12,20,30`.
-- The prime coefficient is pinned at `2.0` for `s=1,1.5,2`.
-- The old exponential and triangular rows are invalid inputs, not evidence
-  against the repaired formula.
-- The restricted random-combination kernel run reports `0/100` negative trials,
-  with minimum `Q` at numerical roundoff scale.
-- The broader positivity exploration reports `162/200` negative random trials,
-  minimum `Q = -14.108775068623805`, and a discretized operator with `819`
-  negative eigenvalues.
-- The Odlyzko first-100,000-zero fixture has been added for wide-Gaussian scale
-  auditing, but its public source accuracy is about `3e-9`, so it is not a
-  `1e-28` precision certificate.
+- Suzuki (2023) is a peer-reviewed source for the screw function and its
+  Weil/Li-type RH equivalences.
+- Suzuki (2026), arXiv:`2606.09096`, supplies a concrete conditional operator
+  bridge through a uniform-on-compact characteristic-function limit.
+- The explicit-formula convention, pole term, archimedean term, and prime
+  coefficient `2` are reproduced on admissible Gaussian tests.
+- The exact arithmetic and local-series implementations of `g=-Psi` agree on
+  the audit grid to at worst `9.10e-14`.
+- The finite operator passes weighted self-adjointness, projection, and
+  convolution-form checks at approximately `1e-15` or better.
+- The arithmetic form `<G_a Dv,Dv>` and the spectral Weil form agree to about
+  `1e-10` balanced relative error for `a=0.5,1.0,1.5` with 100,000 zeros.
+- The 100,000-zero source is suitable for truncation auditing, not for claims
+  beyond its published ordinate precision.
 
-## Corrected Or Demoted Claims
+## Withdrawn
 
-- Do not describe the old `gaussian_l1` crossing as a validation result.
-- Do not describe the old exponential/triangular rows as current Weil failures;
-  they are inadmissible inputs.
-- Do not present the Suzuki kernel as proven positive semi-definite. The broader
-  file `results/positivity_exploration.json` reports many negative exploratory
-  trials, so the current kernel route is a mapped empirical obstruction.
-- Do not state that the Odlyzko 100k sweep proves `1e-28` residuals; the source
-  table is not accurate enough for that claim.
-- Do not upgrade any RH-equivalent criterion into an RH proof.
+- `0/100` restricted negative trials;
+- `162/200` broad negative trials;
+- `819` negative eigenvalues;
+- the derivative spike near `-10*pi`;
+- any conclusion that those numbers mapped the boundary of Suzuki positivity.
 
-## Bibliography Fixes Applied
+The underlying records remain available with explicit invalidation metadata.
 
-- Suzuki upgraded to the published JLMS citation with DOI `10.1112/jlms.12785`.
-- Li corrected to: "The Positivity of a Sequence of Numbers and the Riemann
-  Hypothesis," Journal of Number Theory 65(2), 325-333, DOI
-  `10.1006/jnth.1997.2137`.
-- Bombieri--Lagarias corrected to pages 274-287 and DOI
-  `10.1006/jnth.1999.2392`.
-- Weil corrected to the Lund proceedings citation, pages 252-265.
-- Odlyzko table source added for the zero fixture provenance and for the
-  source-limited first-100,000-zero scale audit.
+## Novelty Boundary
 
-## Venue Recommendation
+The corrected computations are valuable as reproducibility and calibration,
+but the identity itself is Suzuki's theorem. A publication claim must not
+present numerical reproduction of that theorem as a new RH bridge. A genuinely
+new contribution would require at least one of the following:
 
-1. arXiv is reasonable after the current deep-audit pass if the manuscript is
-   framed as boundary mapping and keeps the no-proof boundary explicit.
-2. Experimental Mathematics remains the best eventual journal target if the
-   kernel-boundary narrative is sharpened into a compact computational note.
-3. Mathematics of Computation requires certified error bounds and stronger
-   computational scale.
-4. Journal of Number Theory likely requires a new theorem or a materially
-   stronger analytic-number-theory contribution.
-5. Google Scholar is not a publication venue; it indexes papers hosted by
-   publishers, repositories, preprint servers, and scholarly websites.
+1. construction and convergent computation of Suzuki's 2026 characteristic
+   functions without fitting to known zeta zeros;
+2. a proved uniform estimate toward the required compact limit;
+3. a rigorously certified numerical theorem that controls discretization,
+   truncation, and extension-parameter selection on a nontrivial regime.
+
+## Release Recommendation
+
+The v0.4 manuscript is appropriate to share as a transparent computational
+calibration note. It should not yet be marketed as a journal-ready theorem or a
+solution path. The strongest next research step is the first reproducible
+construction of the 2026 finite-interval characteristic functions, followed by
+out-of-sample compact-convergence tests and analytic error bounds.

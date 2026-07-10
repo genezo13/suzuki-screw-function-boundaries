@@ -1,0 +1,82 @@
+{
+  "status": "verified_published_weil_suzuki_identity_on_cosine_windows",
+  "no_rh_proof_claim": true,
+  "identity": "<G_a Dv, Dv> = W(v * v~)",
+  "test_family": "v_a(x)=cos(pi*x/(2a)) on [-a,a], zero outside",
+  "source": {
+    "suzuki_2023": "Proposition 3.1, doi:10.1112/jlms.12785",
+    "suzuki_2026": "Eq. (8.3), arXiv:2606.09096"
+  },
+  "configuration": {
+    "mpmath_dps": 50,
+    "local_series_terms": 400,
+    "a_values": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "zero_counts": [
+      90,
+      100000
+    ]
+  },
+  "definition_crosscheck": {
+    "rows": [
+      {
+        "t": 0.1,
+        "direct": "-0.05313043381777025476",
+        "local": "-0.05313043381777025476",
+        "abs_difference": "5.59610111176e-51"
+      },
+      {
+        "t": 1.0,
+        "direct": "-0.04400730523685252686",
+        "local": "-0.04400730523685252686",
+        "abs_difference": "4.51029044828e-51"
+      },
+      {
+        "t": 2.0,
+        "direct": "-0.053341124171855668963",
+        "local": "-0.053341124171855668963",
+        "abs_difference": "6.68191177523e-52"
+      },
+      {
+        "t": 3.0,
+        "direct": "-0.039709288897937973558",
+        "local": "-0.039709288898028937651",
+        "abs_difference": "9.09640923963e-14"
+      }
+    ],
+    "max_abs_difference": "9.09640923963e-14"
+  },
+  "results": [
+    {
+      "a": 0.5,
+      "kernel_form": "0.00161150670545119433",
+      "spectral_90": "0.00161072906670530554",
+      "spectral_100k": "0.00161150670497792973",
+      "abs_difference": "4.73264601176e-13",
+      "balanced_relative_difference": "2.93678331945e-10",
+      "spectral_increment_90_to_100k": "7.77638272624e-7"
+    },
+    {
+      "a": 1.0,
+      "kernel_form": "1.25345653484271558e-4",
+      "spectral_90": "1.25165080811180825e-4",
+      "spectral_100k": "1.25345653496621468e-4",
+      "abs_difference": "1.23499094457e-14",
+      "balanced_relative_difference": "9.85268264294e-11",
+      "spectral_increment_90_to_100k": "1.80572685441e-7"
+    },
+    {
+      "a": 1.5,
+      "kernel_form": "1.92042003067033817e-4",
+      "spectral_90": "1.91960622027233566e-4",
+      "spectral_100k": "1.92042003138202496e-4",
+      "abs_difference": "7.11686785857e-14",
+      "balanced_relative_difference": "3.70589128538e-10",
+      "spectral_increment_90_to_100k": "8.13811109689e-8"
+    }
+  ],
+  "interpretation": "Numerical calibration of a published identity. The result repairs the repository's screw-function implementation but is not a new RH theorem."
+}

@@ -3,6 +3,11 @@
 Quick check of screw function using known formulas.
 """
 
+raise SystemExit(
+    "LEGACY INVALID: this phase diagnostic does not evaluate Suzuki's Psi. "
+    "Use scripts/suzuki_screw_exact.py."
+)
+
 import math
 import mpmath as mp
 mp.mp.dps = 25

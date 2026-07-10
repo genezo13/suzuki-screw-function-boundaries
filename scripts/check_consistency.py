@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project consistency checks for the v0.3 rigor pass."""
+"""Project consistency checks for the v0.4 Weil-Suzuki calibration."""
 
 from __future__ import annotations
 
@@ -22,6 +22,11 @@ WEIL_SCALING_JSON = ROOT / "results" / "weil_scaling_audit.json"
 WEIL_SCALING_NOTE = ROOT / "results" / "weil_scaling_audit.md"
 WEIL_NORMALIZATION_JSON = ROOT / "results" / "weil_normalization_verification.json"
 WEIL_NORMALIZATION_NOTE = ROOT / "results" / "weil_normalization_verification.md"
+WEIL_SCREW_JSON = ROOT / "results" / "weil_screw_identity_verification.json"
+SUZUKI_OPERATOR_JSON = ROOT / "results" / "suzuki_operator_2026.json"
+LEGACY_POSITIVITY_JSON = ROOT / "results" / "positivity_exploration.json"
+LEGACY_SUZUKI_JSON = ROOT / "results" / "suzuki_validation.json"
+LEGACY_INVALIDATION = ROOT / "docs" / "LEGACY_KERNEL_INVALIDATION.md"
 LEGACY_INVALID_WEIL = ROOT / "results" / "legacy_invalid_weil_rows.json"
 FIXTURES = ROOT / "data" / "fixtures" / "semiprimes.csv"
 ZETA_FIXTURE = ROOT / "data" / "fixtures" / "zeta_zeros_90.csv"
@@ -30,6 +35,19 @@ README = ROOT / "README.md"
 AUDIT = ROOT / "docs" / "audits" / "spectral_claims_audit.md"
 GATE_6_3_ATTEMPT = ROOT / "docs" / "gates" / "GATE_6_3_ZERO_COUPLING_ATTEMPT.md"
 GATE_6_3_HALF = ROOT / "docs" / "gates" / "GATE_6_3_HALF_DENSITY_CANDIDATE.md"
+LEGACY_SCRIPTS = [
+    ROOT / "scripts" / name
+    for name in [
+        "suzuki_validation.py",
+        "positivity_test.py",
+        "positivity_test_class.py",
+        "positivity_kernel_test.py",
+        "positivity_weil_direct.py",
+        "fast_screw.py",
+        "check_psi.py",
+        "debug_phase.py",
+    ]
+]
 
 
 def load_benchmarks():
@@ -116,7 +134,7 @@ def main() -> None:
     check("falsification test only" in appendix_d, "Appendix D states falsification-only boundary")
 
     readme = README.read_text(encoding="utf-8")
-    check("does **not** claim to prove" in readme, "README contains non-proof boundary")
+    check("does **not** prove" in readme, "README contains non-proof boundary")
 
     check(ZETA_FIXTURE.exists(), "corrected zeta-zero fixture exists")
     with ZETA_FIXTURE.open(newline="", encoding="utf-8") as f:
@@ -149,6 +167,49 @@ def main() -> None:
     note = WEIL_NORMALIZATION_NOTE.read_text(encoding="utf-8") if WEIL_NORMALIZATION_NOTE.exists() else ""
     check("Two-sided exponential" in note and "Inadmissible" in note, "Weil normalization note records inadmissible families")
     check(LEGACY_INVALID_WEIL.exists(), "legacy invalid Weil rows are preserved")
+
+    check(WEIL_SCREW_JSON.exists(), "Weil-Suzuki identity verification JSON exists")
+    screw_identity = json.loads(WEIL_SCREW_JSON.read_text(encoding="utf-8"))
+    check(
+        screw_identity["status"] == "verified_published_weil_suzuki_identity_on_cosine_windows",
+        "Weil-Suzuki result records calibration status",
+    )
+    check(screw_identity["no_rh_proof_claim"], "Weil-Suzuki result preserves non-proof boundary")
+    check(
+        all(float(row["balanced_relative_difference"]) < 1e-8 for row in screw_identity["results"]),
+        "arithmetic kernel agrees with 100k-zero spectral side across cosine windows",
+    )
+    check(
+        float(screw_identity["definition_crosscheck"]["max_abs_difference"]) < 1e-12,
+        "local screw-function expansion matches the defining formula",
+    )
+
+    check(SUZUKI_OPERATOR_JSON.exists(), "Suzuki 2026 projected-operator JSON exists")
+    operator = json.loads(SUZUKI_OPERATOR_JSON.read_text(encoding="utf-8"))
+    check(operator["operator"] == "G_a=P_a G P_a on zero-mean L^2(-a,a)", "projected operator is explicitly identified")
+    check(
+        all(row["self_adjoint_error"] < 1e-12 for row in operator["results"]),
+        "projected Suzuki operators are numerically self-adjoint",
+    )
+    check(
+        all(row["projection_error"] < 1e-12 for row in operator["results"]),
+        "zero-mean projections annihilate the constant direction",
+    )
+    check(
+        all(row["krein_form_difference"] < 1e-12 for row in operator["results"]),
+        "convolution and full Krein kernels agree on zero-mean vectors",
+    )
+
+    for legacy_path in [LEGACY_POSITIVITY_JSON, LEGACY_SUZUKI_JSON]:
+        legacy = json.loads(legacy_path.read_text(encoding="utf-8"))
+        check(legacy["do_not_use_for_suzuki_claims"], f"{legacy_path.name} is explicitly invalidated")
+    check(
+        LEGACY_INVALIDATION.exists() and "wrong screw function" in LEGACY_INVALIDATION.read_text(encoding="utf-8").lower(),
+        "legacy kernel invalidation is documented",
+    )
+    for legacy_script in LEGACY_SCRIPTS:
+        legacy_source = legacy_script.read_text(encoding="utf-8")
+        check("LEGACY INVALID" in legacy_source, f"{legacy_script.name} is blocked as legacy-invalid")
 
     check(WEIL_SCALING_JSON.exists(), "legacy Weil scaling audit JSON exists")
     scaling = json.loads(WEIL_SCALING_JSON.read_text(encoding="utf-8"))

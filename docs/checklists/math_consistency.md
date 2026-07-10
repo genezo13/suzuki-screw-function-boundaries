@@ -1,6 +1,6 @@
 # Mathematical Consistency Checklist
 
-Status: active for the v0.3 rigor pass.
+Status: active for the v0.4 Weil-Suzuki calibration.
 
 ## Corridor Layer
 
@@ -27,12 +27,23 @@ Status: active for the v0.3 rigor pass.
       class, involution, and Hermitian kernel identity are supplied.
 - [ ] New spectral/operator claims include a primary source, exact theorem
       statement, proof status, and whether the theorem implies RH.
+- [ ] Every Suzuki kernel computation uses the continuous arithmetic
+      `g=-Psi`, never an unwrapped zeta phase or `pi*N(t)` surrogate.
+- [ ] Finite operator computations use the projected object `G_a=P_a G P_a`
+      and state the underlying function space and quadrature weights.
+- [ ] Numerical reproduction of `<G_a Dv,Dv>=W(v*tilde(v))` is described as
+      calibration of Suzuki's theorem, not as a new derivation.
+- [ ] Any characteristic-function experiment chooses `theta(a)` and its
+      normalization by a predeclared rule, not by fitting known zeta zeros.
+- [ ] Compact-convergence claims include complex-grid, precision,
+      discretization, and interval-refinement controls.
 - [ ] Speculative claims remain in `docs/audits/` or `manuscripts/quarantine/`
       until cleared.
 
-## v0.3 Gate
+## v0.4 Gate
 
-- [ ] The only accepted load-bearing v0.2 contribution in this pass is the
-      deterministic benchmark appendix.
-- [ ] New symbolic layers are deferred unless they pass the source/proof audit.
-- [ ] `X_f^(1/2)` is labeled as a repaired base candidate, not a proof bridge.
+- [ ] The phase/step-function kernel figures remain explicitly invalidated.
+- [ ] Stern-Brocot and spectral mod-24 remain retired as RH bridges.
+- [ ] The open target is Suzuki's 2026 uniform-on-compact limit, not another
+      zero-fitting exercise.
+- [ ] No release claims the compact limit, positivity, or RH has been proved.

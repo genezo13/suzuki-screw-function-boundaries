@@ -14,6 +14,12 @@ Key results from Suzuki:
 5. Various equivalent criteria involving Li coefficients, Weil positivity, etc.
 """
 
+raise SystemExit(
+    "LEGACY INVALID: this script substitutes arg xi(1/2+it) for Suzuki's continuous "
+    "screw function. Use scripts/suzuki_screw_exact.py, "
+    "scripts/suzuki_operator_2026.py, and scripts/weil_screw_identity_verification.py."
+)
+
 import math
 import json
 from pathlib import Path
