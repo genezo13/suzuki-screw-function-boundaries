@@ -1,0 +1,30 @@
+name: Spectral approximation replay
+on:
+  push:
+    paths:
+      - 'spectral-approximation/**'
+      - '.github/workflows/spectral-approximation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: spectral-approximation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: spectral-approximation/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/check_weil_ground_inputs.py
+      - run: python scripts/check_weil_ground_transform_zero.py
+      - run: python scripts/check_weil_ground_gap.py

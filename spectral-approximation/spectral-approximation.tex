@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black,pdftitle={Two consecutive zeros of the finite-window Weil ground-state transform},pdfauthor={Alberto Farinez}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\title{Two consecutive zeros of the finite-window\\Weil ground-state transform}
+\author{Alberto Farinez}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the logarithmic window $[-1,1]$, consider a unit minimizer of the closed Weil quadratic form for the Riemann zeta function. Using classical RH as an input, we enclose the first two positive real zeros of its cosine transform within $1.58\times10^{-12}$ and $2.20\times10^{-11}$ of the corresponding zeta ordinates. Both zeros are simple, and we exclude any other positive real zero through height $21.25$. The proof combines a verified even-sector spectral gap with the energy bounds for 128 transform samples. Subtracting a finite linear combination of sampling kernels gives derivative estimates for the infinite-dimensional minimizer. Frozen coefficients, analytic Gram integrals and interval checks cover the entire interval between the crossings.
+\end{abstract}
+
+\section{Result and related work}
+Use $x=\log u$, Lebesgue measure $dx=du/u$, and zero extension outside $[-1,1]$. For a real even unit ground state $\phi$ write
+\[
+ F(t)=\int_{-1}^{1}\phi(x)\cos(tx)\,dx,\qquad
+ \gamma_j=\Im\rho_j>0
+\]
+with positive zeta ordinates in increasing order, counted with multiplicity. Frequencies here are angular; the multiplicative window parameter is $\lambda=\e$.
+
+\noindent\textbf{Theorem.} \emph{Assume RH. With the closed form and numerical certificates specified below, $F$ has exactly two positive real zeros in $(0,21.25]$. Both are simple. Their outward enclosures and absolute comparison bounds are}
+\[
+\begin{array}{ccl}
+j & \text{interval containing }t_j & |t_j-\gamma_j| \\ \hline
+1 &[14.1347251417331151,\ 14.1347251417362725] &<1.58\,10^{-12}\\
+2 &[21.022039638749627,\ 21.022039638793483] &<2.20\,10^{-11}.
+\end{array}
+\]
+
+The spectral approximation itself has substantial prior literature. Connes, Consani and Moscovici develop the finite-window spectral construction \cite{ccm}; Connes and van Suijlekom study real zeros \cite{cvs}. Andrews, Connes and La Gatta report high-precision comparisons for Galerkin minimizers and study the ground-state limit \cite{acl}. At half-width $1.82$, Durmagambetov certifies alternating transform signs at 256 zeta ordinates for an extremal vector of a lower form and gives a numerical winding count \cite{dur}. Here the object enclosed is the ground state of the full closed form at half-width one. The external ordinates enter the proof. The result measures approximation at a specified window; it gives neither the sign of the individual zero displacements nor a rate as the window grows.
+
+\newpage
+\section{The spectral input on the full window}
+Let $Q$ be the closure of the Weil form on smooth compactly supported functions in $(-1,1)$, in Suzuki's normalization \cite{suzuki}. On its real even core, the spectral explicit formula under RH reads
+\begin{equation}
+ Q(f)=2\sum_{\gamma>0}|F_f(\gamma)|^2,\qquad
+ F_f(t)=\int_{-1}^1 f(x)\cos(tx)\,dx .
+ \label{eq:energy}
+\end{equation}
+Each zero contributes with its multiplicity. For any finite list of positive ordinates, the inequality obtained by discarding the other terms extends to the real even closed form domain. Indeed, energy converges along a form-core approximation, and each evaluation is continuous in $L^2(-1,1)$. Reflection preserves the core, so the approximants can be chosen even. Only this finite-sample inequality is used below. In particular RH is a spectral input regardless of how its proof is verified \cite{lean}.
+
+\paragraph{Certificate.} The supplied finite-window computation uses the arithmetic side of the explicit formula. It proves a simple even ground level $\mu$, and supplies a real even unit trial $w$ for which
+\[
+ L=3\,10^{-30}\leq\mu\leq Q(w)<U=6.004737\,10^{-30},\qquad
+ \lambda_{2,\mathrm{even}}>B=2.178591\,10^{-25}.
+\]
+The odd-sector floor exceeds $1.50\,10^{-28}$. Here $w$ is the normalized first column of the stored even basis in the orthonormal system $1/\sqrt2,\cos(\pi x),\cos(2\pi x),\ldots$ through mode 256. The phase of $\phi$ is chosen to give $\langle\phi,w\rangle\geq0$.
+
+For clarity, the infinite tail enters twice. In each parity, write the low/high form blocks as $H,B_0^*,B_0,C$ at Fourier cutoff 64. The certificate bounds $C\geq1.8I$, including modes beyond 512. It uses the exact Fourier entries of the arithmetic form, compressed prime translations for the prime powers $2,3,4,5,7$, and analytic remainder bounds. With the corrected basis $V=(T,-Z)^\top$, set $K=V^*AV$ and $R=B_0T-CZ$. A matrix $E\geq R^*R$ includes explicit rows through 4096 and an infinite moment bound. A congruence verifies $K-E/1.8\geq0.01I$. For the lower shift $L$, use $R_L=R+LZ$ and the corresponding Schur complement with denominator $1.8-L$. The trial Rayleigh quotient gives $U$. Restricting the low coordinates to a codimension-one subspace and applying min--max gives $B$; the compressed complement bound alone would not give it. The supplement contains the entry formulas, tail majorants and reconstruction inequalities.
+
+\paragraph{Transfer to a function.} If $p$ is the squared norm of the component of $w$ perpendicular to $\phi$, then $Q(w)\geq L(1-p)+Bp$. Consequently
+\begin{equation}
+ p\leq p_0=\frac{U-L}{B-L},\qquad d=\norm{w-\phi}_2\leq
+ \sqrt{\frac{2p_0}{2-p_0}}<0.00375 . \label{eq:distance}
+\end{equation}
+This uses $\norm{w-\phi}_2^2=2(1-\sqrt{1-p})$. For the projection $w_{24}$ onto cosine modes 0 through 24, adding the expressly summed coefficient tail gives $\norm{w_{24}-\phi}_2<0.003714$.
+
+\newpage
+\section{Localizing a crossing}
+Both $\phi$ and $w$ have energy at most $U$. Equation~\eqref{eq:energy} gives $|F(\gamma_j)|\leq S=\sqrt{U/2}<1.733\,10^{-15}$. If $|F'|\geq m>0$ with constant sign throughout $[\gamma_j-S/m,\gamma_j+S/m]$, integrating the derivative in both directions gives opposite weak signs at the endpoints. A unique simple zero lies in that interval. Finding a small value alone would not justify this conclusion.
+
+\paragraph{Sampling lemma.} Let $g_j$ enclose the ordinate in the sense $|g_j-\gamma_j|\leq\eta$, and write $D=F_\phi-F_w$. For $k_t(x)=-x\sin(tx)$, any real coefficients $c_j$ give
+\begin{align}
+ |D'(t)|\leq {}& d\left\|k_t-\sum_j c_j\cos(g_jx)\right\|_2
+ +\sqrt{2U}\,\norm{c}_2
+ +d\sqrt{2/3}\,\eta\norm{c}_1 . \label{eq:dual}
+\end{align}
+Indeed, the first term follows by taking the inner product with $\phi-w$. By the finite-list version of~\eqref{eq:energy}, the two vectors of exact samples have Euclidean norms at most $S$, hence their difference has norm at most $2S$. Finally $|D'|\leq d\norm{x}_2=d\sqrt{2/3}$ bounds transport from exact to tabulated heights. This proof applies to any proposed coefficients, including a poorly conditioned least-squares proposal.
+
+Put $s(y)=\sinc y=\sin(y)/y$, $s(0)=1$. All verification of the residual norm in~\eqref{eq:dual} uses analytic integrals. Its square is $b-2c^Tq+c^TGc$, with
+\begin{align*}
+ G_{ij}&=s(g_i-g_j)+s(g_i+g_j), &q_j&=s'(t-g_j)+s'(t+g_j),\\
+ b&=\tfrac13+s''(2t). &&
+\end{align*}
+These formulas follow by product-to-sum and differentiation on the fixed window. The norm calculation can lose many significant digits because the coefficients are large; both quadratic and cross terms are evaluated with outward enclosures.
+
+\paragraph{First crossing.} The transform of mode $n\geq1$ is $s(t-n\pi)+s(t+n\pi)$, and the constant mode gives $\sqrt2\,s(t)$. The error in the truncated trial transform is bounded by $\sqrt2\norm{w_{24}-\phi}_2$ and the derivative error by $\sqrt{2/3}\norm{w_{24}-\phi}_2$. With $|F''|\leq\sqrt{2/5}$, midpoint Taylor bounds give $F>0.0018139$ on $[0,13]$, $F'<-0.0004792$ on $[13,14.14]$, and $-F'>0.0010977$ on $[14.1347,14.1348]$. The first two checks use cells of widths 0.1 and 0.002 respectively. The last uses a single midpoint. The tabulated first ordinate and $S/m$ fit strictly inside the last interval.
+
+\paragraph{Second crossing.} At $t_0=21.02204$, apply~\eqref{eq:dual} with 128 Platt ordinates \cite{platt,lmfdb} and $\eta=10^{-27}$. The frozen coefficients give residual norm below 0.002958. Adding $\sqrt{2/5}\,10^{-5}$ to the error budget transports the slope estimate across $t_0\pm10^{-5}$, where $F'>0.0000790193$. The crossing argument at $\gamma_2$ gives the second enclosure in the theorem. We establish its ordinal below.
+
+\newpage
+\section{Excluding intervening zeros}
+We bound the derivative on every point of $[14.14,21.25]$. Thirty applications of~\eqref{eq:dual} at the knots $14,14.25,\ldots,21.25$ control $D'$. For each knot the frozen coefficients were proposed by a regularized singular-value decomposition on a 512-point Gauss--Legendre mesh. The certificate checks their full continuous residual by the Gram formula. Quadrature accuracy and the numerical rank of the proposal matrix do not enter the verification.
+
+On a coarse cell of width $h=1/4$, the maximum of the two endpoint error bounds for $D'$ can be increased by $d\sqrt{2/7}\,h^2/8$ to cover the cell. This is the linear interpolation error bound using $|D'''|\leq d\norm{x^3}_2$. Independently, enclose $F_{w_{24}}'$ on a mesh of width $1/100$ by the same argument, using $|F_{w_{24}}'''|\leq\sqrt{2/7}$. Include the discarded trial tail multiplied by $\sqrt{2/3}$. Each fine cell is contained in one coarse cell. Adding these enclosures proves the following strict bounds throughout the indicated closed intervals.
+
+\begin{center}
+\begin{tabular}{lll}\toprule
+Interval & Bound on $F'$ & Use in the zero count\\\midrule
+$[14.14,15.50]$ & $F'<-0.00025$ & Retains negative sign\\
+$[14.25,14.50]$ & $F'<-0.002$ & Builds a negative margin\\
+$[15.50,16.25]$ & $F'<0.0006$ & Limits the possible recovery\\
+$[16.25,21.25]$ & $F'>0.000034$ & Gives exactly one later crossing\\\bottomrule
+\end{tabular}
+\end{center}
+
+The first simple zero precedes 14.14, where the transform is already negative. Over the quarter-unit subinterval in the second row its value drops by more than $0.0005$. Thus $F(15.50)<-0.0005$. The third row allows an increase of at most $0.75\cdot0.0006=0.00045$ up to any point of the next interval. The sign therefore stays strictly negative through 16.25. Strict increase on the last interval and the verified crossing near $\gamma_2$ complete the count.\hfill$\square$
+
+\paragraph{What is measured.} The two enclosures describe the minimizer of a single restricted arithmetic form. In particular the second estimate survives an eigenvector norm error for which the direct derivative bound is about $0.003$, much larger than the trial slope of about $0.000106$. The gain comes from evaluating a particular functional after removing components on which the energy already controls both vectors. This observation gives a reusable test: for another height or window, insert the available energy, even gap and sample uncertainties in~\eqref{eq:dual}, then check whether the residual and derivative have enough separation. Increasing the number of samples can also increase the coefficient-norm penalties. None of these estimates establishes uniform convergence as the window increases.
+
+\newpage
+\section{Reproducibility and numerical assumptions}
+The public artifact contains the manuscript source, full-form witnesses, local zero checker, gap checker and a generator for the 30 gap witnesses. Frozen decimal strings are parsed as intervals or balls. The local checks use 60-decimal-digit \texttt{mpmath.iv}; the gap check uses 256-bit Arb arithmetic through \texttt{python-flint}. Both layers depend on the spectral input. The complete base replay also uses exact rational operations and explicit forward-error allowances for finite IEEE binary64 dot products, with gradual underflow and checked no-overflow margins. This is a computer-assisted proof subject to the stated analytic and numerical assumptions. The code does not formalize the argument in a proof assistant.
+
+Starting in the repository's \texttt{spectral-approximation} directory with Python 3.13, install the pinned dependencies and run
+\begin{verbatim}
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/check_weil_ground_inputs.py
+python scripts/check_weil_ground_transform_zero.py
+python scripts/check_weil_ground_gap.py
+\end{verbatim}
+The first checker reconstructs the infinite-dimensional bounds against the thresholds on page 2. The latter two checkers alone assume these inputs. The negative-control test discards all fitted coefficients and requires rejection of the resulting sign cover. The 128 ordinates and their precision are external inputs with documented provenance. Network access is unnecessary once the repository and Python packages are available.\par
+\noindent\href{https://github.com/genezo13/suzuki-screw-function-boundaries}{Repository: genezo13/suzuki-screw-function-boundaries}. Arithmetic, code and manuscript preparation used OpenAI Codex. External mathematical review remains outstanding.
+
+\begin{thebibliography}{9}\small
+\bibitem{acl} R. Andrews, A. Connes and A. La Gatta. The uncertainty operator, the Weil ground state and the zeros of zeta. \href{https://arxiv.org/abs/2611.13129}{arXiv:2611.13129} (2026), especially §§6--7.
+\bibitem{ccm} A. Connes, C. Consani and H. Moscovici. Zeta spectral triples. \href{https://arxiv.org/abs/2511.22755}{arXiv:2511.22755} (2025).
+\bibitem{cvs} A. Connes and W. D. van Suijlekom. Quadratic forms, real zeros and echoes of the spectral action. \href{https://arxiv.org/abs/2511.23257}{arXiv:2511.23257} (2025).
+\bibitem{dur} A. Durmagambetov. The Weil ground state on a finite window: certified interlacing with the zeros of $\zeta$. \href{https://doi.org/10.20944/preprints202611.2691.v1}{Preprints.org, version 1} (25 November 2026).
+\bibitem{lean} Lean FRO and Mathlib Initiative. \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{Lean verification of the Riemann hypothesis} (21 November 2026).
+\bibitem{platt} D. J. Platt. Isolating some non-trivial zeros of zeta. \emph{Math. Comp.} 86 (2017), 2449--2467. \href{https://doi.org/10.1090/mcom/3198}{doi:10.1090/mcom/3198}.
+\bibitem{lmfdb} The LMFDB Collaboration. \href{https://www.lmfdb.org/zeros/zeta/Source}{Source and precision of the Riemann zeta zero data}; \href{https://www.lmfdb.org/zeros/zeta/list?N=1\&limit=128}{first 128 positive ordinates}.
+\bibitem{suzuki} M. Suzuki. Weil's quadratic form via the screw function. \href{https://arxiv.org/abs/2606.09096v4}{arXiv:2606.09096v4} (2026).
+\end{thebibliography}
+\end{document}

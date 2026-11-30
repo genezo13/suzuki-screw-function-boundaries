@@ -5,6 +5,12 @@ Masatoshi Suzuki's screw-function realization of the Weil quadratic form. It
 also corrects an earlier repository implementation that used the wrong screw
 function.
 
+## Spectral approximation paper · November 2026
+
+At logarithmic half-width one, the first two positive real zeros of the full Weil ground-state transform are simple and lie within 1.58 × 10⁻¹² and 2.20 × 10⁻¹¹ of the corresponding zeta ordinates. The proof uses RH and tabulated zero data. The artifact includes a continuous sign check through height 21.25, the spectral input derivation and offline replay code.
+
+[Paper (PDF)](spectral-approximation/spectral-approximation.pdf) · [Reproduce the calculation](spectral-approximation/README.md)
+
 ## Scientific Status
 
 This work does **not** prove the Riemann Hypothesis and does not establish a new
