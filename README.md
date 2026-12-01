@@ -13,6 +13,10 @@ At logarithmic half-width one, the first two positive real zeros of the full Wei
 
 The [third-zero supplement](spectral-approximation/third-zero/) extends the count to three simple positive real zeros through height 25.125, under the same assumptions.
 
+## Cite the archived release
+
+Farinez, A. (2026). *Weil–Suzuki spectral approximation: Reproducible verification of three consecutive transform zeros* (v0.5.0) [Computer software]. Zenodo. [DOI 10.5281/zenodo.24702794](https://doi.org/10.5281/zenodo.24702794)
+
 ## Scientific Status
 
 This work does **not** prove the Riemann Hypothesis and does not establish a new
