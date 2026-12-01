@@ -28,3 +28,8 @@ jobs:
       - run: python scripts/check_weil_ground_inputs.py
       - run: python scripts/check_weil_ground_transform_zero.py
       - run: python scripts/check_weil_ground_gap.py
+      - name: Verify the third-zero supplement and its tests
+        working-directory: spectral-approximation/third-zero
+        run: |
+          python third_zero.py
+          python -m unittest -v test_third_zero

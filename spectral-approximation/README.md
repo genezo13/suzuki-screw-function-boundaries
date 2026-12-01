@@ -6,6 +6,8 @@ At half-width one, the first two positive real zeros of the unit Weil ground-sta
 
 [Paper (PDF)](spectral-approximation.pdf) · [LaTeX source](spectral-approximation.tex) · [Derivation of the full spectral inputs](spectral-inputs.md)
 
+The [third-zero supplement](third-zero/) extends the count to three simple positive real zeros through height 25.125, under the same assumptions.
+
 ## Full replay
 
 From the repository root, use Python 3.13 and a fresh virtual environment. The pinned dependencies include the Arb library through the python-flint wheel. Installation requires internet access or a local wheelhouse. All subsequent checks run offline.

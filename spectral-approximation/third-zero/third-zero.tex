@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={A third consecutive zero of the finite-window Weil ground-state transform}}
+\setlength{\parskip}{3pt}
+\newcommand{\sinc}{\operatorname{sinc}}
+\title{A third consecutive zero of the finite-window\\ Weil ground-state transform}
+\author{Alberto Farinez}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Theorem.} Assume RH and the full-form spectral and ordinate inputs of the
+\href{https://github.com/genezo13/suzuki-screw-function-boundaries/tree/204c510fef3785bb9cb4ce3ca0b9ccab93a3a355/spectral-approximation}{two-zero paper and its reproducibility package}.
+Let $\phi$ be its real, even unit ground state on $[-1,1]$, with phase chosen toward its unit trial vector $w$.
+Then $F(t)=\int_{-1}^1\phi(x)\cos(tx)\,dx$ has exactly three positive real zeros in $(0,25.125]$, all simple. The third satisfies
+\[
+25.010857579938<t_3<25.010857580353,\qquad |t_3-\gamma_3|<2.07\times10^{-10},
+\]
+where $\gamma_3$ is the third positive zeta ordinate.
+
+\paragraph{Inputs.} The preceding paper gives exactly two simple zeros through $21.25$.
+Write $W=F_w$, $D=F-W$, and $U=6.004737\times10^{-30}$.
+The spectral gap bounds $\|\phi-w\|_2$ by $d=\sqrt{2p/(2-p)}$, with
+$p=(U-L)/(B-L)$, $L=3\times10^{-30}$, $B=2.178591\times10^{-25}$.
+For either $f=w$ or $f=\phi$, the finite sample form inequality gives
+$\sum_{j=1}^{128}|F_f(\gamma_j)|^2\le U/2$. The frozen decimals $g_j$ satisfy
+$|g_j-\gamma_j|\le\eta=10^{-27}$ under the stated
+\href{https://www.lmfdb.org/zeros/zeta/Source}{Platt/LMFDB data specification}.
+
+\paragraph{Sign and count.} The enclosures below apply to each entire closed interval.
+The last column gives the number of subintervals used in the final interpolation.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Height range & Certified inequality & Cells\\\midrule
+$[21.25,23.5]$ & $F>1.4\times10^{-5}$ & 900\\
+$[23.5,25.125]$ & $F'<-5\times10^{-6}$ & 650\\\bottomrule
+\end{tabular}
+\end{center}
+To certify the crossing, take $t_0=25.01085758$, $r=10^{-8}$ and $I=[t_0-r,t_0+r]$. The local calculation gives $F'<-m$ throughout $I$ for $m=8.39\times10^{-6}$. Write $S=\sqrt{U/2}$.
+The sample bound yields $|F(\gamma_3)|\le S$ and $S/m<2.07\times10^{-10}$.
+The verifier checks containment in $I$ and in the printed enclosure using its unrounded slope bound and the uncertainty in $g_3$.
+Integrating the derivative on either side of $\gamma_3$ brackets a zero. The strictly negative derivative on the whole second band makes that zero unique and simple. Positivity on the first band and the two-zero prefix give the claimed ordinal.
+
+\newpage
+\section*{Verifying the continuum bounds}
+Use $K_0(t,x)=\cos(tx)$ and $K_1(t,x)=-x\sin(tx)$. For $k=0,1$, arbitrary real coefficients $c_j$ give
+\[
+ |D^{(k)}(t)|\le d\Big\|K_k(t,\cdot)-\sum_j c_j\cos(g_j\,\cdot)\Big\|_2
+ +\sqrt{2U}\,\|c\|_2+d\sqrt{2/3}\,\eta\|c\|_1 .
+\]
+Indeed, pair the residual with $\phi-w$, bound the vector of exact sample differences by $2S$, and transport the evaluations by $\sup|D'|\le d\sqrt{2/3}$.
+With $s(y)=\sinc(y)=\sin(y)/y$ and $s(0)=1$, the squared residual equals
+$b-2c^Tq+c^TGc$ where $G_{ij}=s(g_i-g_j)+s(g_i+g_j)$.
+For $k=0$ use $b=1+s(2t)$ and $q_j=s(t-g_j)+s(t+g_j)$.
+For $k=1$ use $b=1/3+s''(2t)$ and $q_j=s'(t-g_j)+s'(t+g_j)$.
+These are inner products over the full interval $[-1,1]$.
+
+\paragraph{Between knots.} Frozen coefficient rows bound $D^{(k)}$ at every multiple of $H=1/16$ on its respective band. A twice differentiable function whose second derivative is bounded by $M$ differs from its linear interpolant by at most $MH^2/8$. Here the bound on $|D^{(k+2)}|$ is $d A_k$ with $A_k=\sqrt{2/(2k+5)}$ by Cauchy--Schwarz. The maximum of the two endpoint errors plus $dA_k H^2/8$ therefore controls each coarse cell.
+
+Let $w_{24}$ denote the projection of $w$ onto cosine modes $0$ through $24$. Evaluate $F_{w_{24}}^{(k)}$ at fine knots of step $h=1/400$, and apply the same interpolation bound with $M=A_k$, since $\|w_{24}\|_2\le1$. The truncation contributes at most
+$\|w-w_{24}\|_2\sqrt{2/(2k+1)}$, using the stored normalized coefficients through mode $256$. Each coarse cell has exactly 25 fine cells. Combining errors on every cell gives the two bands on page 1. At $t_0$ a separate derivative witness and the bound $|F''|\le\sqrt{2/5}$ extend the slope enclosure to $I$.
+
+\paragraph{Replay and scope.} The supplement contains the 37 value rows, 27 derivative rows and one local row, each with 128 coefficients. The checker uses 256-bit Arb interval arithmetic. The coefficient generator uses a regularized SVD on 512 Gauss--Legendre nodes. Acceptance uses the analytic Gram integrals. Run the three inherited checks and then \texttt{python third\_zero.py} as described in the accompanying README. The inherited full-form verifier uses its documented binary64 error bounds. These results concern the single logarithmic half-width one. The enclosure permits either sign for $t_3-\gamma_3$.
+
+\smallskip\noindent\small Computational derivation, implementation and manuscript preparation were assisted by OpenAI Codex. Independent mathematical review is pending.
+\end{document}

@@ -11,6 +11,8 @@ At logarithmic half-width one, the first two positive real zeros of the full Wei
 
 [Paper (PDF)](spectral-approximation/spectral-approximation.pdf) · [Reproduce the calculation](spectral-approximation/README.md)
 
+The [third-zero supplement](spectral-approximation/third-zero/) extends the count to three simple positive real zeros through height 25.125, under the same assumptions.
+
 ## Scientific Status
 
 This work does **not** prove the Riemann Hypothesis and does not establish a new
